@@ -1,1 +1,6 @@
 node_modules
+_shoot.mjs
+_probe.mjs
+_tokenise_spacing.mjs
+_navcheck.mjs
+_navshot.mjs

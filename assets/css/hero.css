@@ -3,14 +3,14 @@
   flex-direction: column;
   align-items: center;
   text-align: center;
-  padding: 20px;
+  padding: var(--space-24);
   min-height: 450px;
 }
 
 
 .hero-image {
   flex: 1;
-  padding: 20px;
+  padding: var(--space-24);
 }
 
 .hero img {
@@ -71,7 +71,7 @@ canvas {
     justify-content: center;
     align-items: center;
     height: 100%;
-    padding:20px;
+    padding: var(--space-24);
     min-height: 420px;
 }
 
@@ -81,7 +81,7 @@ h1.my-name{
     line-height: 130%;
     margin-bottom: 0;
     color: #0C0C0C;
-    margin-top: 35px;
+    margin-top: var(--space-32);
     font-weight: 500;
 }
 body.dark-mode .blurb {
@@ -91,7 +91,9 @@ body.dark-mode .blurb {
   font-size: 18px;
   color: var(--light-text);
 }
-h2.title{
+p.title{
+    /* was an h2: keep the heading line-height rather than p's 150% */
+    line-height: normal;
     font-family: 'Outfit', sans-serif;
     font-size: 32px;
     color: #0C0C0C;
@@ -99,11 +101,11 @@ h2.title{
 }
 .logo-header {
     display: flex;
-    margin-bottom: 30px;
+    margin-bottom: var(--space-32);
     text-align: left;
   }
   .hero-text {
-    margin-left: 30px;
+    margin-left: var(--space-32);
     display: flex;
     flex-direction: column;
     justify-content: center;
@@ -112,11 +114,29 @@ h2.title{
   .feather.feather-arrow-down {
     width: 35px;
     display: block;
-    margin: 10px auto;
+    margin: var(--space-8) auto;
   }
   .feather-arrow-down {
-    animation: pulsate 1s infinite;
+    animation: pulsate 1.6s ease-in-out infinite;
   }
+
+/* Subtle bob prompting the user to scroll */
+@keyframes pulsate {
+    0%, 100% {
+        transform: translateY(0);
+        opacity: 1;
+    }
+    50% {
+        transform: translateY(8px);
+        opacity: 0.6;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .feather-arrow-down {
+        animation: none;
+    }
+}
  
 
 

@@ -73,7 +73,7 @@
   .slider-nav {
     font-size: 60px;
     color: #fff;
-    padding: 10px;
+    padding: var(--space-8);
     cursor: pointer;
     user-select: none;
     z-index: 2;

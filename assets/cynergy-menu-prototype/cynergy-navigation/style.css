@@ -1,0 +1,736 @@
+/* ==========================================================================
+   Cynergy navigation
+   Built from the Figma file "Cynergy Information Architecture".
+   ========================================================================== */
+
+/* Self-hosted fallbacks. Segoe UI is used where installed (Windows); Open Sans
+   is a close humanist match for everyone else. Roboto is used in the search field. */
+   .search {
+  display: none !important;
+}
+@font-face {
+  font-family: "Open Sans";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("assets/fonts/open-sans-latin-400-normal.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Open Sans";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("assets/fonts/open-sans-latin-700-normal.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Roboto";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("assets/fonts/roboto-latin-400-normal.woff2") format("woff2");
+}
+
+:root {
+  /* Colour */
+  --white: #ffffff;
+  --ink: #21272a;              /* CoolGray/90 */
+  --black: #000000;
+  --border-bar: #dde1e6;       /* CoolGray/20 */
+  --border-field: #c1c7cd;     /* CoolGray/30 */
+  --placeholder: #697077;      /* CoolGray/60 */
+  --border-panel: #e6e6e6;
+  --heading-strong: #999999;   /* grey/40 */
+  --heading-soft: #b2b2b2;     /* grey/30 */
+  --button-border: #cccccc;    /* grey/20 */
+  --stage: #d1d1d1;
+
+  /* Spacing */
+  --space-4: 4px;
+  --space-8: 8px;
+  --space-12: 12px;
+  --space-16: 16px;
+  --space-24: 24px;
+  --space-32: 32px;
+  --space-48: 48px;
+  --space-64: 64px;
+
+  /* Type */
+  --font-ui: "Segoe UI", "Selawik", "Open Sans", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+  --font-field: "Roboto", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+
+  --bar-height: 60px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+/* Author display rules (e.g. display: flex on a panel) must not beat the hidden attribute */
+[hidden] {
+  display: none !important;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: var(--font-ui);
+  color: var(--black);
+  background: var(--stage);
+}
+
+ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+h2,
+h3,
+p {
+  margin: 0;
+}
+
+img {
+  display: block;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* Links underline on hover and keyboard focus */
+a:hover,
+a:focus-visible {
+  text-decoration: underline;
+}
+
+:focus-visible {
+  outline: 2px solid #0f62fe;
+  outline-offset: 2px;
+}
+
+/* ==========================================================================
+   Header bar
+   ========================================================================== */
+
+.site-header {
+  position: relative;
+  z-index: 10;
+}
+
+.bar {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--space-32);
+  height: var(--bar-height);
+  padding: 0 11px 0 20px;
+  background: var(--white);
+  /* Bottom rule drawn inside the 60px height so dropdowns start exactly at 60px */
+  box-shadow: inset 0 -1px 0 var(--border-bar);
+}
+
+.logo {
+  flex: none;
+  width: 171px;
+  height: 59px;
+}
+
+.logo img {
+  width: 171px;
+  height: 59px;
+  object-fit: cover;
+}
+
+/* ==========================================================================
+   Main menu
+   ========================================================================== */
+
+.main-nav {
+  flex: 1 1 auto;
+  min-width: 0;
+  align-self: stretch;
+}
+
+.menu {
+  display: flex;
+  align-items: stretch;
+  gap: var(--space-12);
+  height: 100%;
+}
+
+.menu__item {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.menu__link,
+.menu__trigger {
+  display: flex;
+  align-items: center;
+  padding: 12px var(--space-4);
+  font-family: var(--font-ui);
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1;
+  text-transform: uppercase;
+  text-align: left;
+  white-space: nowrap;
+  color: var(--ink);
+}
+
+.menu__trigger {
+  gap: 6px;
+}
+
+/* Work, People & culture and Tools & Support use 8px side padding in the design */
+.menu__item:nth-child(n + 3) .menu__trigger {
+  padding-inline: var(--space-8);
+}
+
+.menu__trigger:hover .menu__label,
+.menu__trigger:focus-visible .menu__label {
+  text-decoration: underline;
+}
+
+/* ==========================================================================
+   Search, ticker and icon buttons
+   ========================================================================== */
+
+.utilities {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+}
+
+.search {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+  width: 336px;
+  height: 37px;
+  padding: 12px var(--space-16);
+  border: 1px solid var(--border-field);
+  border-radius: 2px;
+  background: var(--white);
+}
+
+.search img {
+  flex: none;
+}
+
+.search input {
+  flex: 1;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  font-family: var(--font-field);
+  font-size: 16px;
+  line-height: 1.4;
+  color: var(--ink);
+}
+
+.search input::placeholder {
+  color: var(--placeholder);
+  opacity: 1;
+}
+
+.search input:focus-visible {
+  outline: none;
+}
+
+.search:focus-within {
+  outline: 2px solid #0f62fe;
+  outline-offset: 1px;
+}
+
+.search input::-webkit-search-cancel-button {
+  display: none;
+}
+
+.utilities__buttons {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 15px;
+  height: var(--bar-height);
+}
+
+.ticker {
+  position: relative;
+  display: flex;
+  align-items: center;
+  height: var(--bar-height);
+}
+
+.ticker__trigger {
+  display: flex;
+  align-items: center;
+  gap: var(--space-12);
+  min-width: 176px;
+  height: 38px;
+  padding: var(--space-8) var(--space-16);
+  background: var(--black);
+  border: 1px solid var(--button-border);
+  border-radius: 4px;
+  color: var(--white);
+  font-size: 20px;
+  line-height: 1;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.ticker__trigger:hover .ticker__symbol,
+.ticker__trigger:focus-visible .ticker__symbol {
+  text-decoration: underline;
+}
+
+.ticker__trigger:focus-visible {
+  outline-color: #0f62fe;
+}
+
+.ticker__symbol {
+  flex: 1;
+  text-align: left;
+}
+
+.ticker__symbol strong {
+  font-weight: 700;
+}
+
+.ticker__trigger img {
+  flex: none;
+}
+
+.icon-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+}
+
+.icon-btn--chat {
+  width: 23px;
+  height: 19px;
+}
+
+.icon-btn--collapse {
+  width: 37px;
+  height: 37px;
+}
+
+/* ==========================================================================
+   Dropdown panels (shared)
+   ========================================================================== */
+
+.panel {
+  position: absolute;
+  top: 100%;
+  left: var(--panel-left, 0);
+  z-index: 20;
+  background: var(--white);
+  box-shadow: 0 4px 4px rgba(0, 0, 0, 0.1);
+  text-align: left;
+}
+
+.panel:not([hidden]) {
+  animation: panel-in 140ms ease-out;
+}
+
+@keyframes panel-in {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.panel__title {
+  display: flex;
+  align-items: center;
+  height: 77px;
+  padding: var(--space-24) var(--space-48);
+  font-size: 20px;
+  font-weight: 400;
+  line-height: 1.49;
+  color: var(--black);
+  background: var(--white);
+  border-bottom: 1px solid var(--border-panel);
+}
+
+.panel__body {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-48);
+  padding: var(--space-24) var(--space-48) var(--space-48);
+  background: var(--white);
+}
+
+.col {
+  flex: none;
+  width: 210px;
+}
+
+.col--stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-48);
+}
+
+.group__title {
+  height: 16px;
+  margin-bottom: var(--space-16);
+  font-family: var(--font-ui);
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.66;
+  text-transform: uppercase;
+  color: var(--heading-soft);
+}
+
+.group__list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+}
+
+.group__list li {
+  display: flex;
+}
+
+.group__list a {
+  display: block;
+  font-size: 16px;
+  line-height: 20px;
+  color: var(--black);
+  white-space: nowrap;
+}
+
+.group + .group {
+  margin-top: var(--space-48);
+}
+
+.col--stack > .group + .group {
+  margin-top: 0;
+}
+
+/* Links with an external-link icon */
+.group__list a.has-icon {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-12);
+}
+
+/* Icon sits on the bottom edge of the 20px row, as in the design */
+.group__list a.has-icon img {
+  flex: none;
+  align-self: flex-end;
+}
+
+/* ==========================================================================
+   Our company
+   ========================================================================== */
+
+.panel--company {
+  --panel-left: -19px;
+  display: flex;
+  width: 1079px;
+  min-height: 428px;
+  box-shadow: 0 4px 2px rgba(0, 0, 0, 0.1);
+}
+
+.panel--company .group__title {
+  color: var(--heading-strong);
+}
+
+.panel--company .half {
+  display: flex;
+  flex-direction: column;
+}
+
+.panel--company .half--left {
+  width: 557px;
+  border-right: 1px solid var(--border-panel);
+}
+
+.panel--company .half--right {
+  width: 522px;
+  border-left: 1px solid var(--border-panel);
+}
+
+.panel--company .half--right .panel__title {
+  padding-left: var(--space-64);
+}
+
+.panel--company .half--right .panel__body {
+  padding-left: var(--space-64);
+}
+
+.panel--company .half .panel__body {
+  flex: 1;
+  min-height: 351px;
+}
+
+.group--wide {
+  width: 100%;
+}
+
+.group__list--columns {
+  display: grid;
+  grid-template-columns: repeat(2, 210px);
+  grid-auto-flow: column;
+  grid-template-rows: repeat(9, auto);
+  column-gap: var(--space-48);
+}
+
+/* ==========================================================================
+   Work
+   ========================================================================== */
+
+.panel--work {
+  --panel-left: -42px;
+  width: 610px;
+  box-shadow: 0 4px 2px rgba(0, 0, 0, 0.1);
+}
+
+.panel--work .panel__body {
+  height: 391px;
+}
+
+.panel--work .group__title {
+  color: var(--heading-strong);
+}
+
+.panel--work .col--stack {
+  width: 263px;
+}
+
+.panel--work .col:last-child {
+  width: 197px;
+}
+
+/* ==========================================================================
+   People & culture
+   ========================================================================== */
+
+.panel--people {
+  --panel-left: -37px;
+  width: 771px;
+}
+
+.panel--people .panel__body {
+  height: 359px;
+}
+
+.panel--people .col:nth-child(1) {
+  width: 197px;
+}
+
+.panel--people .col:nth-child(2) {
+  width: 233px;
+}
+
+.panel--people .col:nth-child(3) {
+  width: 172px;
+}
+
+/* ==========================================================================
+   Tools & Support
+   ========================================================================== */
+
+.panel--tools {
+  --panel-left: -40px;
+  width: 544px;
+}
+
+.panel--tools .panel__body {
+  min-height: 436px;
+}
+
+.panel--tools .group__list {
+  gap: var(--space-12);
+}
+
+.panel--tools .group__list a {
+  height: 20px;
+  font-size: 18px;
+  line-height: 1.45;
+}
+
+.panel--tools .col:first-child {
+  width: 226px;
+}
+
+.panel--tools .col:last-child {
+  width: 174px;
+}
+
+/* ==========================================================================
+   Stock ticker dropdown
+   ========================================================================== */
+
+.panel--ticker {
+  left: 50%;
+  width: 223px;
+  transform: translateX(-50%);
+  box-shadow: none;
+  background: transparent;
+}
+
+.panel--ticker:not([hidden]) {
+  animation-name: panel-in-centered;
+}
+
+@keyframes panel-in-centered {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -4px);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+}
+
+.ticker__quote {
+  min-height: 174px;
+  padding: var(--space-24) var(--space-24) 0;
+  text-align: center;
+  background: var(--white);
+  box-shadow: 0 4px 4px rgba(0, 0, 0, 0.1);
+  position: relative;
+}
+
+/* Divider sits on the bottom edge of the price block, inset 24px each side */
+.ticker__quote::after {
+  content: "";
+  position: absolute;
+  left: var(--space-24);
+  right: var(--space-24);
+  bottom: 0;
+  height: 1px;
+  background: var(--heading-soft);
+}
+
+.ticker__exchange {
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.14;
+}
+
+.ticker__price {
+  margin-top: 0;
+  font-size: 34px;
+  font-weight: 700;
+  line-height: 1.14;
+  text-transform: uppercase;
+}
+
+.ticker__change,
+.ticker__date {
+  font-size: 18px;
+  line-height: 20px;
+}
+
+.ticker__change {
+  margin-top: var(--space-12);
+}
+
+.ticker__date {
+  margin-top: var(--space-12);
+}
+
+.ticker__links {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-8);
+  min-height: 105px;
+  padding: var(--space-16) var(--space-24) var(--space-24);
+  background: var(--white);
+  box-shadow: 0 4px 4px rgba(0, 0, 0, 0.1);
+}
+
+.ticker__links a {
+  font-size: 18px;
+  line-height: 1.45;
+  color: var(--black);
+}
+
+.ticker__stock-info {
+  display: flex;
+  align-items: center;
+  gap: var(--space-12);
+  min-width: 150px;
+  height: 28px;
+  white-space: nowrap;
+  border-bottom: 1px solid var(--black);
+}
+
+.ticker__stock-info:hover,
+.ticker__stock-info:focus-visible {
+  text-decoration: underline;
+}
+
+.ticker__stock-matters {
+  text-decoration: underline;
+}
+
+/* ==========================================================================
+   Page stage (demo area under the bar)
+   ========================================================================== */
+
+.stage {
+  min-height: calc(100vh - var(--bar-height));
+  display: grid;
+  place-items: center;
+  padding: var(--space-24);
+}
+
+.stage__hint {
+  font-size: 16px;
+  color: #6f6f6f;
+}
+
+/* ==========================================================================
+   Smaller screens
+   The design is a desktop navigation, so below these widths the
+   search field is dropped to keep the bar from overflowing.
+   ========================================================================== */
+
+@media (max-width: 1260px) {
+  .search {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .panel:not([hidden]) {
+    animation: none;
+  }
+}

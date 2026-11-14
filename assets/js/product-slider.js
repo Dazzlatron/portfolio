@@ -7,6 +7,9 @@ document.addEventListener("DOMContentLoaded", function () {
   let modalSwiper = null;
   let currentIndex = 0;
 
+  // Pages without the image modal have nothing to wire up
+  if (!modal || !images.length) return;
+
   // Check if Swiper is available
   if (typeof Swiper === 'undefined') {
     console.error('Swiper is not loaded. Please check if swiper-bundle.min.js is included.');

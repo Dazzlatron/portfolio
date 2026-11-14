@@ -56,7 +56,7 @@ class ContactSection extends HTMLElement {
               </div>
               <div class="row icon-row">
                 <div class="icon"><img class="ico-linkedin" src="../assets/images/linkedin-icon-2.svg" loading="lazy"/></div>
-                <div class="icon-text"><a class="description" href="https://www.linkedin.com/in/darynhigginson?lipi=urn%3Ali%3Apage%3Ad_flagship3_profile_view_base_contact_details%3BUmNU5IfNRbexSo5yPa5PMQ%3D%3D" target="_blank">LinkedIn</a></div>
+                <div class="icon-text"><a class="description" href="https://www.linkedin.com/in/darynhigginson" target="_blank" rel="noopener">LinkedIn</a></div>
               </div>
               <div class="row icon-row">
                 <div class="icon"><img class="ico-linkedin" src="../assets/images/bluesky-logo.svg" loading="lazy"/></div>

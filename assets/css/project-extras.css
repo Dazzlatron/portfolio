@@ -73,7 +73,7 @@
   .slider-nav {
     font-size: 60px;
     color: #fff;
-    padding: 10px;
+    padding: var(--space-8);
     cursor: pointer;
     user-select: none;
     z-index: 2;
@@ -170,11 +170,11 @@
 }
 .tabs-icon {
   height: 15px;
-  margin-right:8px;
+  margin-right:var(--space-8);
 }
 .project-icon {
   height: 15px;
-  margin-right:8px;
+  margin-right:var(--space-8);
 }
 .tab p {
   margin: 0;
@@ -185,10 +185,10 @@
     position: relative;
     display: flex;
     border: 1px solid var(--light-border);
-    border-radius: 50px;
-    padding: 5px;
+    border-radius: var(--radius-pill);
+    padding: var(--space-4);
     width: fit-content;
-    margin-bottom: 30px;
+    margin-bottom: var(--space-32);
     width: 100%;
     background: #fbfbfb;
   }
@@ -199,9 +199,9 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    padding: 10px 20px;
+    padding: var(--space-8) var(--space-24);
     flex: 1;
-    border-radius: 50px;
+    border-radius: var(--radius-pill);
     font-size: 14px;
     font-weight: 500;
     transition: color 0.3s ease;
@@ -209,7 +209,7 @@
   }
 
   .tab i {
-    margin-right: 8px;
+    margin-right: var(--space-8);
     font-style: normal; /* placeholder for icons */
   }
 
@@ -226,7 +226,7 @@
     width: calc((100% - 10px) / 3); /* adjust for 3 tabs */
     background: #f0f0f0;
     background: linear-gradient(47deg,rgb(240, 240, 240) 0%, rgb(243, 243, 243) 100%);
-    border-radius: 50px;
+    border-radius: var(--radius-pill);
     
     transition: transform 0.3s ease;
   }

@@ -55,8 +55,8 @@
   }
   body.dark-mode .highlight-box {
       border: 1px solid var(--dark-hover);
-      border-radius: 10px;
-      padding: 3rem;
+      border-radius: var(--radius-lg);
+      padding: var(--space-48);
     }
   body.dark-mode .project-hero {
     border:1px solid #858585;
@@ -71,7 +71,7 @@
     width: 25px;
     height: 3px;
     background: var(--dark-text);
-    border-radius: 5px;
+    border-radius: var(--radius-sm);
     transition: all .3s ease-in-out;
   }
   body.dark-mode .arrow-svg path {
@@ -128,7 +128,7 @@
   body.dark-mode .slide p {
     color: var(--dark-text);
   }
-body.dark-mode h3.small-header {
+body.dark-mode p.small-header {
     color: var(--dark-text);
 }
 body.dark-mode #footer-bg::before {
@@ -167,7 +167,7 @@ body.dark-mode #hero-section::after {
     background: linear-gradient(to bottom, rgba(18, 18, 18, 0) 50%, #121212 90%);
 }
 
-body.dark-mode h1.my-name, body.dark-mode h2.title{
+body.dark-mode h1.my-name, body.dark-mode p.title{
     color: var(--dark-text);
 }
 body.dark-mode .project-left:hover::before {
@@ -259,7 +259,7 @@ body.dark-mode .feather-arrow-down {
     display: flex;
     align-items: center;
     margin-left: auto;
-   cursor: none !important;
+    cursor: pointer;
 }
 
 .theme-switch svg {
@@ -293,7 +293,7 @@ body.dark-mode #logo-wave rect[fill="black"] {
 .toggle-switch {
   width: 43px;
   height: 20px;
-  border-radius: 19px;
+  border-radius: var(--radius-pill);
   border: 1px solid var(--light-dark-border);
   background: var(--light-bg);
   position: relative;

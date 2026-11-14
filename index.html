@@ -9,9 +9,9 @@
     <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
     <meta http-equiv="Pragma" content="no-cache">
     <meta http-equiv="Expires" content="0">
-    <title>Daryn Higginson | UX Designer & Front-End Developer Portfolio</title>
-    <meta name="description" content="Portfolio of Daryn Higginson — UX designer and front-end developer based in London. Case studies in product design, user research, interaction design, and web development.">
-    <meta name="keywords" content="UX designer, UI designer, front-end developer, product designer, web designer, interaction design, user experience, user research, design portfolio, London designer, UX portfolio, responsive web design, Figma, design systems">
+    <title>Daryn Higginson | Design Engineer Portfolio</title>
+    <meta name="description" content="Portfolio of Daryn Higginson, a Design Engineer based in London. Case studies in product design, user research, interaction design, and web development.">
+    <meta name="keywords" content="Design Engineer, UX designer, UI designer, front-end developer, product designer, web designer, interaction design, user experience, user research, design portfolio, London designer, UX portfolio, responsive web design, Figma, design systems">
     <meta name="author" content="Daryn Higginson">
     <meta name="robots" content="index, follow">
     <link rel="canonical" href="https://darynhigginson.com/">
@@ -19,14 +19,14 @@
     <!-- Open Graph / Social sharing -->
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://darynhigginson.com/">
-    <meta property="og:title" content="Daryn Higginson | UX Designer & Front-End Developer">
-    <meta property="og:description" content="Portfolio of Daryn Higginson — UX designer and front-end developer based in London. Case studies in product design, user research, and web development.">
+    <meta property="og:title" content="Daryn Higginson | Design Engineer">
+    <meta property="og:description" content="Portfolio of Daryn Higginson, a Design Engineer based in London. Case studies in product design, user research, and web development.">
     <meta property="og:image" content="https://darynhigginson.com/assets/images/og-preview.png">
 
     <!-- Twitter card -->
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Daryn Higginson | UX Designer & Front-End Developer">
-    <meta name="twitter:description" content="Portfolio of Daryn Higginson — UX designer and front-end developer based in London.">
+    <meta name="twitter:title" content="Daryn Higginson | Design Engineer">
+    <meta name="twitter:description" content="Portfolio of Daryn Higginson, a Design Engineer based in London.">
     <meta name="twitter:image" content="https://darynhigginson.com/assets/images/og-preview.png">
     <!-- Critical dark mode CSS - loads first, dark by default -->
      <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -64,27 +64,23 @@
   margin: auto;
     } }
     </style>
-    <!-- Set dark mode immediately, before DOM loads -->
+    <!-- Dark mode is the default (set on the body tag); only a saved light choice removes it -->
     <script>
       (function() {
-        // Check for saved preference, default to dark if none
-        var savedTheme = localStorage.getItem('theme');
-        if (savedTheme !== 'light') {
-          // Apply dark mode immediately
-          document.documentElement.classList.add('dark-mode-ready');
-          // Will be applied to body once it exists
-          if (document.body) {
-            document.body.classList.add('dark-mode');
-          } else {
-            // Wait for body to exist
-            var observer = new MutationObserver(function(mutations) {
-              if (document.body) {
-                document.body.classList.add('dark-mode');
-                observer.disconnect();
-              }
-            });
-            observer.observe(document.documentElement, { childList: true });
-          }
+        var savedTheme = null;
+        try {
+          savedTheme = localStorage.getItem('theme');
+        } catch (e) {
+          // Storage blocked: stay on the dark default
+        }
+        if (savedTheme === 'light') {
+          var observer = new MutationObserver(function() {
+            if (document.body) {
+              document.body.classList.remove('dark-mode');
+              observer.disconnect();
+            }
+          });
+          observer.observe(document.documentElement, { childList: true });
         }
       })();
     </script>
@@ -98,6 +94,7 @@
 <link href=" https://cdn.jsdelivr.net/npm/boxicons@2.1.4/css/boxicons.min.css " rel="stylesheet">
     <!-- CSS files - load synchronously to prevent FOUC -->
     <link rel="stylesheet" href="/assets/fonts/fonts.css">
+    <link rel="stylesheet" href="/assets/css/tokens.css">
     <link rel="stylesheet" href="/assets/css/dark-mode.css">
     <link rel="stylesheet" href="/assets/css/styles.css">
 
@@ -110,9 +107,9 @@
     <link rel="stylesheet" href="/assets/css/device-styles.css">
     <link rel="stylesheet" href="/assets/css/grid-column-layout.css">
     <link rel="stylesheet" href="/assets/css/image-styles.css">
-    <link rel="stylesheet" href="/assets/css/cursor-effects.css">
     <link rel="stylesheet" href="/assets/css/skills-section.css">
     <link rel="stylesheet" href="/assets/css/testimonial-slider.css">
+    <link rel="stylesheet" href="/assets/css/accessibility.css">
     <!-- Show content once CSS is loaded - runs immediately -->
     <script>
       (function() {
@@ -219,17 +216,17 @@
 }
     #hero-section {
       top:40px;
-      height:40vh;
+      height:50vh;
       min-height: unset;
     }
    }
   @media (max-width: 768px) {
      .main-content {
-    padding: 10px;
+    padding: var(--space-8);
     margin-top: 0;
   }
     #mobile-tablet-header {
-  padding: 0 10px;
+  padding: 0 var(--space-8);
 }
     #hero-section {
       top:40px;
@@ -258,17 +255,13 @@
   });
 </script>
 </head>
-<body style="cursor: none !important;">
-  <audio id="hoverSound" preload="auto">
-    <source src="assets/sounds/notification-1-269296.mp3" type="audio/mpeg">
-  </audio>
-  
+<body class="dark-mode">
 
 
   <header id="mobile-tablet-header" class="header hidden">
     <div class="nav-wrapper">
       <div class="logo">
-        <img class="top-nav-logo" src="assets/images/Logo-animation_rollover_05.25.gif" alt="Logo">
+        <img class="top-nav-logo" src="assets/images/logo-animation_rollover_05.25.gif" alt="Daryn Higginson logo">
       </div>
       
       
@@ -287,43 +280,32 @@
       </ul>
       
       <nav class="main-nav">
-        <div class="menu-btn" id="menu-btn">
+        <button type="button" class="menu-btn btn-reset" id="menu-btn" aria-label="Open navigation menu" aria-expanded="false" aria-controls="nav-links">
           <div class="menu-btn__burger"></div>
-        </div> <!-- Hamburger -->
-        <div class="theme-switch" title="Toggle dark mode">
+        </button> <!-- Hamburger -->
+        <button type="button" class="theme-switch btn-reset" title="Toggle dark mode" aria-label="Toggle dark/light mode">
           <div class="toggle-switch">
             <div class="toggle-ball"></div>
           </div>
-        </div>
+        </button>
       </nav>
     </div>
   </header>
   
   <!-- Mobile navigation moved outside header to fix stacking context -->
-  <ul class="nav-links">
+  <ul class="nav-links" id="nav-links" aria-label="Mobile navigation">
     <li><a href="#projects">Projects</a></li>
     <li><a href="#about-me">About me</a></li>
     <li><a href="#contact" >Contact</a></li>
   </ul>
 
-<section id="hero-section" class="hero">
-    <canvas id="dotCanvas"></canvas>
+<section id="hero-section" class="hero" aria-label="Introduction">
+    <canvas id="dotCanvas" aria-hidden="true"></canvas>
     <div class="hero">
     <div class="logo-header" data-speed="0.3">
         <div id="hoverTarget" class="logo-box hover-target">
             <svg id="logo-wave" width="200" height="166" viewBox="0 0 200 166" fill="none" xmlns="http://www.w3.org/2000/svg" style="overflow: visible; cursor: pointer;">
-				<style>
-				  rect {
-					transform-origin: center;
-				  }
-			  
-				  @keyframes pop {
-					0%, 100% { transform: scale(1); }
-					50% { transform: scale(1.25); }
-				  }
-				</style>
-			  
-				<!-- Your rects here -->
+				<!-- rects -->
 				<rect y="103.694" width="26.7597" height="26.7597" rx="4" fill="black"/>
 				<rect x="69.1289" y="103.694" width="26.7597" height="26.7597" rx="4" fill="black"/>
 				<rect x="69.1289" y="34.5647" width="26.7597" height="26.7597" rx="4" fill="black"/>
@@ -348,9 +330,9 @@
 <h1 class="my-name">
     Daryn Higginson
 </h1>
-<h2 class="title">
+<p class="title">
     Design Engineer
-</h2>
+</p>
 
         </div>
        
@@ -362,8 +344,8 @@
 <div class="scroll">
     <div class="black-arrow">
       <span id="projects" class="fly-in-element trigger"></span>
-      <a href="#projects">
-      <svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 24 24" fill="none" stroke="#0c0c0c" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="feather feather-arrow-down">
+      <a href="#projects" aria-label="Scroll to projects">
+      <svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 24 24" fill="none" stroke="#0c0c0c" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="feather feather-arrow-down">
           <g>
             
             <line x1="12" y1="5" x2="12" y2="19"></line>
@@ -373,34 +355,34 @@
     </a>
     </div>
 </div>
-<aside class="side-nav">
-  <nav id="top-nav">
+<aside class="side-nav" aria-label="Site navigation">
+  <nav id="top-nav" aria-label="Page sections">
     <div class="nav-style">
       
-        <img class="top-logo visible" src="assets/images/Logo-animation_rollover_05.25.gif">
+        <img class="top-logo visible" src="assets/images/logo-animation_rollover_05.25.gif" alt="Daryn Higginson logo">
       
         <ul>
             
-            <li class="nav-item"><a href="#projects"><span class="nav-text">&nbsp;Projects&nbsp;</span><span class="nav-arrow"><svg class="arrow-svg" width="12" height="12" viewBox="0 0 13 13" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 12L1 1" stroke="#A6A6A6" stroke-width="2" stroke-linecap="round"/><path d="M12 3V12H3" stroke="#A6A6A6" stroke-width="2" stroke-linecap="round"/></svg></span></a></li>
-            <li class="nav-item"><a href="#about-me"><span class="nav-text">&nbsp;About&nbsp;me&nbsp;</span><span class="nav-arrow"><svg class="arrow-svg" width="12" height="12" viewBox="0 0 13 13" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 12L1 1" stroke="#A6A6A6" stroke-width="2" stroke-linecap="round"/><path d="M12 3V12H3" stroke="#A6A6A6" stroke-width="2" stroke-linecap="round"/></svg></span></a></li>
-            <li class="nav-item"><a href="#contact" ><span class="nav-text">&nbsp;Contact&nbsp;</span><span class="nav-arrow"><svg class="arrow-svg" width="12" height="12" viewBox="0 0 13 13" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 12L1 1" stroke="#A6A6A6" stroke-width="2" stroke-linecap="round"/><path d="M12 3V12H3" stroke="#A6A6A6" stroke-width="2" stroke-linecap="round"/></svg></span></a></li>
+            <li class="nav-item"><a href="#projects"><span class="nav-text">&nbsp;Projects&nbsp;</span><span class="nav-arrow" aria-hidden="true"><svg class="arrow-svg" width="12" height="12" viewBox="0 0 13 13" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 12L1 1" stroke="#A6A6A6" stroke-width="2" stroke-linecap="round"/><path d="M12 3V12H3" stroke="#A6A6A6" stroke-width="2" stroke-linecap="round"/></svg></span></a></li>
+            <li class="nav-item"><a href="#about-me"><span class="nav-text">&nbsp;About&nbsp;me&nbsp;</span><span class="nav-arrow" aria-hidden="true"><svg class="arrow-svg" width="12" height="12" viewBox="0 0 13 13" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 12L1 1" stroke="#A6A6A6" stroke-width="2" stroke-linecap="round"/><path d="M12 3V12H3" stroke="#A6A6A6" stroke-width="2" stroke-linecap="round"/></svg></span></a></li>
+            <li class="nav-item"><a href="#contact" ><span class="nav-text">&nbsp;Contact&nbsp;</span><span class="nav-arrow" aria-hidden="true"><svg class="arrow-svg" width="12" height="12" viewBox="0 0 13 13" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 12L1 1" stroke="#A6A6A6" stroke-width="2" stroke-linecap="round"/><path d="M12 3V12H3" stroke="#A6A6A6" stroke-width="2" stroke-linecap="round"/></svg></span></a></li>
         
         </ul>
-        <div class="theme-switch" title="Toggle dark mode">
+        <button type="button" class="theme-switch btn-reset" title="Toggle dark mode" aria-label="Toggle dark/light mode">
           <div class="toggle-switch">
             <div class="toggle-ball"></div>
           </div>
-        </div>
+        </button>
     </div>
    
 </nav>
-<div class="top">
-  <img class="to-top-icon" src="assets/images/to-top.svg">
+<div class="top" role="button" tabindex="0" aria-label="Back to top">
+  <img class="to-top-icon" src="assets/images/to-top.svg" alt="">
 </div>
 </aside>
 <main data-barba="container" data-barba-namespace="index">
 <div class="center-content">
-  <main class="main-content">
+  <div class="main-content main-inner">
 
     <!--Projects section web component  start-->
     <projects-section></projects-section>
@@ -408,7 +390,7 @@
 
   <section class="about-me">
     
-    <div class="spacer-8rem"></div>
+    <div class="spacer-6rem"></div>
     
     <span id="about-me" class="anchor"></span>
     <div class="heading row parallax">
@@ -424,43 +406,42 @@
        
          <div class="col col-about-2">
       
-          <img class="profile-pic-wrap hide-on-desktop" src="assets/images/Profile-pic.png" loading="lazy">
-          <p class="biriyani-light description">I'm Daryn, a Design Engineer with a decade of experience in web design and development, and a year specialising in UX. I work across the full process: research, strategy, design, and build, creating web experiences that are as considered under the hood as they look on screen.
-            <br><br>
-            I enjoy creating, collaborating, and learning, whether that's exploring new design trends, experimenting with AI tooling, or diving into something completely unrelated.
-Outside of work you'll find me making music, practicing jiu-jitsu, cooking, gardening, or getting lost in a good film or podcast.
-             </p>
+          <img class="profile-pic-wrap hide-on-desktop" src="assets/images/profile-pic.jpg" width="800" height="800" loading="lazy" alt="Portrait of Daryn Higginson">
+          <p class="biriyani-light description bio">I'm Daryn, a Design Engineer with a decade across web design and development, now working end-to-end with UX at the centre. I work across research, strategy, design, build, and governance, so the web experiences I create are as considered under the hood as they look on screen. 
+          
+Outside of that, I'm happiest making things and following curiosity wherever it goes, whether that's experimenting with AI tooling, chasing a new design trend, or diving into something completely unrelated. Away from the screen you'll find me making music, practising jiu-jitsu, cooking, gardening, or getting lost in a good film or podcast. 
+</p>
              
          </div>  
       </div>
       <div class=" parallax">
       <div class="heading row ">
-        <div class="spacer-6rem"></div>
-        <h3 class="small-header center-txt">MY PHILOSOPHY</h3>
-        <h2 class="section-header-28 center-txt">Where Design and Function Meet<span class="rdot">.</span></h2>
+        <div class="spacer-4rem"></div>
+        <p class="small-header center-txt">WORKING THEORY</p>
+        <h2 class="section-header-28 center-txt">Creativity + Technology<span class="rdot">.</span></h2>
         <div class="spacer-6rem"></div>
       </div>
       
       <div class="row row-2 phil-row">
        
         <div class="col phil-col">
-          <div class="phil-box creativity"><img class="phil-icon creativity-icon" alt="creativity" src="assets/images/creativity-icon.svg" loading="lazy"/>
+          <div class="phil-box creativity"><img class="phil-icon creativity-icon" alt="" src="assets/images/creativity-icon.svg" loading="lazy"/>
           <h3 class="section-header">Creativity</h3>
-          <p class="biriyani-light description"> Creativity is at the heart of what I do—it helps me solve problems, design, and stay inspired. It's even behind the music I listen to while I work. Imagine a world without art or&nbsp;expression!</p>
+          <p class="biriyani-light description">Creativity is at the core of everything I make. It's how I solve problems, how I stay curious, and it even shapes the music I've got on while I work. A world without art or expression is one I'd rather not&nbsp;picture.</p>
         </div>
       </div>
         <div class="col fixed phil-col"><img class="plus-icon pne" alt="plus" src="assets/images/red-plus-28.svg" loading="lazy"></div>
         <div class="col phil-col">
-          <div class="phil-box technology"><img class="phil-icon technology-icon" alt="technology" src="assets/images/technology-icon.svg" loading="lazy"/>
+          <div class="phil-box technology"><img class="phil-icon technology-icon" alt="" src="assets/images/technology-icon.svg" loading="lazy"/>
             <h3 class="section-header">Technology</h3>
-            <p class="biriyani-light description">With technology we can turn ideas into reality, push the boundaries of communication, and solve real-world problems. We can also create intuitive and functional&nbsp;applications. </p>
+            <p class="biriyani-light description">Technology is where those ideas actually become real. It's the craft that turns a sketch into something people can click, use, and feel. Honestly, the build is half the&nbsp;fun.</p>
           </div>
         </div>
         <div class="col fixed phil-col"><img class="equals-icon pne" alt="equals" src="assets/images/red-equal.svg" loading="lazy"></div>
         <div class="col phil-col">
-          <div class="phil-box magic"><img class="phil-icon magic-icon" alt="magic" src="assets/images/magic-icon.svg" loading="lazy"/>
-            <h3 class="section-header">Magic</h3>
-            <p class="biriyani-light description">By blending creativity with technology, you spark innovation and create magic. That's why it's important to keep learning and stay curious about&nbsp;both.</p>
+          <div class="phil-box magic"><img class="phil-icon magic-icon" alt="" src="assets/images/magic-icon.svg" loading="lazy"/>
+            <h3 class="section-header">The Sweet Spot</h3>
+            <p class="biriyani-light description">Put the two together and something clicks. It's the good feeling when the design and the code behind it finally move as one thing, and it's what keeps me&nbsp;learning.</p>
           </div>
         </div>
       </div>
@@ -500,10 +481,9 @@ Outside of work you'll find me making music, practicing jiu-jitsu, cooking, gard
                      <div class="skill-card">HTML5</div>
                      <div class="skill-card">CSS3</div>
                      <div class="skill-card">JavaScript</div>
-                     <div class="skill-card">Tailwind CSS</div>
+                     <div class="skill-card">Tailwind / CSS</div>
                      <div class="skill-card">React</div>
                      <div class="skill-card">Git / GitHub</div>
-                     <div class="skill-card">Vite</div>
                    </div>
                  </div>
 
@@ -541,7 +521,7 @@ Outside of work you'll find me making music, practicing jiu-jitsu, cooking, gard
   <section class="quote-section parallax">
   <div class="heading row">
     <div class="spacer-3rem hide-on-ipad hide-on-mobile"></div>
-    <h3 class="small-header txt-center">TESTIMONIALS</h3>
+    <p class="small-header txt-center">TESTIMONIALS</p>
     <h2 class="section-header-28 txt-center">What my colleagues have to say about me<span class="rdot">.</span></h2>
   </div>
   <div class="spacer-3rem"></div>
@@ -553,7 +533,7 @@ Outside of work you'll find me making music, practicing jiu-jitsu, cooking, gard
         <div class="slide swiper-slide">
 
           <div class="quote-outline">
-          <img src="assets/images/quotation-2.svg" alt="quote" class="quote-icon" loading="lazy">
+          <img src="assets/images/quotation-2.svg" alt="" class="quote-icon" loading="lazy">
           
           <p>
             Working with Daryn over the last six years has been a&nbsp;joy.
@@ -579,10 +559,10 @@ Outside of work you'll find me making music, practicing jiu-jitsu, cooking, gard
         <div class="slide swiper-slide">
 
           <div class="quote-outline">
-          <img src="assets/images/quotation-2.svg" alt="quote" class="quote-icon" loading="lazy">
+          <img src="assets/images/quotation-2.svg" alt="" class="quote-icon" loading="lazy">
           
           <p>
-            Working with Daryn has been a consistently energizing experience. What stands out most is his eagerness to learn, contribute, and grow—he approaches every project with genuine enthusiasm and a can-do spirit that lifts the whole team.
+            Working with Daryn has been a consistently energizing experience. What stands out most is his eagerness to learn, contribute, and grow; he approaches every project with genuine enthusiasm and a can-do spirit that lifts the whole team.
 <br><br>
             Even when faced with unfamiliar challenges, Daryn doesn’t hesitate to dive in, ask thoughtful questions, and push himself to find solutions. His willingness to collaborate, take feedback, and iterate quickly makes him a reliable and adaptable teammate.
 <br><br>
@@ -602,7 +582,25 @@ Outside of work you'll find me making music, practicing jiu-jitsu, cooking, gard
           </div>
           </div>
         </div>
-        
+        <div class="slide swiper-slide">
+
+          <div class="quote-outline">
+          <img src="assets/images/quotation-2.svg" alt="" class="quote-icon" loading="lazy">
+          
+          <p>
+          Daryn is a highly skilled front-end developer who consistently delivers excellent work with care and precision. He asks the right questions, ensuring the final build aligns with both the creative vision and the project’s requirements. On top of his development expertise, his graphic design skills add a creative edge that elevates the overall quality of the work. He’s also a strong collaborator: easy to communicate with, thoughtful and great to bounce ideas off of. 
+          </p>
+          <div class="quotee-container">
+            <div class="photo">
+            <img src="assets/images/max-gilbert.jpeg" alt="" class="image" loading="lazy" />
+          </div>
+            <div class="details">
+              <span class="name">Max Gilbert</span>
+              <span class="title">Art Director,<br> CoStar Group</span>
+            </div>
+          </div>
+          </div>
+        </div>
         
       </div>
       <div class="swiper-button-next nav-btn"></div>
@@ -617,16 +615,12 @@ Outside of work you'll find me making music, practicing jiu-jitsu, cooking, gard
   
   <contact-section></contact-section>
 
-  </main>
+  </div>
 </div>
 </main>
 
 
 <div id="footer-bg"></div>
-<div class="cursor">
-  <div class="cursor-core"></div>
-  <div class="cursor-ring"></div>
-</div>
 
 <!--<img class="side-image" src="assets/images/0-1.svg"/>-->
 
@@ -659,7 +653,7 @@ Outside of work you'll find me making music, practicing jiu-jitsu, cooking, gard
   const nav = document.getElementById('top-nav');
   const topElement = document.querySelector('.top');
   const hero = document.querySelector('.hero');
-  
+
   // If no hero exists, show nav and top immediately
   if (!hero) {
     nav.classList.add('nav-visible');
@@ -667,35 +661,26 @@ Outside of work you'll find me making music, practicing jiu-jitsu, cooking, gard
     return;
   }
 
-  // Create intersection observer
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-      if (!entry.isIntersecting) {
-        // Hero is out of view - show nav and top
-        nav.classList.add('nav-visible');
-        if (topElement) topElement.classList.add('top-visible');
-      } else {
-        // Hero is in view - hide nav and top
-        nav.classList.remove('nav-visible');
-        if (topElement) topElement.classList.remove('top-visible');
-      }
-    });
-  }, {threshold: 0.15});
+  // Reveal the sticky nav once the hero is mostly scrolled past.
+  // Lower factor = nav appears sooner (1 = only once the hero is fully gone).
+  const REVEAL_FACTOR = 0.55;
+  let ticking = false;
 
-  // Observe the hero section
-  observer.observe(hero);
-  
-  // Fallback for older browsers
+  function updateNav() {
+    const trigger = (hero.offsetTop + hero.offsetHeight) * REVEAL_FACTOR;
+    const show = window.scrollY > trigger;
+    nav.classList.toggle('nav-visible', show);
+    if (topElement) topElement.classList.toggle('top-visible', show);
+  }
+
   window.addEventListener('scroll', function() {
-    const heroBottom = hero.offsetTop + hero.offsetHeight;
-    if (window.scrollY > heroBottom) {
-      nav.classList.add('nav-visible');
-      if (topElement) topElement.classList.add('top-visible');
-    } else {
-      nav.classList.remove('nav-visible');
-      if (topElement) topElement.classList.remove('top-visible');
+    if (!ticking) {
+      window.requestAnimationFrame(function() { updateNav(); ticking = false; });
+      ticking = true;
     }
-  });
+  }, { passive: true });
+
+  updateNav();
 });
   </script>
  <script>
@@ -730,28 +715,7 @@ Outside of work you'll find me making music, practicing jiu-jitsu, cooking, gard
 
 <script async src="https://maps.googleapis.com/maps/api/js?key=AIzaSyAHH4qPPTzoAu1qKM2GRi-lSgl_CICuQh4&callback=initMap&loading=async"></script>
 <script src="assets/js/top-nav.js" defer></script>
-<script>
-  var hoverAudio = document.getElementById('hoverSound');
-  var scrollAudio = document.getElementById('scrollSound');
-  var hoverTarget = document.getElementById('hoverTarget');
-
-  if (hoverTarget && hoverAudio) {
-    hoverTarget.addEventListener('mouseenter', function() {
-      hoverAudio.currentTime = 0;
-      hoverAudio.play().catch(function() {});
-    });
-  }
-
-  if (scrollAudio) {
-    function playScrollSound() {
-      scrollAudio.play().catch(function() {});
-      window.removeEventListener('scroll', playScrollSound);
-    }
-    window.addEventListener('scroll', playScrollSound);
-  }
-</script>
 <!--READ MORE JS -->
-<script src="assets/js/cursor-effects.js"> </script>
 <script src="assets/js/links.js" defer></script>
 <script src="assets/js/projects-section.js" defer></script>
 <script src="assets/js/contact.js" defer></script>

@@ -1,0 +1,110 @@
+/* In-page index: mirrors .side-nav on the right of .main-content */
+.page-index-item a:hover {
+  cursor: pointer !important;
+}
+.page-index {
+  position: fixed;
+  top: 5rem;
+  left: calc(50% + 605px);
+  width: min(200px, calc(50vw - 605px - 1rem));
+  z-index: 9;
+}
+
+/* Same entrance as #top-nav (slides down from above, fades in) */
+#page-index-nav {
+  transform: translateY(-100%);
+  opacity: 0;
+  transition: transform 0.7s cubic-bezier(0.25, 0.1, 0.25, 1),
+              opacity 0.4s ease;
+  will-change: transform, opacity;
+}
+
+#page-index-nav.nav-visible {
+  transform: translateY(0);
+  opacity: 1;
+}
+
+.page-index-title {
+  margin: 0 0 12px;
+  padding-left: 14px;
+  font-family: 'biryanilight';
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #a6a6a6;
+}
+
+.page-index-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-left: 1px solid var(--light-border);
+}
+
+.page-index-item a {
+  position: relative;
+  display: block;
+  padding: 5px 0 5px 14px;
+  font-family: 'biryanilight';
+  font-size: 10px;
+  color: #7a7a7a;
+  text-decoration: none;
+  cursor: none !important;
+  transition: color 0.15s ease, transform 0.3s ease;
+}
+
+.page-index-item {
+  position: relative;
+}
+
+/* Marker lives on the li so it stays put while the link text shifts on hover */
+.page-index-item::before {
+  content: "";
+  position: absolute;
+  left: -1px;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: var(--red-accent);
+  transform: scaleY(0);
+  transition: transform 0.3s ease;
+}
+
+.page-index-item a:hover {
+  color: var(--light-text);
+  transform: translateX(4px);
+}
+
+.page-index-item.selected a {
+  color: var(--light-text);
+}
+
+.page-index-item.selected::before {
+  transform: scaleY(1);
+}
+
+body.dark-mode .page-index-list {
+  border-left-color: var(--dark-border);
+}
+
+body.dark-mode .page-index-item a:hover,
+body.dark-mode .page-index-item.selected a {
+  color: var(--dark-text);
+}
+
+.anchor {
+  scroll-margin-top: 2rem;
+}
+
+@media screen and (min-width: 1180px) and (max-width: 1450px) {
+  .page-index {
+    left: calc(50% + 455px + 2rem);
+    width: calc(50vw - 425px - 3rem);
+  }
+}
+
+@media only screen and (max-width: 1180px) {
+  .page-index {
+    display: none;
+  }
+}

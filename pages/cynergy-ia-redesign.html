@@ -1,0 +1,1624 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daryn Higginson | Cynergy IA Redesign</title>
+    <!-- Critical dark mode CSS - loads first, dark by default -->
+    <style>
+      :root {
+        --dark-bg: #121212;
+        --dark-text: #fbfbfb;
+        --dark-secondary: #1e1e1e;
+        --dark-accent: #FF1515;
+        --dark-border: #616161;
+        --dark-hover: #2a2a2a;
+        --light-text: #121212;
+        --light-dark-border: #424242;
+        --light-bg: #fbfbfb;
+        --light-border: #d1d1d1;
+        --red-accent: #FF1515;
+        --light-darker-border: #121212;
+      }
+      /* Dark mode by default */
+      body {
+        background-color: var(--dark-bg);
+        color: var(--dark-text);
+      }
+
+      /* ---- Task flow cards ---- */
+      .task-flow-grid {
+        display: grid;
+        grid-template-columns: 1fr 48px 1fr;
+        grid-template-areas:
+          "t1 r1 t2"
+          "lc lc lc"
+          "t3 r2 t4";
+      }
+
+      .task-flow-card {
+        border: 1px solid;
+        border-radius: var(--radius-sm);
+        padding: 24px 28px;
+      }
+
+      body.dark-mode .task-flow-card {
+        background: var(--dark-secondary);
+        border-color: var(--dark-border);
+      }
+
+      body:not(.dark-mode) .task-flow-card {
+        background: var(--light-bg);
+        border-color: var(--light-border);
+      }
+
+      .task-flow-arrow-h {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        align-self: center;
+        opacity: 0.55;
+      }
+
+      .task-flow-lc-inner {
+        margin-left: 24%;
+        margin-right: 24%;
+      }
+
+      .task-flow-lc-inner svg {
+        width: 100%;
+        height: auto;
+        display: block;
+      }
+
+      .standard-bullets li::marker {
+        color: #FF1515;
+      }
+
+      .task-flow-arrow-v {
+        display: none;
+        justify-content: center;
+        align-items: center;
+        padding: 6px 0;
+        opacity: 0.55;
+      }
+
+      @media screen and (max-width: 767px) {
+        .task-flow-grid {
+          grid-template-columns: 1fr;
+          grid-template-areas:
+            "t1"
+            "v12"
+            "t2"
+            "v23"
+            "t3"
+            "v34"
+            "t4";
+        }
+        .task-flow-arrow-h,
+        .task-flow-lc {
+          display: none;
+        }
+        .task-flow-arrow-v {
+          display: flex;
+        }
+      }
+
+    </style>
+    <!-- Dark mode is the default (set on the body tag); only a saved light choice removes it -->
+    <script>
+      (function() {
+        var savedTheme = null;
+        try {
+          savedTheme = localStorage.getItem('theme');
+        } catch (e) {
+          // Storage blocked: stay on the dark default
+        }
+        if (savedTheme === 'light') {
+          var observer = new MutationObserver(function() {
+            if (document.body) {
+              document.body.classList.remove('dark-mode');
+              observer.disconnect();
+            }
+          });
+          observer.observe(document.documentElement, { childList: true });
+        }
+      })();
+    </script>
+    <script src=" https://cdn.jsdelivr.net/npm/boxicons@2.1.4/dist/boxicons.min.js "></script>
+<link href=" https://cdn.jsdelivr.net/npm/boxicons@2.1.4/css/boxicons.min.css " rel="stylesheet">
+    <!-- CSS files - load synchronously to prevent FOUC -->
+    <link rel="stylesheet" href="/assets/fonts/fonts.css">
+    <link rel="stylesheet" href="/assets/css/tokens.css">
+    <link rel="stylesheet" href="/assets/css/dark-mode.css">
+    <link rel="stylesheet" href="/assets/css/styles.css">
+
+    <link rel="stylesheet" href="/assets/css/hero.css">
+    <link rel="stylesheet" href="/assets/css/parallax.css">
+    <link rel="stylesheet" href="/assets/css/project-tiles.css">
+    <link rel="stylesheet" href="/assets/css/swiper-bundle.min.css">
+    <link rel="stylesheet" href="/assets/css/swiper-style.css">
+    <link rel="stylesheet" href="/assets/css/footer.css">
+    <link rel="stylesheet" href="/assets/css/device-styles.css">
+    <link rel="stylesheet" href="/assets/css/product-slider.css">
+    <link rel="stylesheet" href="/assets/css/grid-column-layout.css">
+    <link rel="stylesheet" href="/assets/css/image-styles.css">
+    <link rel="stylesheet" href="/assets/css/accessibility.css">
+    <link rel="stylesheet" href="/assets/css/page-index.css">
+    
+   <!--FAVICONS-->
+   <link rel="icon" href="/assets/images/dh-logo-favicon.svg" type="image/svg+xml">
+   <link rel="icon" href="/assets/images/dh-logo-favicon-48.png" type="image/png">
+   <link rel="apple-touch-icon" href="/assets/images/dh-logo-favicon-48.png">
+   <link rel="icon" href="/assets/images/dh-favicon.ico" type="image/x-icon">
+
+    <script defer src="../assets/js/gsap.min.js"></script>
+    <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.11.4/ScrollTrigger.min.js"></script>
+    
+    
+    <script defer src="../assets/js/sticky-scroll.js"></script>
+    <script src="../assets/js/mobile-swipe.js"></script>
+  
+<style>
+  @media only screen and (min-width: 768px) and (max-width: 1024px) {
+  #hero-section {
+    
+    width: 95%;
+  }
+}
+  .anchor {
+  position: relative;
+  top: -60px;
+}
+  
+  /* Make Home arrow point the other way */
+  .nav-item a[href="index.html"] .arrow-svg {
+    transform: rotate(135deg);
+  }
+  
+  /* Rotate Project arrow 45 degrees when submenu is open */
+  .project-nav:hover > a .arrow-svg {
+    transform: rotate(45deg);
+    transition: transform 0.3s ease;
+  }
+  @media screen and (min-width:1200px) {
+    .main-content {
+    padding: 0 2rem;
+    margin-top: 3.2rem;
+
+  }
+  }
+  @media screen and (min-width: 1200px) and (max-width: 1600px) and (-webkit-min-device-pixel-ratio: 1) {
+  .main-content {
+    padding: 1rem 2rem;
+    margin-top: 20px;
+  }
+}
+@media only screen and (min-width: 768px) and (max-width: 1024px) {
+  #hero-section {
+    height: 55vh;}
+  }
+
+</style>
+
+<style>
+  /* ---- Page-wide: every rounded corner uses radius-sm ---- */
+  :root {
+    --radius-md: var(--radius-sm);
+    --radius-lg: var(--radius-sm);
+    --radius-xl: var(--radius-sm);
+  }
+
+  /* ---- Cynergy case study components ---- */
+  .cs-card {
+    background: #fff;
+    border: 1px solid var(--light-border);
+    border-radius: var(--radius-sm);
+    padding: var(--space-24);
+    box-sizing: border-box;
+    width: 100%;
+  }
+  body.dark-mode .cs-card { border-color: transparent; }
+  .cs-card img { display: block; width: 100%; height: auto; background: #fff;box-shadow: none !important;border-radius:var(--radius-sm) !important; }
+  .cs-card-title {
+    font-family: 'biryanibold', sans-serif;
+    font-size: 18px;
+    color: #121212;
+    margin: 0 0 var(--space-4);
+  }
+  body.dark-mode .cs-card.no-bg .cs-card-title { color: var(--dark-text); }
+  body:not(.dark-mode) .cs-card.no-bg .cs-card-title { color: var(--light-text); }
+  .cs-card-sub {
+    font-family: 'biryanilight', sans-serif;
+    font-size: 16px;
+    color: #121212;
+    margin: 0;
+    line-height: 1.5;
+  }
+  .cs-caption {
+    font-family: 'biryanilight', sans-serif;
+    font-size: 14px;
+    margin: 0 0 var(--space-12);
+  }
+  .cs-full-img { display: block; width: 100%; height: auto; }
+
+  /* Step headings */
+  .cs-step { font-size: 22px; }
+  .cs-step .biriyani-bold { font-weight: 400; }
+
+  .cs-ol {
+    padding-left: var(--space-24);
+    margin: var(--space-8) 0 0;
+    line-height: 1.5;
+  }
+  .cs-ol li { padding-bottom: var(--space-4); padding-left: var(--space-4); }
+
+  /* Donut charts */
+  .donut-grid {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: var(--space-24);
+    margin-top: var(--space-24);
+  }
+  .donut { text-align: center; }
+  .donut-ring { position: relative; width: 100%; max-width: 120px; margin: 0 auto var(--space-24); }
+  .donut-ring svg { display: block; width: 100%; height: auto; transform: rotate(-90deg); }
+  .donut-ring .track { stroke: #ebe7de; }
+  .donut-ring .value { stroke: var(--red-accent); }
+  .donut-ring .value.muted { stroke: #9a948a; }
+  .donut-ring span {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'biryanibold', sans-serif;
+    font-size: 24px;
+  }
+  .donut-label { font-family: 'biryaniregular', sans-serif; font-size: 16px; line-height: 1.3; margin: 0 0 var(--space-16); }
+  .donut-count { font-family: 'biryanilight', sans-serif; font-size: 13px; margin: 0; opacity: 0.8; }
+
+  /* Search failure bar chart */
+  .bar-chart-title { font-family: 'biryaniregular', sans-serif; font-size: 16px; margin: var(--space-16) 0 var(--space-8); }
+  .bar-chart-sub { font-family: 'biryanilight', sans-serif; font-size: 13px; opacity: 0.6; margin: 0 0 var(--space-24); max-width: 600px; }
+  .bar-chart-plot {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(8, 1fr);
+    height: 300px;
+    border-bottom: 1px solid var(--dark-border);
+  }
+  .bar-chart-plot::before {
+    content: "";
+    position: absolute;
+    left: 0; right: 0;
+    top: 50%;
+    border-top: 1px dashed #888;
+  }
+  .bar-chart-baseline {
+    position: absolute;
+    right: 0;
+    top: calc(50% - 22px);
+    font-family: 'biryanilight', sans-serif;
+    font-size: 12px;
+    opacity: 0.7;
+  }
+  .bar-col { position: relative; }
+  .bar {
+    position: absolute;
+    left: 50%;
+    width: 38%;
+    transform: translateX(-50%);
+    height: calc(var(--pts) / 14 * 36%);
+  }
+  .bar.up { bottom: 50%; }
+  .bar.down { top: 50%; }
+  .bar.worse { background: var(--red-accent); }
+  .bar.better { background: #0a9b0a; }
+  .bar.even { background: #b5ada5; }
+  .bar-val {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    text-align: center;
+    font-family: 'biryanilight', sans-serif;
+    font-size: 12px;
+    line-height: 1.3;
+    white-space: nowrap;
+  }
+  .bar.up .bar-val { bottom: calc(100% + 4px); }
+  .bar.down .bar-val { top: calc(100% + 4px); }
+  .bar.worse .bar-val { color: var(--red-accent); }
+  .bar.better .bar-val { color: #0a9b0a; }
+  .bar-val b { display: block; font-family: 'biryanibold', sans-serif; font-weight: 400; }
+  .bar-labels { display: grid; grid-template-columns: repeat(8, 1fr); margin-top: var(--space-12); }
+  .bar-labels p {
+    margin: 0;
+    padding: 0 var(--space-4);
+    text-align: center;
+    font-family: 'biryaniregular', sans-serif;
+    font-size: 13px;
+    line-height: 1.3;
+  }
+  .bar-labels span { display: block; font-family: 'biryanilight', sans-serif; font-size: 12px; opacity: 0.6; margin-top: var(--space-4); }
+
+  /* Quote */
+  .cs-quote { text-align: center; max-width: 760px; margin: 0 auto; }
+  .cs-quote img { width: 47px; height: 40px; margin-bottom: var(--space-24); }
+  .cs-quote p { font-family: 'biryanibold', sans-serif; font-size: 26px; line-height: 1.4; margin: 0; }
+
+  /* Key takeaway */
+  .key-takeaway {
+    max-width: 537px;
+    margin: 0 auto;
+    padding: var(--space-24);
+    border: 1px solid;
+    border-radius: var(--radius-sm);
+    text-align: center;
+    box-sizing: border-box;
+  }
+  body.dark-mode .key-takeaway { border-color: var(--dark-text); }
+  body:not(.dark-mode) .key-takeaway { border-color: var(--light-darker-border); }
+  .key-takeaway h3 { font-family: 'biryanibold', sans-serif; font-weight: 400; font-size: 18px; margin: 0 0 var(--space-12); }
+  .key-takeaway p { margin: 0; text-align: center; }
+
+  /* Sticky notes */
+  .sticky {
+    background: #ffd59e;
+    color: #121212;
+    padding: var(--space-12);
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+    font-family: 'biryaniregular', sans-serif;
+    font-size: 11px;
+    line-height: 1.4;
+    box-sizing: border-box;
+  }
+  .sticky b { font-family: 'biryanibold', sans-serif; font-weight: 400; }
+  .sticky.yellow { background: #ffe08a; }
+  .sticky.green { background: #b3eebf; }
+  .sticky.blue { background: #a6dcff; }
+  .brand-stickies {
+    display: flex;
+    gap: var(--space-16);
+    width: fit-content;
+    max-width: 100%;
+    padding: var(--space-16) var(--space-24);
+  }
+  .brand-stickies .sticky { width: 140px; min-height: 140px; }
+  .brand-stickies .sticky strong {
+    display: block;
+    font-family: 'biryanibold', sans-serif;
+    font-weight: 400;
+    font-size: 36px;
+    line-height: 1.2;
+    margin-bottom: var(--space-8);
+  }
+
+  /* Needs diagram (Step 2) */
+  .needs-diagram {
+    display: grid;
+    grid-template-columns: 1fr 80px 1fr 80px 1fr;
+    align-items: center;
+    gap: var(--space-16);
+  }
+  .needs-box {
+    border: 3px solid #b5b5b5;
+    border-radius: var(--radius-sm);
+    padding: var(--space-24) var(--space-24) var(--space-16);
+    color: #121212;
+    height: 100%;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  .needs-box.both { border-color: #3fd35a; }
+  .needs-box h4 { font-family: 'biryanibold', sans-serif; font-weight: 400; font-size: 13px; margin: 0; text-align: center; }
+  .needs-box > p { font-family: 'biryaniregular', sans-serif; font-size: 12px; margin: 0 0 var(--space-12); text-align: center; }
+  .needs-box .sticky { width: 120px; min-height: 120px; font-size: 9px; font-family: 'biryanibold', sans-serif; }
+  .needs-box .needs-outcome { font-family: 'biryaniregular', sans-serif; font-size: 12px; text-align: center; margin: var(--space-16) 0 0; padding: 0; align-self: center; }
+  .needs-box .needs-outcome b { font-family: 'biryanibold', sans-serif; font-weight: 400; }
+  .needs-arrow { display: flex; justify-content: center; color: #555; }
+  .needs-arrow svg { width: 80px; height: 14px; }
+
+  /* Before / after nav models (Step 3) */
+  .models { display: grid; grid-template-columns: 1fr; gap: var(--space-24); }
+  @media screen and (min-width: 1500px) {
+    .models { grid-template-columns: 434fr 514fr; }
+  }
+  .model {
+    min-width: 0;
+    padding: var(--space-24);
+    border-radius: var(--radius-sm);
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+  }
+  body.dark-mode .model { background: #272727; }
+  body:not(.dark-mode) .model { background: #eeeeee; }
+  .model-tag { font-family: 'biryanilight', sans-serif; font-size: 15px; margin: 0; letter-spacing: 0.02em; }
+  .model-tag.green { color: #22b61e; }
+  .model-title { font-family: 'biryaniregular', sans-serif; font-size: 17px; margin: var(--space-4) 0 var(--space-24); }
+  .chip-row { display: flex; flex-wrap: wrap; gap: var(--space-12); }
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    padding: 4px 10px;
+    font-family: 'biryanilight', sans-serif;
+    font-size: 15px;
+    white-space: nowrap;
+  }
+  body.dark-mode .chip { background: #3d3d3d; color: #fbfbfb; }
+  body:not(.dark-mode) .chip { background: #d8d8d8; color: #121212; }
+  body .chip.go { background: #14a90f; color: #fff; }
+  body .chip.outline { background: transparent; outline: 1px dashed #14a90f; outline-offset: -1px; }
+  body .chip.bordered { outline: 1px solid #8a8a8a; outline-offset: -1px; }
+  .step-num {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    font-family: 'biryanibold', sans-serif;
+    font-size: 12px;
+    margin-left: var(--space-12);
+    flex: none;
+  }
+  body.dark-mode .step-num { background: #fbfbfb; color: #121212; }
+  body:not(.dark-mode) .step-num { background: #121212; color: #fbfbfb; }
+  .tree { margin-top: var(--space-8); }
+  .tree-step { display: flex; align-items: center; position: relative; margin-top: var(--space-16); }
+  .tree-step::before {
+    content: "";
+    position: absolute;
+    left: calc(var(--indent) - 16px);
+    bottom: 50%;
+    width: 16px;
+    height: 38px;
+    border-left: 1px solid #8a8a8a;
+    border-bottom: 1px solid #8a8a8a;
+  }
+  .tree-step { padding-left: var(--indent); }
+  @media screen and (max-width: 767px) {
+    .model { padding: var(--space-16); }
+    .tree-step { padding-left: calc(var(--indent) * 0.55); }
+    .tree-step::before { left: calc(var(--indent) * 0.55 - 16px); }
+    .chip-row { gap: var(--space-8); }
+  }
+  .model-result { margin-top: auto; padding-top: var(--space-32); }
+  .model-result p { margin: 0; }
+  .model-result .biriyani-bold { font-size: 17px; }
+  .org-panel {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-16);
+    margin-top: var(--space-24);
+    margin-left: auto;
+    width: min(100%, 307px);
+    padding: var(--space-12) var(--space-16);
+    border: 1px dashed #14a90f;
+    box-sizing: border-box;
+    font-family: 'biryanilight', sans-serif;
+    font-size: 14px;
+    line-height: 1.35;
+  }
+  body.dark-mode .org-panel { background: #3d3d3d; }
+  body:not(.dark-mode) .org-panel { background: #dedede; }
+  .org-panel ul { list-style: none; margin: 0; padding: 0; }
+  .org-panel li:first-child { color: #14a90f; font-size: 12px; letter-spacing: 0.04em; }
+  .org-panel li.more { opacity: 0.5; }
+
+  /* Annotated homepage wireframe (Step 6) */
+  .annotated {
+    display: grid;
+    grid-template-columns: 1fr minmax(0, 420px) 1fr;
+    position: relative;
+  }
+  .annotated img { grid-column: 2; display: block; width: 100%; height: auto; }
+  .annotated-label {
+    position: absolute;
+    top: var(--y);
+    transform: translateY(-50%);
+    display: flex;
+    align-items: center;
+    gap: var(--space-12);
+    font-family: 'biryaniregular', sans-serif;
+    font-size: 18px;
+    white-space: nowrap;
+  }
+  .annotated-label::after {
+    content: "";
+    flex: 1;
+    border-top: 1.5px dashed var(--red-accent);
+  }
+  .annotated-label.left { left: 0; width: calc((100% - 420px) / 2 + 32px); }
+  .annotated-label.right { right: 0; width: calc((100% - 420px) / 2 + 32px); flex-direction: row-reverse; }
+
+  /* Prototype flow card */
+  .flow-card { display: grid; grid-template-columns: 566fr 1px 343fr; gap: var(--space-32); background: #f5f5f5; }
+  .flow-card .divider { background: #b5b5b5; }
+  .flow-card img { margin-top: var(--space-32); background: #f5f5f5; }
+
+  .home-compare { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-48); }
+  .home-compare .cs-card-title { margin-bottom: var(--space-24); }
+  .home-compare img { max-width: 404px; margin: 0 auto; box-shadow: 0 0 0 1px #e0e0e0; }
+  @media screen and (max-width: 1199px) {
+    .annotated { grid-template-columns: 1fr; }
+    .annotated img { grid-column: 1; max-width: 476px; margin: 0 auto; }
+    .annotated-label { display: none; }
+  }
+
+  @media screen and (max-width: 767px) {
+    .donut-grid { grid-template-columns: repeat(3, 1fr); row-gap: var(--space-32); }
+    /* Below tablet the chart turns sideways: each category's label sits above
+       a horizontal bar that grows left or right from the 69% site-wide line,
+       with the value in a fixed column on the left. Fits from 320px with no
+       internal scrolling. */
+    .bar-chart { --val-w: 84px; display: grid; grid-template-columns: 1fr; }
+    .bar-chart-plot, .bar-labels { display: contents; }
+    .bar-chart-plot::before { content: none; }
+    .bar-labels p { grid-column: 1; text-align: left; padding: 0; margin-top: var(--space-12); }
+    .bar-labels span { display: inline; margin: 0 0 0 var(--space-8); }
+    .bar-col { grid-column: 1; height: 28px; }
+    .bar-col::after {
+      content: "";
+      position: absolute;
+      top: 0; bottom: 0;
+      left: calc(var(--val-w) + (100% - var(--val-w)) / 2);
+      border-left: 1px dashed #888;
+    }
+    .bar { position: static; transform: none; width: auto; height: auto; background: none !important; }
+    .bar::before {
+      content: "";
+      position: absolute;
+      top: 50%;
+      height: 12px;
+      margin-top: -6px;
+      width: calc((100% - var(--val-w)) / 2 * var(--pts) / 14);
+    }
+    .bar.up::before { left: calc(var(--val-w) + (100% - var(--val-w)) / 2); }
+    .bar.down::before { right: calc((100% - var(--val-w)) / 2); }
+    .bar.worse::before { background: var(--red-accent); }
+    .bar.better::before { background: #0a9b0a; }
+    .bar.even::before { background: #b5ada5; }
+    .bar.up .bar-val, .bar.down .bar-val { left: 0; top: 50%; bottom: auto; transform: translateY(-50%); text-align: left; }
+    .bar-val b { display: inline; margin-right: var(--space-4); }
+    .bar-chart-baseline { position: static; grid-row: 17; margin: var(--space-8) 0 0 var(--val-w); text-align: center; }
+    .bar-labels p:nth-of-type(1) { grid-row: 1; } .bar-col:nth-of-type(1) { grid-row: 2; }
+    .bar-labels p:nth-of-type(2) { grid-row: 3; } .bar-col:nth-of-type(2) { grid-row: 4; }
+    .bar-labels p:nth-of-type(3) { grid-row: 5; } .bar-col:nth-of-type(3) { grid-row: 6; }
+    .bar-labels p:nth-of-type(4) { grid-row: 7; } .bar-col:nth-of-type(4) { grid-row: 8; }
+    .bar-labels p:nth-of-type(5) { grid-row: 9; } .bar-col:nth-of-type(5) { grid-row: 10; }
+    .bar-labels p:nth-of-type(6) { grid-row: 11; } .bar-col:nth-of-type(6) { grid-row: 12; }
+    .bar-labels p:nth-of-type(7) { grid-row: 13; } .bar-col:nth-of-type(7) { grid-row: 14; }
+    .bar-labels p:nth-of-type(8) { grid-row: 15; } .bar-col:nth-of-type(8) { grid-row: 16; }
+    .bar-labels p:nth-of-type(1) { margin-top: 0; }
+    .cs-quote p { font-size: 20px; }
+    .brand-stickies .sticky { width: 120px; min-height: 120px; }
+    .needs-diagram { grid-template-columns: 1fr; }
+    .needs-arrow svg { transform: rotate(90deg); width: 40px; }
+    .models { grid-template-columns: 1fr; }
+    .chip { font-size: 13px; }
+    .annotated { grid-template-columns: 1fr; }
+    .annotated img { grid-column: 1; }
+    .annotated-label { display: none; }
+    .flow-card { grid-template-columns: 1fr; }
+    .flow-card .divider { height: 1px; }
+    .home-compare { grid-template-columns: 1fr; }
+  }
+</style>
+    <!-- Show content once CSS is loaded - runs immediately -->
+    <script>
+      (function() {
+        function checkStylesheets() {
+          var stylesheets = document.querySelectorAll('link[rel="stylesheet"]');
+          var allLoaded = true;
+          
+          for (var i = 0; i < stylesheets.length; i++) {
+            var sheet = stylesheets[i];
+            // Check if stylesheet is loaded by trying to access its rules
+            try {
+              if (sheet.sheet && sheet.sheet.cssRules && sheet.sheet.cssRules.length > 0) {
+                // Stylesheet is loaded
+                continue;
+              } else if (sheet.sheet) {
+                // Sheet exists but might not be fully loaded yet
+                allLoaded = false;
+                break;
+              } else {
+                // Sheet not loaded yet
+                allLoaded = false;
+                break;
+              }
+            } catch(e) {
+              // Cross-origin or not loaded yet
+              allLoaded = false;
+              break;
+            }
+          }
+          
+          if (allLoaded && stylesheets.length > 0) {
+            // All stylesheets loaded, show content
+            requestAnimationFrame(function() {
+              document.documentElement.classList.add('css-loaded');
+            });
+            return true;
+          }
+          return false;
+        }
+        
+        function showContent() {
+          document.documentElement.classList.add('css-loaded');
+        }
+        
+        // Check immediately
+        if (!checkStylesheets()) {
+          // If not all loaded, check on load events
+          var stylesheets = document.querySelectorAll('link[rel="stylesheet"]');
+          var loadedCount = 0;
+          var totalSheets = stylesheets.length;
+          
+          function onSheetLoad() {
+            loadedCount++;
+            if (loadedCount >= totalSheets) {
+              requestAnimationFrame(function() {
+                requestAnimationFrame(showContent);
+              });
+            }
+          }
+          
+          for (var i = 0; i < stylesheets.length; i++) {
+            var sheet = stylesheets[i];
+            var isLoaded = false;
+            try { isLoaded = sheet.sheet && sheet.sheet.cssRules; } catch (e) { isLoaded = true; }
+            if (isLoaded) {
+              loadedCount++;
+            } else {
+              sheet.addEventListener('load', onSheetLoad);
+              sheet.addEventListener('error', onSheetLoad);
+            }
+          }
+          
+          if (loadedCount >= totalSheets) {
+            requestAnimationFrame(function() {
+              requestAnimationFrame(showContent);
+            });
+          }
+        }
+        
+        // Fallback: show after delay
+        setTimeout(showContent, 200);
+      })();
+    </script>
+</head>
+<body class="dark-mode">
+
+
+  <!--Navigation Web component start-->
+ <navigation-component 
+ home-link="../#projects" 
+ asset-path="../assets">
+</navigation-component>
+<!--Navigation Web component start-->
+
+<!--Page index start-->
+<aside class="page-index" aria-label="On this page">
+  <nav id="page-index-nav" aria-label="Case study sections">
+    <ul class="page-index-list">
+      <li class="page-index-item"><a href="#project-overview">Overview</a></li>
+      <li class="page-index-item"><a href="#discovery">Research</a></li>
+      <li class="page-index-item"><a href="#strategy">Strategy</a></li>
+      <li class="page-index-item"><a href="#design">Design</a></li>
+      <li class="page-index-item"><a href="#whats-next">What’s next</a></li>
+    </ul>
+  </nav>
+</aside>
+<!--Page index end-->
+
+
+
+
+<section id="hero-section" class="hero ">
+  <canvas id="dotCanvas" aria-hidden="true" width="1960" height="490"></canvas>
+  <div class="hero">
+ 
+     
+  </div>
+</section>
+<main id="cynergy" class="project-main">
+  <div class="center-content">
+    <div class="main-content">
+      <span id="project-overview" class="anchor"></span>
+      <section class="project-overview parallax" data-speed="0.3">
+
+      <div class="cont six-six gap-50">
+        <div class="col-1 center-vertical">
+          <div class="hero-left-content">
+            <div class="case-study-heading">
+            <img class="cynergy-logo-1" src="../assets/images/Cynergy-logo-light.png" alt="Cynergy"/>
+            <h1 class="subtitle-1 section-header">Rebuilding CoStar Group's global intranet around how people actually&nbsp;work</h1>
+            </div>
+              <div class="explanation">
+              <img class="light-bulb-icon" src="../assets/images/light-bulb-icon-dark.svg" alt=""/>
+              <p class="sub-sub-heading biriyani-bold">From org chart to task list: rebuilding the IA of a 7,000+ person&nbsp;intranet</p>
+            </div>
+          </div>
+          </div>
+          <div class="col-2 ">
+          <div class="product-shot">
+            <img class="product-image-hero" src="../assets/images/cynergy-screenshots.png" alt="Screens from the redesigned Cynergy intranet, including the new homepage and navigation">
+          </div>
+          </div>
+          </div>
+
+      <!--SPACER-->
+      <div class="spacer-4rem"></div>
+      <!--SPACER-->
+      <div class="cont eight-four">
+
+          <div class="col-1 project-links">
+             <h2 class="section-header">Project Overview<span class="rdot">:</span></h2>
+             <p class="project-p biriyani-light description margin-btm-25" >Cynergy is the global intranet for CoStar Group, a Nasdaq-listed company of 7,000+ employees across the US, UK, Australia, the Philippines and Europe.
+<br><br>
+It serves seventeen brands, including CoStar, LoopNet, Homes.com, Apartments.com, Matterport and Domain. Each has its own sales teams, marketing material and commission plans, so most of what employees need is brand-specific rather than company-wide. That shaped nearly every decision that&nbsp;followed.
+<br><br>
+Years of content added and never retired, dozens of authors, no shared template, three separate search bars and navigation nobody had&nbsp;designed.
+<br><br>
+<span class="biriyani-bold">The brief:</span> fix the information architecture and grow engagement as the company expands. The homepage redesign came out of that&nbsp;work.
+                 </p>
+      </div>
+
+       <div class="col-2">
+         <h2 class="section-header">Timeline<span class="rdot">:</span></h2>
+             <p class="biriyani-light description margin-btm-25" >March 2026 to present (Ongoing)</p>
+             <div class="spacer-1-3rem"></div>
+             <h2 class="section-header">Project type<span class="rdot">:</span></h2>
+             <p class="biriyani-light description margin-btm-25" >Enterprise UX, Information Architecture, Design System</p>
+             <div class="spacer-1-3rem"></div>
+             <h2 class="section-header">Role<span class="rdot">:</span></h2>
+
+             <p class="biriyani-light description margin-btm-25" >Mixed-methods research, information architecture, product design, design system, stakeholder management through to executive sign-off and developer handoff</p>
+
+
+             <div class="spacer-1-3rem"></div>
+             <div class="spacer-1-3rem"></div>
+             <h2 class="section-header">Tools<span class="rdot">:</span></h2>
+             <div class="tools-container">
+              <img src="../assets/images/figma.svg" class="tool-icon" alt="Figma">
+              <img src="../assets/images/google-analytics-logo.svg" class="tool-icon" alt="Google Analytics">
+              <img src="../assets/images/sharepoint-logo.png" class="tool-icon" alt="SharePoint">
+              <img src="../assets/images/claude-logo.png" class="tool-icon" alt="Claude">
+              <img src="../assets/images/microsoft-forms-logo.png" class="tool-icon" alt="Microsoft Forms">
+             </div>
+          </div>
+      </div>
+
+      </section>
+
+      <!--SPACER-->
+      <div class="spacer-4rem"></div>
+      <!--SPACER-->
+
+      <span id="discovery" class="anchor"></span>
+      <section class="discovery parallax" data-speed="0.3">
+      <div class="cont twelve">
+        <div class="col-1 process-heading section-header-row">
+      <h2 class="section-header-28">Research &amp; Discovery<span class="rdot">.</span></h2><span class="heading-arrow"><svg class="arrow-svg"  viewBox="0 0 13 13" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 12L1 1" stroke="#A6A6A6" stroke-width="1" stroke-linecap="round"></path><path d="M12 3V12H3" stroke="#A6A6A6" stroke-width="1" stroke-linecap="round"></path></svg></span>
+    </div>
+      </div>
+
+      <div class="cont twelve">
+        <div class="col-1">
+          <h3 class="section-header">The menu was built around the org chart</h3>
+          <p class="biriyani-light description margin-btm-25">Enormous black mega menus that flew open on hover, sometimes covering the entire page, inconsistent between sections and organised by department. That only helps if you already know which department owns what you&nbsp;need.</p>
+          <p class="biriyani-light cs-caption">Previous mega menus:</p>
+          <div class="cs-card">
+            <img src="../assets/images/cynergy-mega-menus.png" alt="Five of the previous Cynergy mega menus: Products, Departments, Employee Resources, Incidents and Support, and Offices. Each is a full-width black panel of link columns grouped by department or brand" class="zoomable">
+          </div>
+        </div>
+      </div>
+
+      <!--SPACER-->
+      <div class="spacer-3rem"></div>
+      <!--SPACER-->
+
+      <div class="cont twelve">
+        <div class="col-1">
+          <h3 class="section-header">People came to get work done, not to browse the organisation.</h3>
+          <p class="biriyani-light description">Four months of analytics, a 58-response survey and a series of employee and stakeholder interviews told the same story. People came to find sales material, get brand assets, check a policy, look up a colleague or sort out their pay. Five categories accounted for the large majority of searches and page&nbsp;traffic.</p>
+        </div>
+      </div>
+
+      <!--SPACER-->
+      <div class="spacer-3rem"></div>
+      <!--SPACER-->
+
+      <div class="cont twelve">
+        <div class="col-1">
+          <h3 class="section-header">Search queries by category</h3>
+          <p class="biriyani-light description">Users who searched, grouped by topic. Top terms under each.</p>
+          <div class="donut-grid">
+            <div class="donut">
+              <div class="donut-ring"><svg viewBox="0 0 120 120" aria-hidden="true"><circle class="track" cx="60" cy="60" r="52" fill="none" stroke-width="10"/><circle class="value" cx="60" cy="60" r="52" fill="none" stroke-width="10" pathLength="100" stroke-dasharray="26 100"/></svg><span>26%</span></div>
+              <p class="donut-label">Sales tools &amp; Incentives</p>
+              <p class="donut-count">508 searches</p>
+            </div>
+            <div class="donut">
+              <div class="donut-ring"><svg viewBox="0 0 120 120" aria-hidden="true"><circle class="track" cx="60" cy="60" r="52" fill="none" stroke-width="10"/><circle class="value" cx="60" cy="60" r="52" fill="none" stroke-width="10" pathLength="100" stroke-dasharray="25 100"/></svg><span>25%</span></div>
+              <p class="donut-label">Sales &amp; marketing assets</p>
+              <p class="donut-count">498 searches</p>
+            </div>
+            <div class="donut">
+              <div class="donut-ring"><svg viewBox="0 0 120 120" aria-hidden="true"><circle class="track" cx="60" cy="60" r="52" fill="none" stroke-width="10"/><circle class="value" cx="60" cy="60" r="52" fill="none" stroke-width="10" pathLength="100" stroke-dasharray="16 100"/></svg><span>16%</span></div>
+              <p class="donut-label">People news &amp; company info</p>
+              <p class="donut-count">322 searches</p>
+            </div>
+            <div class="donut">
+              <div class="donut-ring"><svg viewBox="0 0 120 120" aria-hidden="true"><circle class="track" cx="60" cy="60" r="52" fill="none" stroke-width="10"/><circle class="value" cx="60" cy="60" r="52" fill="none" stroke-width="10" pathLength="100" stroke-dasharray="12 100"/></svg><span>12%</span></div>
+              <p class="donut-label">HR pay &amp; benefits</p>
+              <p class="donut-count">238 searches</p>
+            </div>
+            <div class="donut">
+              <div class="donut-ring"><svg viewBox="0 0 120 120" aria-hidden="true"><circle class="track" cx="60" cy="60" r="52" fill="none" stroke-width="10"/><circle class="value" cx="60" cy="60" r="52" fill="none" stroke-width="10" pathLength="100" stroke-dasharray="8 100"/></svg><span>8%</span></div>
+              <p class="donut-label">Offices facilities &amp; IT</p>
+              <p class="donut-count">151 searches</p>
+            </div>
+            <div class="donut">
+              <div class="donut-ring"><svg viewBox="0 0 120 120" aria-hidden="true"><circle class="track" cx="60" cy="60" r="52" fill="none" stroke-width="10"/><circle class="value muted" cx="60" cy="60" r="52" fill="none" stroke-width="10" pathLength="100" stroke-dasharray="13 100"/></svg><span>13%</span></div>
+              <p class="donut-label">Other<br>(Long tail)</p>
+              <p class="donut-count">263 searches</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!--SPACER-->
+      <div class="spacer-3rem"></div>
+      <!--SPACER-->
+
+      <div class="cont twelve">
+        <div class="col-1">
+          <h3 class="section-header">And search couldn't take the strain</h3>
+          <p class="biriyani-light description margin-btm-25"><span class="biriyani-bold">5,088 searches. 3,530 ended with no click (69%).</span> Some of that is people reading an answer in a preview, so not all of it is failure. But it meant navigation was carrying far more than anyone&nbsp;assumed.</p>
+          <ul class="bullets-col biriyani-light margin-btm-25">
+            <li><span class="biriyani-bold">pay:</span> 9 searches, 9 abandoned</li>
+            <li><span class="biriyani-bold">pay schedule:</span> 8 searches, 8 abandoned</li>
+            <li><span class="biriyani-bold">Leave queries:</span> 83% no-click, the worst of any subject</li>
+            <li><span class="biriyani-bold">Brand assets and templates:</span> 524 searches, two thirds abandoned</li>
+          </ul>
+          <p class="biriyani-light description">Where search did return something it was often out of&nbsp;date.</p>
+        </div>
+      </div>
+
+      <!--SPACER-->
+      <div class="spacer-1-5rem"></div>
+      <!--SPACER-->
+
+      <div class="cont twelve">
+        <div class="col-1 bar-chart-wrap">
+          <p class="bar-chart-title">Search failure by category</p>
+          <p class="bar-chart-sub">Share of searches ending with no click, against the 69% site-wide rate. Red is worse, green is better, grey is within 3&nbsp;points.</p>
+          <div class="bar-chart" role="img" aria-label="Bar chart of the no-click rate for each search category against the 69% site-wide rate. Leave and time off: 83%, 78 searches. One-off and uncategorised: 77%, 2,106 searches. People, news and events: 72%, 108 searches. Office, facilities, IT: 66%, 371 searches. Brand assets and templates: 66%, 524 searches. Sales tools and decks: 64%, 1,003 searches. Pay, benefits and HR: 62%, 542 searches. Referrals and incentives: 56%, 356 searches.">
+            <div class="bar-chart-plot">
+              <span class="bar-chart-baseline">Site-wide 69%</span>
+              <div class="bar-col"><div class="bar up worse" style="--pts:14"><span class="bar-val"><b>83%</b>+14 pts</span></div></div>
+              <div class="bar-col"><div class="bar up worse" style="--pts:8"><span class="bar-val"><b>77%</b>+8 pts</span></div></div>
+              <div class="bar-col"><div class="bar up even" style="--pts:3"><span class="bar-val"><b>72%</b>+3 pts</span></div></div>
+              <div class="bar-col"><div class="bar down better" style="--pts:3"><span class="bar-val"><b>66%</b>-3 pts</span></div></div>
+              <div class="bar-col"><div class="bar down better" style="--pts:3"><span class="bar-val"><b>66%</b>-3 pts</span></div></div>
+              <div class="bar-col"><div class="bar down better" style="--pts:6"><span class="bar-val"><b>64%</b>-6 pts</span></div></div>
+              <div class="bar-col"><div class="bar down better" style="--pts:7"><span class="bar-val"><b>62%</b>-7 pts</span></div></div>
+              <div class="bar-col"><div class="bar down better" style="--pts:14"><span class="bar-val"><b>56%</b>-14 pts</span></div></div>
+            </div>
+            <div class="bar-labels">
+              <p>Leave and time off<span>78 searches</span></p>
+              <p>One-off and uncategorised<span>2,106 searches</span></p>
+              <p>People, news and events<span>108 searches</span></p>
+              <p>Office, facilities, IT<span>371 searches</span></p>
+              <p>Brand assets and templates<span>524 searches</span></p>
+              <p>Sales tools and decks<span>1,003 searches</span></p>
+              <p>Pay, benefits and HR<span>542 searches</span></p>
+              <p>Referrals and incentives<span>356 searches</span></p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!--SPACER-->
+      <div class="spacer-3rem"></div>
+      <!--SPACER-->
+
+      <div class="cont twelve">
+        <div class="col-1">
+          <h3 class="section-header">The survey backed it up</h3>
+          <p class="biriyani-light description">67% rated Cynergy positively, 33% fair or poor. A quarter found search difficult, and around one in five named it unprompted as the thing they'd&nbsp;change.</p>
+        </div>
+      </div>
+
+      <!--SPACER-->
+      <div class="spacer-3rem"></div>
+      <!--SPACER-->
+
+      <div class="cont twelve">
+        <div class="col-1">
+          <blockquote class="cs-quote">
+            <img src="../assets/images/quote-mark-red.svg" alt="" aria-hidden="true">
+            <p>...I just feel like the layout isn’t always intuitive. I can’t always find what I need by navigating through the pages and have to just&nbsp;search.</p>
+          </blockquote>
+        </div>
+      </div>
+
+      <!--SPACER-->
+      <div class="spacer-3rem"></div>
+      <!--SPACER-->
+
+      <div class="cont twelve">
+        <div class="col-1">
+          <div class="key-takeaway">
+            <h3>Key Takeaway</h3>
+            <p class="biriyani-light description">The data was clear about what people needed. The question became how to organise the site around it without losing what the business needed to&nbsp;say.</p>
+          </div>
+        </div>
+      </div>
+      </section>
+
+      <!--SPACER-->
+      <div class="spacer-4rem"></div>
+      <!--SPACER-->
+
+      <span id="strategy" class="anchor"></span>
+      <section class="strategy parallax" data-speed="0.3">
+      <div class="cont twelve">
+        <div class="col-1 process-heading section-header-row">
+      <h2 class="section-header-28">Ideation &amp; Strategy<span class="rdot">.</span></h2><span class="heading-arrow"><svg class="arrow-svg"  viewBox="0 0 13 13" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 12L1 1" stroke="#A6A6A6" stroke-width="1" stroke-linecap="round"></path><path d="M12 3V12H3" stroke="#A6A6A6" stroke-width="1" stroke-linecap="round"></path></svg></span>
+    </div>
+      </div>
+
+      <!-- Step 1 -->
+      <div class="cont twelve">
+        <div class="col-1">
+          <h3 class="section-header-28-light cs-step"><span class="biriyani-bold">Step 1:</span> Group the data into jobs, not departments</h3>
+          <p class="biriyani-light description margin-btm-25">I sorted a month of search queries (1,980 searches, 1,041 unique terms) by the task behind them rather than by who owns the content. "Pay schedule" and "payslip" are one job. "Pitch deck", "brochure" and "zoom background" are&nbsp;another.</p>
+          <p class="biriyani-bold description">Five jobs emerged:</p>
+          <ol class="cs-ol biriyani-light margin-btm-25">
+            <li><span class="biriyani-bold">Do my job (59%):</span> sales material, brand assets, product info</li>
+            <li><span class="biriyani-bold">Look after myself (16%):</span> commission, pay, leave, benefits</li>
+            <li><span class="biriyani-bold">Find a person or place (15%):</span> colleagues, offices, parking, menus</li>
+            <li><span class="biriyani-bold">Check the rules (6%):</span> policies, onboarding, compliance</li>
+            <li><span class="biriyani-bold">Know the company (4%):</span> news, values, awards, events</li>
+          </ol>
+        </div>
+      </div>
+      <div class="cont twelve">
+        <div class="col-1">
+          <div class="cs-card">
+            <img src="../assets/images/cynergy-search-clusters.png" alt="Search queries grouped on sticky notes into five jobs: Do my job (59% of searches), Look after myself (16%), Find a person or place (15%), Check the rules (6%) and Know the company (4%). Each note lists a topic with its search count, no-click rate and example terms" class="zoomable">
+          </div>
+        </div>
+      </div>
+
+      <!--SPACER-->
+      <div class="spacer-3rem"></div>
+      <!--SPACER-->
+
+      <div class="cont twelve">
+        <div class="col-1">
+          <h4 class="section-header">The hidden brand</h4>
+          <p class="biriyani-light description">Only 12% of searches named a brand, but 75% of clicks landed on a brand’s site. Someone searching “brochure” wanted their brand’s brochure, and search couldn’t tell&nbsp;which.
+          <br><br>
+          <span class="biriyani-bold">Hence the brand hub:</span> pick your brand once, get the right version of everything. Most of this traffic was Homes.com, so testing will check it holds for smaller&nbsp;brands.</p>
+        </div>
+      </div>
+      <!--SPACER-->
+      <div class="spacer-1-5rem"></div>
+      <!--SPACER-->
+      <div class="cont six-six">
+        <div class="col-1">
+          <div class="cs-card brand-stickies">
+            <div class="sticky"><strong>12%</strong>of searches name a <b>brand</b></div>
+            <div class="sticky"><strong>75%</strong>of clicks land on a <b>brand's</b> own site</div>
+          </div>
+        </div>
+        <div class="col-2 center-vertical">
+          <ul class="bullets-col biriyani-light">
+            <li><span class="biriyani-bold">“pay”</span> &rarr; Homes.com Brochure Direct Mail</li>
+            <li><span class="biriyani-bold">“pitch deck”</span> &rarr; Homes.com March Sales Deck</li>
+            <li><span class="biriyani-bold">“zoom background”</span> &rarr; Homes.com Zoom Backgrounds</li>
+          </ul>
+        </div>
+      </div>
+
+      <!--SPACER-->
+      <div class="spacer-3rem"></div>
+      <!--SPACER-->
+
+      <!-- Step 2 -->
+      <div class="cont twelve">
+        <div class="col-1">
+          <h3 class="section-header-28-light cs-step"><span class="biriyani-bold">Step 2:</span> Balance what people need with what the business needs to say</h3>
+          <p class="biriyani-light description margin-btm-25">Usage data shows what people come for. It can't show what the company wants employees to see: values, recognition, investor news, the brand&nbsp;portfolio.
+          <br><br>
+          So I mapped both on one sheet: user tasks from the data, and stakeholder priorities from interviews. Where they overlapped, the decision was easy. Where they didn't, the stakeholder content still got a home, just not the prime&nbsp;spot.</p>
+        </div>
+      </div>
+      <div class="cont twelve">
+        <div class="col-1">
+          <div class="cs-card needs-diagram">
+            <div class="needs-box">
+              <h4>People Need</h4>
+              <p>(search, analytics, Interviews, survey)</p>
+              <div class="sticky yellow">Find a colleague, Brand material, Marketing material, Pay &amp; commission, Leave &amp; benefits, Policies, Offices, Parking &amp; facilities, Better navigation</div>
+              <p class="needs-outcome">Search, quick links,<br>Task-led navigation</p>
+            </div>
+            <div class="needs-arrow" aria-hidden="true"><svg viewBox="0 0 80 14" fill="none"><path d="M1 7h77M71 1l7 6-7 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <div class="needs-box both">
+              <h4>Both</h4>
+              <p>(the easy decisions)</p>
+              <div class="sticky green">Company news, Brand material, Employee representation, Usability, Better navigation (brand hub)</div>
+              <p class="needs-outcome"><b>Prime homepage spots</b><br>(news feed, brand hub)</p>
+            </div>
+            <div class="needs-arrow" aria-hidden="true"><svg viewBox="0 0 80 14" fill="none"><path d="M79 7H2M9 1L2 7l7 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <div class="needs-box">
+              <h4>Business Needs</h4>
+              <p>(stakeholder interviews)</p>
+              <div class="sticky blue">News, Values, Kudos, Investor ticker, Awards, Employee Representation, Brand recognition / representation, Better navigation, Access to apps eg: Navex</div>
+              <p class="needs-outcome">Homepage, Lower<br>down</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!--SPACER-->
+      <div class="spacer-3rem"></div>
+      <!--SPACER-->
+
+      <!-- Step 3 -->
+      <div class="cont twelve">
+        <div class="col-1">
+          <h3 class="section-header-28-light cs-step"><span class="biriyani-bold">Step 3:</span> Serve both mental models</h3>
+          <p class="biriyani-light description margin-btm-25">Most people think in tasks. Some genuinely think in org structure: managers, new starters, anyone working out who owns&nbsp;something.
+          <br><br>
+          So the default navigation is task-led, and one dropdown, Our Company, deliberately keeps the org view: departments in one column, brands in the other. Nobody loses the route they already&nbsp;know.</p>
+        </div>
+      </div>
+      <div class="cont twelve">
+        <div class="col-1">
+          <div class="models">
+            <div class="model">
+              <p class="model-tag">BEFORE</p>
+              <p class="model-title">Organised by who owns it</p>
+              <div class="chip-row">
+                <span class="chip">HR</span><span class="chip">Finance</span><span class="chip">Marketing</span><span class="chip">IT</span><span class="chip">Facilities</span>
+              </div>
+              <div class="tree">
+                <div class="tree-step" style="--indent:36px"><span class="chip">Payroll</span><span class="step-num">1</span></div>
+                <div class="tree-step" style="--indent:86px"><span class="chip">Documents</span><span class="step-num">2</span></div>
+                <div class="tree-step" style="--indent:162px"><span class="chip">2026</span><span class="step-num">3</span></div>
+                <div class="tree-step" style="--indent:211px"><span class="chip bordered">Pay schedule.pdf</span><span class="step-num">4</span></div>
+              </div>
+              <div class="model-result">
+                <p class="biriyani-bold">“Find my pay date”</p>
+                <p class="biriyani-light description">4 clicks, and you need to know HR owns it</p>
+              </div>
+            </div>
+            <div class="model">
+              <p class="model-tag green">AFTER</p>
+              <p class="model-title">Organised by what you need</p>
+              <div class="chip-row">
+                <span class="chip go">Do my job</span><span class="chip go">Pay, leave &amp; benefits<span class="step-num">1</span></span><span class="chip go">Find people</span><span class="chip outline">Our company</span>
+              </div>
+              <div class="tree">
+                <div class="tree-step" style="--indent:118px"><span class="chip bordered">Pay schedule</span><span class="step-num">2</span></div>
+              </div>
+              <div class="org-panel">
+                <ul><li>DEPARTMENTS</li><li>HR</li><li>Finance</li><li>Marketing</li><li>IT</li><li>Facilities</li></ul>
+                <ul><li>BRANDS</li><li>CoStar</li><li>LoopNet</li><li>Homes.com</li><li>Apartments.com</li><li class="more">+13 more</li></ul>
+              </div>
+              <div class="model-result">
+                <p class="biriyani-bold">“Find my pay date”</p>
+                <p class="biriyani-light description">2 clicks, no need to know who owns it</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!--SPACER-->
+      <div class="spacer-3rem"></div>
+      <!--SPACER-->
+
+      <!-- Step 4 -->
+      <div class="cont twelve">
+        <div class="col-1">
+          <h3 class="section-header-28-light cs-step"><span class="biriyani-bold">Step 4:</span> Audit every link before designing anything</h3>
+          <p class="biriyani-light description margin-btm-25">I mapped all 74 proposed navigation links against pages that actually existed, and asked two questions of every gap: is anyone searching for this, and does something already serve&nbsp;it?
+          <br><br>
+          Almost everything already had a home. Four pages genuinely needed building: Pay &amp; Compensation, PTO &amp; Leave, Templates &amp; Brand Assets, Learning Resources. Three of the four are signposts to material that already&nbsp;exists.
+          <br><br>
+          The audit also found two free fixes: duplicate pages at two URL capitalisations splitting their own traffic, and a development prefix leaking into live page&nbsp;titles.</p>
+        </div>
+      </div>
+      <div class="cont twelve">
+        <div class="col-1">
+          <img src="../assets/images/cynergy-nav-link-map.png" alt="Spreadsheet auditing each proposed navigation link against existing pages" class="cs-full-img zoomable border-light">
+        </div>
+      </div>
+
+      <!--SPACER-->
+      <div class="spacer-3rem"></div>
+      <!--SPACER-->
+
+      <!-- Step 5 -->
+      <div class="cont twelve">
+        <div class="col-1">
+          <h3 class="section-header-28-light cs-step"><span class="biriyani-bold">Step 5:</span> Wireframe the groupings and test the language</h3>
+          <p class="biriyani-light description margin-btm-25">I wireframed the dropdowns in low fidelity to check the groupings held together before any visual design. The bigger lesson was language. A heading like "HR" tells you who owns something; "Pay, leave &amp; benefits" tells you what you'll&nbsp;find.
+          <br><br>
+          Every dropdown got a plain-English heading and a one-line description of what's inside, so people can choose a route without opening every&nbsp;menu.</p>
+        </div>
+      </div>
+      <div class="cont twelve">
+        <div class="col-1">
+          <img src="../assets/images/cynergy-dropdown-language.png" alt="Before and after dropdown wireframes. Before: a menu headed HR listing Employee Services, Resources, Total Rewards, HR Hub, Forms and Documents, labelled who owns it, not what's inside. After: a menu headed Pay, leave and benefits with a one-line description, then Pay and commission, Time off, and Benefits and wellbeing" class="cs-full-img zoomable">
+        </div>
+      </div>
+
+      <!--SPACER-->
+      <div class="spacer-3rem"></div>
+      <!--SPACER-->
+
+      <!-- Step 6 -->
+      <div class="cont twelve">
+        <div class="col-1">
+          <h3 class="section-header-28-light cs-step"><span class="biriyani-bold">Step 6:</span> Apply the same logic to the homepage</h3>
+          <p class="biriyani-light description margin-btm-25">The homepage follows the same thinking, top to bottom. Each band answers one question people bring to the&nbsp;page.</p>
+          <ul class="bullets-col biriyani-light">
+            <li><span class="biriyani-bold">Find things:</span> one search field replacing three, plus seven quick links to pages everyone needs but nobody bookmarks: directory, pay, offices, policies, templates, onboarding, benefits. Low frequency, company wide, and among the hardest to find through search.</li>
+            <li><span class="biriyani-bold">What's happening:</span> the company news feed. It was already the most engaged part of the homepage, and stakeholders agreed it stays near the top. The change: a scrolling feed of 8 to 10 stories instead of a handful, based on engagement data, survey responses and stakeholder feedback.</li>
+            <li><span class="biriyani-bold">Do your job:</span> a brand hub that routes each person to their own brand's material (see The hidden brand).</li>
+            <li><span class="biriyani-bold">The people here:</span> values, Kudos, birthdays and anniversaries.</li>
+            <li><span class="biriyani-bold">Sidebar utility:</span> personal frequent links, recent documents and the systems people log into.</li>
+          </ul>
+        </div>
+      </div>
+      <!--SPACER-->
+      <div class="spacer-2rem"></div>
+      <!--SPACER-->
+      <div class="cont twelve">
+        <div class="col-1">
+          <div class="annotated">
+            <img src="../assets/images/cynergy-homepage-wireframe.png" alt="Homepage wireframe annotated with its five bands: find things, what's happening, do your job, the people here, and a sidebar utility" class="zoomable">
+            <span class="annotated-label left" style="--y:12.4%">Find things</span>
+            <span class="annotated-label left" style="--y:28.1%">What’s happening</span>
+            <span class="annotated-label left" style="--y:47.2%">Do your job</span>
+            <span class="annotated-label left" style="--y:76.6%">The people here</span>
+            <span class="annotated-label right" style="--y:60.9%">Sidebar utility</span>
+          </div>
+        </div>
+      </div>
+
+      <!--SPACER-->
+      <div class="spacer-3rem"></div>
+      <!--SPACER-->
+
+      <div class="cont twelve">
+        <div class="col-1">
+          <div class="key-takeaway">
+            <h3>Key Takeaway</h3>
+            <p class="biriyani-light description">With the structure and language settled, the next step was turning it into something people could click through and&nbsp;test.</p>
+          </div>
+        </div>
+      </div>
+      </section>
+
+      <!--SPACER-->
+      <div class="spacer-4rem"></div>
+      <!--SPACER-->
+
+      <span id="design" class="anchor"></span>
+      <section class="design parallax" data-speed="0.3">
+      <div class="cont twelve">
+        <div class="col-1 process-heading section-header-row">
+      <h2 class="section-header-28">Design &amp; Prototyping<span class="rdot">.</span></h2><span class="heading-arrow"><svg class="arrow-svg"  viewBox="0 0 13 13" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 12L1 1" stroke="#A6A6A6" stroke-width="1" stroke-linecap="round"></path><path d="M12 3V12H3" stroke="#A6A6A6" stroke-width="1" stroke-linecap="round"></path></svg></span>
+    </div>
+      </div>
+
+      <div class="cont twelve">
+        <div class="col-1">
+          <p class="section-header-light">Three interactive prototypes, each covering one part of the strategy.</p>
+        </div>
+      </div>
+
+      <!-- Prototype 1 -->
+      <div class="cont twelve">
+        <div class="col-1">
+          <h3 class="section-header-28-light cs-step"><span class="biriyani-bold">Prototype 1:</span> Navigation</h3>
+          <p class="biriyani-light description margin-btm-25">Four consistent dropdown panels replacing the old mega menus. Same layout, same heading style and same description pattern in every&nbsp;panel.</p>
+        </div>
+      </div>
+      <div class="cont twelve">
+        <div class="col-1">
+          <div class="cs-card flow-card">
+            <div>
+              <p class="cs-card-title">Old User Flow:</p>
+              <p class="cs-card-sub">Trying to find referral programme using navigation.</p>
+              <img src="../assets/images/cynergy-old-user-flow.png" alt="Old user flow for finding the UK referral programme. Paths through Employee Resources and Departments branch through several menus, and most end in drop-offs where the programme does not exist. The only successful route ends under Human Resources, Talent Acquisition, with the note: Boom! Still pretty hidden" class="zoomable">
+            </div>
+            <div class="divider" aria-hidden="true"></div>
+            <div>
+              <p class="cs-card-title">New User Flow:</p>
+              <p class="cs-card-sub">3 Clicks!</p>
+              <img src="../assets/images/cynergy-new-user-flow.png" alt="New user flow for finding the UK referral programme in three clicks: from the homepage, select People and Culture, then Benefits and Wellbeing, then Referral Programme" class="zoomable">
+            </div>
+          </div>
+        </div>
+      </div>
+      <!--SPACER-->
+      <div class="spacer-1-5rem"></div>
+      <!--SPACER-->
+      <div class="cont twelve">
+        <div class="col-1">
+          <a href="../assets/cynergy-menu-prototype/cynergy-navigation/index.html" target="_blank" class="gradient-button">Click here to view prototype</a>
+        </div>
+      </div>
+
+      <!--SPACER-->
+      <div class="spacer-4rem"></div>
+      <!--SPACER-->
+
+      <!-- Prototype 2 -->
+      <div class="cont twelve">
+        <div class="col-1">
+          <h3 class="section-header-28-light cs-step"><span class="biriyani-bold">Prototype 2:</span> Brand hub</h3>
+          <p class="biriyani-light description margin-btm-25">Built for the hidden brand. People pick their brand once, then a category, then the file: decks, brochures, backgrounds, plans. One pattern that works for all seventeen&nbsp;brands.</p>
+        </div>
+      </div>
+      <div class="cont twelve">
+        <div class="col-1">
+          <div class="cs-card no-bg">
+            <img src="../assets/images/cynergy-brand-hub.png" alt="Brand hub prototype: pick a brand, a category, then a file" class="zoomable">
+          </div>
+        </div>
+      </div>
+      <!--SPACER-->
+      <div class="spacer-1-5rem"></div>
+      <!--SPACER-->
+      <!-- PROTOTYPE 2 LINK: paste the URL into href below, then remove these comment markers to show the button.
+      <div class="cont twelve">
+        <div class="col-1">
+          <a href="PROTOTYPE-2-URL" target="_blank" rel="noopener" class="gradient-button">Click here to view prototype</a>
+        </div>
+      </div>
+      PROTOTYPE 2 LINK END -->
+
+      <!--SPACER-->
+      <div class="spacer-4rem"></div>
+      <!--SPACER-->
+
+      <!-- Prototype 3 -->
+      <div class="cont twelve">
+        <div class="col-1">
+          <h3 class="section-header-28-light cs-step"><span class="biriyani-bold">Prototype 3:</span> Homepage</h3>
+          <p class="biriyani-light description margin-btm-25">The homepage bands from Step 6, built against the same design&nbsp;tokens.</p>
+        </div>
+      </div>
+      <div class="cont twelve">
+        <div class="col-1">
+          <div class="cs-card no-bg home-compare">
+            <div>
+              <p class="cs-card-title">Old Home Page:</p>
+              <img src="../assets/images/cynergy-old-homepage.png" alt="Old Cynergy homepage" class="zoomable">
+            </div>
+            <div>
+              <p class="cs-card-title">New Home Page:</p>
+              <img src="../assets/images/Home-Page-Design.jpg" alt="New Cynergy homepage" class="zoomable">
+            </div>
+          </div>
+        </div>
+      </div>
+      <!--SPACER-->
+      <div class="spacer-1-5rem"></div>
+      <!--SPACER-->
+      <!-- PROTOTYPE 3 LINK: paste the URL into href below, then remove these comment markers to show the button.
+      <div class="cont twelve">
+        <div class="col-1">
+          <a href="PROTOTYPE-3-URL" target="_blank" rel="noopener" class="gradient-button">Click here to view prototype</a>
+        </div>
+      </div>
+      PROTOTYPE 3 LINK END -->
+
+      <!--SPACER-->
+      <div class="spacer-4rem"></div>
+      <!--SPACER-->
+
+      <div class="cont twelve">
+        <div class="col-1">
+          <h3 class="section-header">Standardising underneath</h3>
+          <p class="biriyani-light description margin-btm-25">Typography, spacing, radius and colour defined as tokens, with the homepage rebuilt against them. With dozens of content authors and no shared template, this is the part that has to outlast the&nbsp;project.</p>
+        </div>
+      </div>
+      <div class="cont twelve">
+        <div class="col-1">
+          <div class="cs-card">
+            <p class="cs-card-title">Basic Design System</p>
+            <img src="../assets/images/cynergy-design-system.png" alt="Cynergy design tokens: spacing, typography, radius and colour" class="zoomable">
+          </div>
+        </div>
+      </div>
+      </section>
+
+      <!--SPACER-->
+      <div class="spacer-4rem"></div>
+      <!--SPACER-->
+
+      <section id="whats-next" class="outcome anchor parallax" data-speed="0.3">
+      <div class="cont twelve">
+        <div class="col-1 process-heading section-header-row">
+      <h2 class="section-header-28">What’s next<span class="rdot">.</span></h2><span class="heading-arrow"><svg class="arrow-svg"  viewBox="0 0 13 13" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 12L1 1" stroke="#A6A6A6" stroke-width="1" stroke-linecap="round"></path><path d="M12 3V12H3" stroke="#A6A6A6" stroke-width="1" stroke-linecap="round"></path></svg></span>
+    </div>
+      </div>
+
+      <div class="cont twelve">
+        <div class="col-1">
+          <p class="section-header-light">This is an ongoing project. I’m now validating the structure with internal users:</p>
+         
+          <ul class="bullets-col biriyani-light margin-btm-25">
+            <li><span class="biriyani-bold">Tree tests in Maze</span> to check people can find key content from the navigation labels alone, using tasks taken from the most-failed searches.</li>
+            <li><span class="biriyani-bold">Prototype tests in Maze</span> to check the full journeys work end to end, such as finding a pay date or a brand’s pitch deck.</li>
+          </ul>
+          <p class="biriyani-light description">Results will feed straight back into the structure, and anything that tests badly gets&nbsp;reworked.
+          <br><br>
+          In parallel, I’m redesigning the values section of the homepage to reflect the company rebrand and stakeholder&nbsp;feedback.
+          <br><br>
+          <span class="biriyani-bold">Results to follow.</span></p>
+        </div>
+      </div>
+      </section>
+<!--SPACER-->
+<div class="spacer-4rem"></div>
+<!--SPACER-->
+<!--NEXT & PREVIOUS BUTTONS START-->
+<div id="next-prev-buttons" class="cont next-prev six-six six-six-mob parallax" data-speed="0.3">
+  <span id="contact" class="anchor"></span>
+  <div class="col-1 left mobile-6-col">
+    <div class="previous">
+      <a href="/pages/budgie" id="backButton">
+      <svg  width="18" height="17" viewBox="0 0 18 17" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M2.00029 8.5H17.5566" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        <path d="M8.36455 14.864L2.00059 8.5L8.36455 2.13604" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+Back    </a></div>
+  </div>
+  <div class="col-2 right mobile-6-col">
+    <div class="previous"><a href="/pages/form-optimisation">Next
+      <svg class="arrow-right" width="18" height="17" viewBox="0 0 18 17" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M16.5563 8.5L1 8.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        <path d="M10.1921 2.13604L16.556 8.5L10.1921 14.864" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+    </a></div>
+  </div>
+</div>
+<!--NEXT & PREVIOUS BUTTONS END-->
+<!--SPACER-->
+<div class="spacer-4rem"></div>
+<!--SPACER-->
+
+<contact-section></contact-section>
+
+    </div>
+  </div>
+</main>
+
+
+<div id="footer-bg"></div>
+
+<!--<img class="side-image" src="../assets/images/0-1.svg"/>-->
+
+
+
+<!-- Load scripts in correct order -->
+
+<script src="../assets/js/ScrollMagic.min.js" defer></script>
+<script src="../assets/js/animation.gsap.min.js" defer></script>
+    <!-- <script src="../assets/js/debug.addIndicators.min.js" defer></script> -->
+<script src="../assets/js/consolidated-parallax.js" defer></script>
+<script src="../assets/js/dots-background.js" defer></script>
+<script src="../assets/js/nav-appear.js" defer></script>
+<script src="../assets/js/theme-switch.js" defer></script>
+<script src="../assets/js/dark-mode-images.js" defer></script>
+<script src="../assets/js/logo-wave.js" defer></script>
+<script src="../assets/js/top-logo.js" defer></script>
+<!-- Swiper JS -->
+<script src="../assets/js/swiper-bundle.min.js" defer></script>
+<script src="../assets/js/swiper-script.js" defer></script>
+
+
+
+  <script>
+   document.addEventListener('DOMContentLoaded', function() {
+  const nav = document.getElementById('top-nav');
+  const topElement = document.querySelector('.top');
+  
+  // Show nav and top immediately on page load
+  nav.classList.add('nav-visible');
+  if (topElement) topElement.classList.add('top-visible');
+
+  const pageIndexNav = document.getElementById('page-index-nav');
+  if (pageIndexNav) pageIndexNav.classList.add('nav-visible');
+});
+  </script>
+<script src="../assets/js/top-nav.js" defer></script>
+<script src="../assets/js/generic-nav.js" defer></script>
+<script src="../assets/js/page-index.js" defer></script>
+
+<!-- Mobile dropdown script -->
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  const overviewLink = document.querySelector('.overview-link');
+  const submenu = document.getElementById('mobile-submenu');
+  
+  // Function to close submenu
+  function closeSubmenu() {
+    overviewLink.classList.remove('active');
+    submenu.classList.remove('open');
+    submenu.style.maxHeight = '0';
+    submenu.style.opacity = '0';
+    submenu.style.overflow = 'hidden';
+    submenu.style.padding = '0';
+    submenu.style.marginBottom = '0';
+    
+    // Reset arrow rotation
+    const arrow = overviewLink.querySelector('.nav-arrow');
+    if (arrow) {
+      arrow.style.transform = 'rotate(0deg)';
+    }
+  }
+  
+  if (overviewLink && submenu) {
+    // Toggle submenu on overview link click
+    overviewLink.addEventListener('click', function(e) {
+      e.preventDefault();
+      e.stopPropagation();
+      
+      // Toggle active state for click
+      overviewLink.classList.toggle('active');
+      submenu.classList.toggle('open');
+      
+      // Directly control the submenu visibility with JavaScript
+      if (submenu.classList.contains('open')) {
+        submenu.style.maxHeight = '1000px';
+        submenu.style.opacity = '1';
+        submenu.style.overflow = 'visible';
+        submenu.style.padding = '10px 0';
+        submenu.style.marginBottom = '10px';
+      } else {
+        submenu.style.maxHeight = '0';
+        submenu.style.opacity = '0';
+        submenu.style.overflow = 'hidden';
+        submenu.style.padding = '0';
+        submenu.style.marginBottom = '0';
+      }
+      
+      // Directly control arrow rotation with JavaScript
+      const arrow = overviewLink.querySelector('.nav-arrow');
+      if (arrow) {
+        if (submenu.classList.contains('open')) {
+          arrow.style.transform = 'rotate(45deg)';
+        } else {
+          arrow.style.transform = 'rotate(0deg)';
+        }
+      }
+    });
+    
+    // Close submenu when clicking on submenu links
+    const submenuLinks = submenu.querySelectorAll('a');
+    submenuLinks.forEach(link => {
+      link.addEventListener('click', function(e) {
+        closeSubmenu();
+      });
+    });
+    
+    // Close submenu when clicking outside
+    document.addEventListener('click', function(e) {
+      if (!overviewLink.contains(e.target) && !submenu.contains(e.target)) {
+        if (submenu.classList.contains('open')) {
+          closeSubmenu();
+        }
+      }
+    });
+  }
+});
+</script>
+<script src="../assets/js/zoomable-image.js" defer></script>
+<script>
+   const hoverAudio = document.getElementById('hoverSound');
+  const scrollAudio = document.getElementById('scrollSound');
+
+  var hoverTarget = document.getElementById('hoverTarget');
+  if (hoverTarget && hoverAudio) {
+    hoverTarget.addEventListener('mouseenter', () => {
+      hoverAudio.currentTime = 0;
+      hoverAudio.play().catch(() => {});
+    });
+  }
+
+  function playScrollSound() {
+    if (scrollAudio) scrollAudio.play().catch(() => {});
+    window.removeEventListener('scroll', playScrollSound);
+  }
+
+  window.addEventListener('scroll', playScrollSound);
+</script>
+<!--READ MORE JS -->
+<script>
+ document.querySelectorAll('.read-more-wrapper').forEach(function(wrapper) {
+  const button = wrapper.querySelector('.read-more-btn');
+  const paragraph = wrapper.querySelector('.full-paragraph');
+
+  // Expand paragraph
+  button.addEventListener('click', function () {
+    paragraph.classList.add('expanded');
+    paragraph.style.height = paragraph.scrollHeight + 'px';
+    button.style.display = 'none';
+  });
+
+  // Collapse paragraph
+  paragraph.addEventListener('click', function () {
+    paragraph.style.height = '0px';
+    paragraph.classList.remove('expanded');
+    button.style.display = 'inline';
+  });
+
+  // Optional: clear inline style after transition ends (cleaner for re-opening)
+  paragraph.addEventListener('transitionend', function () {
+    if (!paragraph.classList.contains('expanded')) {
+      paragraph.style.height = '';
+    }
+  });
+});
+
+</script>
+<script>
+  function initMap() {
+    var mapDiv = document.getElementById("map");
+    if (!mapDiv) return;
+    const london = { lat: 51.46, lng: -0.04 };
+
+    const map = new google.maps.Map(mapDiv, {
+      zoom: 15,
+      center: london,
+      mapTypeControl: false,
+      streetViewControl: false,
+      fullscreenControl: false,
+      styles: [
+        { featureType: "all", elementType: "geometry", stylers: [{ color: "#ffffff" }] },
+        { featureType: "all", elementType: "labels.text.fill", stylers: [{ color: "#444444" }] },
+        { featureType: "all", elementType: "labels.text.stroke", stylers: [{ color: "#ffffff" }] },
+        { featureType: "landscape", elementType: "all", stylers: [{ color: "#f2f2f2" }] },
+        { featureType: "poi", elementType: "all", stylers: [{ visibility: "off" }] },
+        { featureType: "road", elementType: "all", stylers: [{ saturation: -100 }, { lightness: 45 }] },
+        { featureType: "transit", elementType: "all", stylers: [{ visibility: "off" }] },
+        { featureType: "water", elementType: "all", stylers: [{ color: "#d3d3d3" }, { visibility: "on" }] }
+      ]
+    });
+
+    new google.maps.Marker({
+      position: london,
+      map: map,
+      title: "London"
+    });
+  }
+</script>
+
+<script async
+  src="https://maps.googleapis.com/maps/api/js?key=AIzaSyAHH4qPPTzoAu1qKM2GRi-lSgl_CICuQh4&callback=initMap">
+</script>
+<script src="../assets/js/product-slider.js" defer></script>
+<!--Web components start-->
+<script src="../assets/js/contact.js" defer></script>
+<script src="../assets/js/navigation.js"></script>
+<!--Web components end-->
+
+</body>
+</html>

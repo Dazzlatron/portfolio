@@ -14,7 +14,7 @@ class ContactSection extends HTMLElement {
   <!--SPACER-->
     <div class="cont seven-five">
       <div class="col-1">
-      <h2 class="section-header light-header">Feel free to drop me a message if you would like to work together and even if you'd just like to say hi. </h2>
+      <p class="section-header light-header">Feel free to drop me a message if you would like to work together and even if you'd just like to say hi.</p>
   
     </div>
     </div>
@@ -43,7 +43,6 @@ class ContactSection extends HTMLElement {
             </div>
       
             <div class="submit-button-box">
-                <label for="message" class="sr-only hidden">Message text</label>
               <input class="submit-button" aria-label="Submit form" type="submit" value="Submit">
             </div>
           </form>
@@ -55,16 +54,20 @@ class ContactSection extends HTMLElement {
          <div class="contact-info">
                
               <div class="row icon-row">
-                <div class="icon"><img class="ico-email" src="../assets/images/Email-icon-2.svg" loading="lazy"/></div>
+                <div class="icon"><img class="ico-email" src="../assets/images/email-icon-2.svg" alt="" loading="lazy"/></div>
                 <div class="icon-text"><a class="description" href="mailto:dazgraphic@gmail.com">dazgraphic@gmail.com</a></div>
               </div>
               <div class="row icon-row">
-                <div class="icon"><img class="ico-linkedin" src="../assets/images/linkedin-icon-2.svg" loading="lazy"/></div>
-                <div class="icon-text"><a class="description" href="https://www.linkedin.com/in/darynhigginson?lipi=urn%3Ali%3Apage%3Ad_flagship3_profile_view_base_contact_details%3BUmNU5IfNRbexSo5yPa5PMQ%3D%3D" target="_blank">LinkedIn</a></div>
+                <div class="icon"><img class="ico-linkedin" src="../assets/images/linkedin-icon-2.svg" alt="" loading="lazy"/></div>
+                <div class="icon-text"><a class="description" href="https://www.linkedin.com/in/darynhigginson" target="_blank" rel="noopener">LinkedIn</a></div>
               </div>
               <div class="row icon-row">
-                <div class="icon"><img class="ico-linkedin" src="../assets/images/bluesky-logo.svg" loading="lazy"/></div>
-                <div class="icon-text"><a class="description" href="https://bsky.app/profile/dazlatron.bsky.social" target="_blank">@dazlatron.bsky.social</a></div>
+                <div class="icon"><img class="ico-linkedin" src="../assets/images/bluesky-logo.svg" alt="" loading="lazy"/></div>
+                <div class="icon-text"><a class="description" href="https://bsky.app/profile/dazlatron.bsky.social" target="_blank" rel="noopener">@dazlatron.bsky.social</a></div>
+              </div>
+              <div class="row icon-row">
+                <div class="icon"><img class="ico-linkedin" src="../assets/images/github-icon.svg" alt="" loading="lazy"/></div>
+                <div class="icon-text"><a class="description" href="https://github.com/Dazzlatron" target="_blank" rel="noopener">GitHub</a></div>
               </div>
             </div>
       </div>
@@ -73,7 +76,7 @@ class ContactSection extends HTMLElement {
       <div class="map-container container">
           <div class="spacer-3rem"></div>
           <div class="row icon-row">
-            <div class="icon"><img class="ico-location" src="../assets/images/location-icon-2.svg" loading="lazy"/></div>
+            <div class="icon"><img class="ico-location" src="../assets/images/location-icon-2.svg" alt="" loading="lazy"/></div>
             <div class="icon-text"><p class="description">Current Location - London, United Kingdom&nbsp;&nbsp;|&nbsp;&nbsp;Available globally</p></div>
           </div>
           <div id="map"></div>

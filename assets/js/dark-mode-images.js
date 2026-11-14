@@ -6,11 +6,11 @@ function updateImagesForDarkMode(isDarkMode) {
     
     const images = {
         '.top-logo': {
-            light: basePath + 'Logo-animation_rollover_05.25.gif',
+            light: basePath + 'logo-animation_rollover_05.25.gif',
             dark: basePath + 'logo-animation_rollover-dark.gif'
         },
         '.top-nav-logo': {
-            light: basePath + 'Logo-animation_rollover_05.25.gif',
+            light: basePath + 'logo-animation_rollover_05.25.gif',
             dark: basePath + 'logo-animation_rollover-dark.gif'
         },
         '.no-1': {
@@ -42,12 +42,12 @@ function updateImagesForDarkMode(isDarkMode) {
             dark: basePath + '0-7-dark.svg'
         },
         '.creativity-icon': {
-            light: basePath + 'Creativity-icon.svg',
-            dark: basePath + 'Creativity-icon-dark.svg'
+            light: basePath + 'creativity-icon.svg',
+            dark: basePath + 'creativity-icon-dark.svg'
         },
         '.technology-icon': {
-            light: basePath + 'Technology-icon.svg',
-            dark: basePath + 'Technology-icon-dark.svg'
+            light: basePath + 'technology-icon.svg',
+            dark: basePath + 'technology-icon-dark.svg'
         },
         '.magic-icon': {
             light: basePath + 'magic-icon.svg',
@@ -62,8 +62,8 @@ function updateImagesForDarkMode(isDarkMode) {
             dark: basePath + 'red-equal-dark.svg'
         },
         '.bottom-logo': {
-           light: basePath + 'Logo-animation_rollover.gif',
-            dark: basePath + 'Logo-animation_rollover-dark.gif'
+           light: basePath + 'logo-animation_rollover.gif',
+            dark: basePath + 'logo-animation_rollover-dark.gif'
         },
         '.circle-prod-1': {
            light: basePath + 'budgie-prod-one.png',
@@ -96,6 +96,10 @@ function updateImagesForDarkMode(isDarkMode) {
          '.light-bulb-icon': {
             light: basePath + 'light-bulb-icon-dark.svg',
              dark: basePath + 'light-bulb-icon-light.svg'
+         },
+         '.cynergy-logo-1': {
+            light: basePath + 'Cynergy-logo-dark.png',
+             dark: basePath + 'Cynergy-logo-light.png'
          }
     };
 

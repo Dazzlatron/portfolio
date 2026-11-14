@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cynergy Navigation</title>
+  <meta name="description" content="A working build of the Cynergy intranet navigation: a main menu with click-to-open dropdowns and a stock ticker panel.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="bar">
+
+      <a class="logo" href="#" aria-label="Cynergy home">
+        <img src="assets/logo.png" alt="Cynergy" width="171" height="59">
+      </a>
+
+      <nav class="main-nav" aria-label="Main">
+        <ul class="menu">
+
+          <li class="menu__item">
+            <a class="menu__link" href="#">Home</a>
+          </li>
+
+          <!-- Our company -->
+          <li class="menu__item" data-dropdown>
+            <button class="menu__trigger" type="button" aria-expanded="false" aria-controls="panel-company">
+              <span class="menu__label">Our company</span>
+              <img src="assets/chevron-down.svg" alt="" width="24" height="24">
+            </button>
+
+            <div class="panel panel--company" id="panel-company" hidden>
+              <section class="half half--left" aria-labelledby="company-teams-title">
+                <h2 class="panel__title" id="company-teams-title">Departments &amp; Teams</h2>
+                <div class="panel__body">
+                  <div class="col col--min">
+                    <div class="group">
+                      <h3 class="group__title">Growth &amp; strategy</h3>
+                      <ul class="group__list">
+                        <li><a href="#">Marketing &amp; Comms</a></li>
+                        <li><a href="#">Product &amp; Design</a></li>
+                      </ul>
+                    </div>
+                    <div class="group">
+                      <h3 class="group__title">Operations &amp; technology</h3>
+                      <ul class="group__list">
+                        <li><a href="#">Technology</a></li>
+                        <li><a href="#">Cybersecurity</a></li>
+                        <li><a href="#">Corporate Security &amp; Safety</a></li>
+                        <li><a href="#">Facilities</a></li>
+                      </ul>
+                    </div>
+                  </div>
+                  <div class="col">
+                    <div class="group">
+                      <h3 class="group__title">Corporate functions</h3>
+                      <ul class="group__list">
+                        <li><a href="#">Finance</a></li>
+                        <li><a href="#">Legal &amp; Compliance</a></li>
+                        <li><a href="#">Human Resources</a></li>
+                      </ul>
+                    </div>
+                    <div class="group">
+                      <h3 class="group__title">Data &amp; insights</h3>
+                      <ul class="group__list">
+                        <li><a href="#">Research</a></li>
+                        <li><a href="#">News</a></li>
+                      </ul>
+                    </div>
+                  </div>
+                </div>
+              </section>
+
+              <section class="half half--right" aria-labelledby="company-products-title">
+                <h2 class="panel__title" id="company-products-title">CoStar Group Products</h2>
+                <div class="panel__body">
+                  <div class="group group--wide">
+                    <h3 class="group__title">Our brands and products</h3>
+                    <ul class="group__list group__list--columns">
+                      <li><a href="#">Apartments.com</a></li>
+                      <li><a href="#">BizBuySell</a></li>
+                      <li><a href="#">Bureaux Locaux</a></li>
+                      <li><a href="#">Business Immo</a></li>
+                      <li><a href="#">CoStar</a></li>
+                      <li><a href="#">CoStar Real Estate Manager</a></li>
+                      <li><a href="#">Domain</a></li>
+                      <li><a href="#">Homes.com</a></li>
+                      <li><a href="#">Land.com</a></li>
+                      <li><a href="#">LoopNet</a></li>
+                      <li><a href="#">Matterport</a></li>
+                      <li><a href="#">OnTheMarket</a></li>
+                      <li><a href="#">STR</a></li>
+                      <li><a href="#">Ten-X</a></li>
+                      <li><a href="#">THOMAS DAILY</a></li>
+                      <li><a href="#">Visual Lease</a></li>
+                      <li><a href="#">Zonda</a></li>
+                    </ul>
+                  </div>
+                </div>
+              </section>
+            </div>
+          </li>
+
+          <!-- Work -->
+          <li class="menu__item" data-dropdown>
+            <button class="menu__trigger" type="button" aria-expanded="false" aria-controls="panel-work">
+              <span class="menu__label">Work</span>
+              <img src="assets/chevron-down.svg" alt="" width="24" height="24">
+            </button>
+
+            <div class="panel panel--work" id="panel-work" hidden>
+              <h2 class="panel__title">Tools and resources to help you do your job</h2>
+              <div class="panel__body">
+                <div class="col col--stack">
+                  <div class="group">
+                    <h3 class="group__title">Training &amp; Development</h3>
+                    <ul class="group__list">
+                      <li><a href="#">Learning &amp; Development</a></li>
+                      <li><a href="#">New Hire Portal</a></li>
+                      <li><a href="#">AI center for Excellence</a></li>
+                      <li><a href="#">Tuition Assistance</a></li>
+                    </ul>
+                  </div>
+                  <div class="group">
+                    <h3 class="group__title">Brand &amp; marketing</h3>
+                    <ul class="group__list">
+                      <li>
+                        <a class="has-icon" href="#" target="_blank" rel="noopener">
+                          Brand Guidelines &amp; Logos
+                          <img src="assets/external-link.svg" alt="(opens in a new tab)" width="12.1279" height="12.1279">
+                        </a>
+                      </li>
+                      <li><a href="#">Templates &amp; Backgrounds</a></li>
+                      <li><a href="#">Events &amp; Sponsorships</a></li>
+                      <li><a href="#">Employee Advocacy</a></li>
+                    </ul>
+                  </div>
+                </div>
+                <div class="col">
+                  <div class="group">
+                    <h3 class="group__title">Sales &amp; Enablement</h3>
+                    <ul class="group__list">
+                      <li><a href="#">Sales Hub</a></li>
+                      <li><a href="#">Sales Training</a></li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </li>
+
+          <!-- People & culture -->
+          <li class="menu__item" data-dropdown>
+            <button class="menu__trigger" type="button" aria-expanded="false" aria-controls="panel-people">
+              <span class="menu__label">People &amp; culture</span>
+              <img src="assets/chevron-down.svg" alt="" width="24" height="24">
+            </button>
+
+            <div class="panel panel--people" id="panel-people" hidden>
+              <h2 class="panel__title">Your role, rewards and workplace</h2>
+              <div class="panel__body">
+                <div class="col">
+                  <div class="group">
+                    <h3 class="group__title">Employee Essentials</h3>
+                    <ul class="group__list">
+                      <li><a href="#">Pay &amp; Payroll</a></li>
+                      <li><a href="#">Benefits &amp; Wellbeing</a></li>
+                      <li><a href="#">PTO &amp; Leave</a></li>
+                      <li><a href="#">Policies &amp; Handbook</a></li>
+                      <li><a href="#">Gifts &amp; Hospitality</a></li>
+                      <li><a href="#">Employee Referrals</a></li>
+                      <li><a href="#">Employee Discounts</a></li>
+                    </ul>
+                  </div>
+                </div>
+                <div class="col col--stack">
+                  <div class="group">
+                    <h3 class="group__title">People</h3>
+                    <ul class="group__list">
+                      <li><a href="#">Employee Search</a></li>
+                      <li><a href="#">Leadership</a></li>
+                      <li><a href="#">Careers &amp; Internal Jobs</a></li>
+                    </ul>
+                  </div>
+                  <div class="group">
+                    <h3 class="group__title">Community</h3>
+                    <ul class="group__list">
+                      <li><a href="#">Employee Resource Groups</a></li>
+                      <li><a href="#">CoStar Group Builds</a></li>
+                      <li><a href="#">Culture</a></li>
+                      <li><a href="#">Kudos</a></li>
+                    </ul>
+                  </div>
+                </div>
+                <div class="col">
+                  <div class="group">
+                    <h3 class="group__title">Updates &amp; events</h3>
+                    <ul class="group__list">
+                      <li><a href="#">Company News</a></li>
+                      <li><a href="#">Events</a></li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </li>
+
+          <!-- Tools & support -->
+          <li class="menu__item" data-dropdown>
+            <button class="menu__trigger" type="button" aria-expanded="false" aria-controls="panel-tools">
+              <span class="menu__label">Tools &amp; Support</span>
+              <img src="assets/chevron-down.svg" alt="" width="24" height="24">
+            </button>
+
+            <div class="panel panel--tools" id="panel-tools" hidden>
+              <h2 class="panel__title">Help, guidance and answers when you’re stuck</h2>
+              <div class="panel__body">
+                <div class="col col--stack">
+                  <div class="group">
+                    <h3 class="group__title">Get help</h3>
+                    <ul class="group__list">
+                      <li><a class="has-icon" href="#" target="_blank" rel="noopener">Service Desk <img src="assets/external-link.svg" alt="(opens in a new tab)" width="12.1279" height="12.1279"></a></li>
+                      <li><a class="has-icon" href="#" target="_blank" rel="noopener">iOffice <img src="assets/external-link.svg" alt="(opens in a new tab)" width="12.1279" height="12.1279"></a></li>
+                      <li><a class="has-icon" href="#" target="_blank" rel="noopener">AskHR <img src="assets/external-link.svg" alt="(opens in a new tab)" width="12.1279" height="12.1279"></a></li>
+                      <li><a href="#">Report Data Incident</a></li>
+                      <li><a href="#">Report Safety Incident</a></li>
+                      <li><a href="#">Report Ethics Concern</a></li>
+                    </ul>
+                  </div>
+                  <div class="group">
+                    <h3 class="group__title">Workplace &amp; Facilities</h3>
+                    <ul class="group__list">
+                      <li><a href="#">Office Locations</a></li>
+                      <li><a href="#">Facilities Services</a></li>
+                    </ul>
+                  </div>
+                </div>
+                <div class="col">
+                  <div class="group">
+                    <h3 class="group__title">Access &amp; tools</h3>
+                    <ul class="group__list">
+                      <li><a class="has-icon" href="#" target="_blank" rel="noopener">MyApps <img src="assets/external-link.svg" alt="(opens in a new tab)" width="12.1279" height="12.1279"></a></li>
+                      <li><a class="has-icon" href="#" target="_blank" rel="noopener">Workday <img src="assets/external-link.svg" alt="(opens in a new tab)" width="12.1279" height="12.1279"></a></li>
+                      <li><a class="has-icon" href="#" target="_blank" rel="noopener">Navex <img src="assets/external-link.svg" alt="(opens in a new tab)" width="12.1279" height="12.1279"></a></li>
+                      <li><a class="has-icon" href="#" target="_blank" rel="noopener">Navan <img src="assets/external-link.svg" alt="(opens in a new tab)" width="12.1279" height="12.1279"></a></li>
+                      <li><a class="has-icon" href="#" target="_blank" rel="noopener">Concur <img src="assets/external-link.svg" alt="(opens in a new tab)" width="12.1279" height="12.1279"></a></li>
+                      <li><a class="has-icon" href="#" target="_blank" rel="noopener">Shareworks <img src="assets/external-link.svg" alt="(opens in a new tab)" width="12.1279" height="12.1279"></a></li>
+                      <li><a class="has-icon" href="#" target="_blank" rel="noopener">Power BI <img src="assets/external-link.svg" alt="(opens in a new tab)" width="12.1279" height="12.1279"></a></li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </li>
+
+        </ul>
+      </nav>
+
+      <div class="utilities">
+        <form class="search" role="search" action="#" onsubmit="return false">
+          <img src="assets/search.svg" alt="" width="24" height="24">
+          <input type="search" name="q" placeholder="Search for..." aria-label="Search">
+        </form>
+
+        <div class="utilities__buttons">
+          <!-- Stock ticker -->
+          <div class="ticker" data-dropdown>
+            <button class="ticker__trigger" type="button" aria-expanded="false" aria-controls="panel-ticker">
+              <span class="ticker__symbol"><strong>CSGP:</strong> $31.23</span>
+              <img src="assets/ticker-chevron.svg" alt="" width="13.3386" height="7.66907">
+            </button>
+
+            <div class="panel panel--ticker" id="panel-ticker" hidden>
+              <div class="ticker__quote">
+                <p class="ticker__exchange">NASDAQ: CSGP</p>
+                <p class="ticker__price">$31.23</p>
+                <p class="ticker__change">-$0.29 (-0.92%)</p>
+                <p class="ticker__date">15. Sept 2026</p>
+              </div>
+              <ul class="ticker__links">
+                <li>
+                  <a class="ticker__stock-info" href="#" target="_blank" rel="noopener">
+                    CSG Stock Info
+                    <img src="assets/external-link-lg.svg" alt="(opens in a new tab)" width="16.0996" height="16.0996">
+                  </a>
+                </li>
+                <li><a class="ticker__stock-matters" href="#" target="_blank" rel="noopener">Stock Matters</a></li>
+              </ul>
+            </div>
+          </div>
+
+          <button class="icon-btn icon-btn--chat" type="button" aria-label="Feedback">
+            <img src="assets/chat.svg" alt="" width="24.4625" height="20.4625">
+          </button>
+          <button class="icon-btn icon-btn--collapse" type="button" aria-label="Collapse">
+            <img src="assets/collapse.svg" alt="" width="37" height="37">
+          </button>
+        </div>
+      </div>
+
+    </div>
+  </header>
+
+  <main class="stage">
+    <p class="stage__hint">Select a menu item to open its dropdown.</p>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

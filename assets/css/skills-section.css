@@ -1,43 +1,43 @@
 .skills-section {
   max-width: 900px;
-  margin: 4rem auto;
-  padding: 0 1rem;
+  margin: var(--space-64) auto;
+  padding: 0 var(--space-16);
   text-align: center;
   font-family: 'Inter', sans-serif;
 }
 
 .small-header {
-  color:#a2a2a2;
+  color:#6b6b6b;
 }
 body.dark-mode .small-header {
   color: rgb(195, 195, 195);
 }
 .skills-section h2 {
   font-size: 1.8rem;
-  margin-bottom: 0.5rem;
+  margin-bottom: var(--space-8);
 }
 
 .skills-section h3 {
   font-size: 1.2rem;
-  margin-top: 2rem;
+  margin-top: var(--space-32);
   color: #444;
 }
 
 .skills-section p {
   color: #666;
-  margin-bottom: 2rem;
+  margin-bottom: var(--space-32);
   font-size: 1rem;
 }
 
 .skills-grid {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.85rem;
+  gap: var(--space-12);
 }
 
 .skill-card {
-  border-radius: 6px;
-  padding: 8px 15px 9px;
+  border-radius: var(--radius-md);
+  padding: var(--space-8) var(--space-16);
   font-weight: 500;
  
   transition: all 0.2s ease;
@@ -46,7 +46,12 @@ body.dark-mode .small-header {
   line-height:1;
 }
 body.dark-mode .skill-card {
- 
+ border-radius: var(--radius-md);
+  padding: var(--space-8) var(--space-16);
+  font-weight: 500;
+  transition: all 0.2s ease;
+  color: var(--light-text);
+  line-height: 1;
   transition: all 0.2s ease;
   color:var(--dark-text);
   border: 1px solid var(--dark-border);
@@ -70,11 +75,11 @@ body.dark-mode .skill-card:hover{
 }
 .badge-exploring {
   display: inline-block;
-  margin-left: 0.4rem;
+  margin-left: var(--space-8);
   color: #007acc;
   font-size: 0.6rem;
-  padding: 0.3rem 0.5rem 0.25rem;
-  border-radius: 3px;
+  padding: var(--space-4) var(--space-8);
+  border-radius: var(--radius-sm);
   text-transform: uppercase;
   letter-spacing: 0.03em;
   line-height: 1;
@@ -83,12 +88,12 @@ body.dark-mode .skill-card:hover{
 }
 .badge {
   display: inline-block;
-  margin-left: 0.4rem;
+  margin-left: var(--space-8);
   background: #e0f2ff;
   color: #007acc;
   font-size: 0.6rem;
-  padding: 0.3rem 0.5rem 0.25rem;
-  border-radius: 3px;
+  padding: var(--space-4) var(--space-8);
+  border-radius: var(--radius-sm);
   text-transform: uppercase;
   letter-spacing: 0.03em;
   line-height: 1;
@@ -100,7 +105,7 @@ body.dark-mode .skill-card:hover{
 .skills-divider {
   height: 1px;
   background: none;
-  margin: 1rem 0;
+  margin: var(--space-16) 0;
 }
 body.dark-mode .skills-divider {
   background: none;
@@ -109,17 +114,19 @@ body.dark-mode .skills-divider {
 .skills-two-col {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 1.5rem;
+  gap: var(--space-24);
 }
 
 .category-card {
-  background: var(--dark-text);
   border: 1px solid var(--light-border);
-  border-radius: 6px;
-  padding: 1.25rem 1.5rem;
+  border-radius: var(--radius-md);
+  padding: var(--space-24);
+}
+body.dark-mode .skills-header {
+ color: var(--dark-text);
 }
 body.dark-mode .category-card {
-  background: rgba(255,255,255,0.04);
+  background: none;
   border-color: var(--dark-border);
 }
 
@@ -149,13 +156,13 @@ body.dark-mode .skill-card--ai:hover {
 
 @media (max-width: 768px) {
   .skill-card {
-    padding:8px 15px 10px;
+    padding: var(--space-8) var(--space-16);
   }
   .skill-card.learning {
-    padding-bootm:8px;
+    padding-bottom: var(--space-8);
   }
   .badge {
-    padding: 0.2rem 0.5rem 0.2rem;
+    padding: var(--space-4) var(--space-8);
   }
   .skills-two-col {
     grid-template-columns: 1fr;

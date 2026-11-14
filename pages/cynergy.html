@@ -1,0 +1,1172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daryn Higginson | Budgie</title>
+    <!-- Critical dark mode CSS - loads first, dark by default -->
+    <style>
+      :root {
+        --dark-bg: #121212;
+        --dark-text: #fbfbfb;
+        --dark-secondary: #1e1e1e;
+        --dark-accent: #FF1515;
+        --dark-border: #616161;
+        --dark-hover: #2a2a2a;
+        --light-text: #121212;
+        --light-dark-border: #424242;
+        --light-bg: #fbfbfb;
+        --light-border: #d1d1d1;
+        --red-accent: #FF1515;
+        --light-darker-border: #121212;
+      }
+      /* Dark mode by default */
+      body {
+        background-color: var(--dark-bg);
+        color: var(--dark-text);
+      }
+
+      /* ---- Task flow cards ---- */
+      .task-flow-grid {
+        display: grid;
+        grid-template-columns: 1fr 48px 1fr;
+        grid-template-areas:
+          "t1 r1 t2"
+          "lc lc lc"
+          "t3 r2 t4";
+      }
+
+      .task-flow-card {
+        border: 1px solid;
+        border-radius: 6px;
+        padding: 24px 28px;
+      }
+
+      body.dark-mode .task-flow-card {
+        background: var(--dark-secondary);
+        border-color: var(--dark-border);
+      }
+
+      body:not(.dark-mode) .task-flow-card {
+        background: var(--light-bg);
+        border-color: var(--light-border);
+      }
+
+      .task-flow-arrow-h {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        align-self: center;
+        opacity: 0.55;
+      }
+
+      .task-flow-lc-inner {
+        margin-left: 24%;
+        margin-right: 24%;
+      }
+
+      .task-flow-lc-inner svg {
+        width: 100%;
+        height: auto;
+        display: block;
+      }
+
+      .standard-bullets li::marker {
+        color: #FF1515;
+      }
+
+      .task-flow-arrow-v {
+        display: none;
+        justify-content: center;
+        align-items: center;
+        padding: 6px 0;
+        opacity: 0.55;
+      }
+
+      @media screen and (max-width: 767px) {
+        .task-flow-grid {
+          grid-template-columns: 1fr;
+          grid-template-areas:
+            "t1"
+            "v12"
+            "t2"
+            "v23"
+            "t3"
+            "v34"
+            "t4";
+        }
+        .task-flow-arrow-h,
+        .task-flow-lc {
+          display: none;
+        }
+        .task-flow-arrow-v {
+          display: flex;
+        }
+      }
+
+    </style>
+    <!-- Dark mode is the default (set on the body tag); only a saved light choice removes it -->
+    <script>
+      (function() {
+        var savedTheme = null;
+        try {
+          savedTheme = localStorage.getItem('theme');
+        } catch (e) {
+          // Storage blocked: stay on the dark default
+        }
+        if (savedTheme === 'light') {
+          var observer = new MutationObserver(function() {
+            if (document.body) {
+              document.body.classList.remove('dark-mode');
+              observer.disconnect();
+            }
+          });
+          observer.observe(document.documentElement, { childList: true });
+        }
+      })();
+    </script>
+    <script src=" https://cdn.jsdelivr.net/npm/boxicons@2.1.4/dist/boxicons.min.js "></script>
+<link href=" https://cdn.jsdelivr.net/npm/boxicons@2.1.4/css/boxicons.min.css " rel="stylesheet">
+    <!-- CSS files - load synchronously to prevent FOUC -->
+    <link rel="stylesheet" href="/assets/fonts/fonts.css">
+    <link rel="stylesheet" href="/assets/css/tokens.css">
+    <link rel="stylesheet" href="/assets/css/dark-mode.css">
+    <link rel="stylesheet" href="/assets/css/styles.css">
+
+    <link rel="stylesheet" href="/assets/css/hero.css">
+    <link rel="stylesheet" href="/assets/css/parallax.css">
+    <link rel="stylesheet" href="/assets/css/project-tiles.css">
+    <link rel="stylesheet" href="/assets/css/swiper-bundle.min.css">
+    <link rel="stylesheet" href="/assets/css/swiper-style.css">
+    <link rel="stylesheet" href="/assets/css/footer.css">
+    <link rel="stylesheet" href="/assets/css/device-styles.css">
+    <link rel="stylesheet" href="/assets/css/product-slider.css">
+    <link rel="stylesheet" href="/assets/css/grid-column-layout.css">
+    <link rel="stylesheet" href="/assets/css/image-styles.css">
+    
+   <!--FAVICONS-->
+   <link rel="icon" href="assets/images/dh-logo-favicon.svg" type="image/svg+xml">
+   <link rel="icon" href="assets/images/dh-logo-favicon-48.png" type="image/png">
+   <link rel="apple-touch-icon" href="assets/images/dh-logo-favicon-48.png">
+   <link rel="icon" href="aasets/images/dh-favicon.ico" type="image/x-icon">
+
+    <script defer src="../assets/js/gsap.min.js"></script>
+    <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.11.4/ScrollTrigger.min.js"></script>
+    
+    
+    <script defer src="../assets/js/sticky-scroll.js"></script>
+    <script src="../assets/js/mobile-swipe.js"></script>
+  
+<style>
+  @media only screen and (min-width: 768px) and (max-width: 1024px) {
+  #hero-section {
+    
+    width: 95%;
+  }
+}
+  .anchor {
+  position: relative;
+  top: -60px;
+}
+  
+  /* Make Home arrow point the other way */
+  .nav-item a[href="index.html"] .arrow-svg {
+    transform: rotate(135deg);
+  }
+  
+  /* Rotate Project arrow 45 degrees when submenu is open */
+  .project-nav:hover > a .arrow-svg {
+    transform: rotate(45deg);
+    transition: transform 0.3s ease;
+  }
+  @media screen and (min-width:1200px) {
+    .main-content {
+    padding: 0 2rem;
+    margin-top: 3.2rem;
+
+  }
+  }
+  @media screen and (min-width: 1200px) and (max-width: 1600px) and (-webkit-min-device-pixel-ratio: 1) {
+  .main-content {
+    padding: 1rem 2rem;
+    margin-top: 20px;
+  }
+}
+@media only screen and (min-width: 768px) and (max-width: 1024px) {
+  #hero-section {
+    height: 55vh;}
+  }
+
+  /* ---- case-study image placeholders ---- */
+  .img-ph {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    width: 100%;
+    min-height: 260px;
+    padding: var(--space-32);
+    border: 1px dashed var(--light-border);
+    border-radius: var(--radius-lg);
+    background: rgba(0, 0, 0, 0.02);
+    color: #777;
+    font-family: 'biryanilight', sans-serif;
+    font-size: 14px;
+    line-height: 1.5;
+    box-sizing: border-box;
+  }
+  body.dark-mode .img-ph {
+    border-color: var(--dark-border);
+    background: rgba(255, 255, 255, 0.02);
+    color: #8a8a8a;
+  }
+  .img-ph--tall { min-height: 460px; }
+  .img-ph--wide { min-height: 200px; }
+  .img-ph__label { max-width: 42ch; }
+  .img-ph__label b {
+    display: block;
+    margin-bottom: var(--space-4);
+    color: #555;
+    font-family: 'biryanibold', sans-serif;
+    font-weight: 400;
+  }
+  body.dark-mode .img-ph__label b { color: #b3b3b3; }
+
+  /* ---- audit table ---- */
+  .cs-table-wrap { overflow-x: auto; width: 100%; }
+  .cs-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-family: 'biryanilight', sans-serif;
+    font-size: 15px;
+    min-width: 34rem;
+  }
+  .cs-table th,
+  .cs-table td {
+    text-align: left;
+    padding: var(--space-12) var(--space-16);
+    border-bottom: 1px solid var(--light-border);
+    vertical-align: top;
+  }
+  body.dark-mode .cs-table th,
+  body.dark-mode .cs-table td { border-bottom-color: var(--dark-border); }
+  .cs-table thead th {
+    font-family: 'biryanibold', sans-serif;
+    font-weight: 400;
+    border-bottom-width: 2px;
+  }
+  .cs-table td:last-child,
+  .cs-table th:last-child { text-align: right; white-space: nowrap; }
+
+</style>
+    <!-- Show content once CSS is loaded - runs immediately -->
+    <script>
+      (function() {
+        function checkStylesheets() {
+          var stylesheets = document.querySelectorAll('link[rel="stylesheet"]');
+          var allLoaded = true;
+          
+          for (var i = 0; i < stylesheets.length; i++) {
+            var sheet = stylesheets[i];
+            // Check if stylesheet is loaded by trying to access its rules
+            try {
+              if (sheet.sheet && sheet.sheet.cssRules && sheet.sheet.cssRules.length > 0) {
+                // Stylesheet is loaded
+                continue;
+              } else if (sheet.sheet) {
+                // Sheet exists but might not be fully loaded yet
+                allLoaded = false;
+                break;
+              } else {
+                // Sheet not loaded yet
+                allLoaded = false;
+                break;
+              }
+            } catch(e) {
+              // Cross-origin or not loaded yet
+              allLoaded = false;
+              break;
+            }
+          }
+          
+          if (allLoaded && stylesheets.length > 0) {
+            // All stylesheets loaded, show content
+            requestAnimationFrame(function() {
+              document.documentElement.classList.add('css-loaded');
+            });
+            return true;
+          }
+          return false;
+        }
+        
+        function showContent() {
+          document.documentElement.classList.add('css-loaded');
+        }
+        
+        // Check immediately
+        if (!checkStylesheets()) {
+          // If not all loaded, check on load events
+          var stylesheets = document.querySelectorAll('link[rel="stylesheet"]');
+          var loadedCount = 0;
+          var totalSheets = stylesheets.length;
+          
+          function onSheetLoad() {
+            loadedCount++;
+            if (loadedCount >= totalSheets) {
+              requestAnimationFrame(function() {
+                requestAnimationFrame(showContent);
+              });
+            }
+          }
+          
+          for (var i = 0; i < stylesheets.length; i++) {
+            var sheet = stylesheets[i];
+            var isLoaded = false;
+            try { isLoaded = sheet.sheet && sheet.sheet.cssRules; } catch (e) { isLoaded = true; }
+            if (isLoaded) {
+              loadedCount++;
+            } else {
+              sheet.addEventListener('load', onSheetLoad);
+              sheet.addEventListener('error', onSheetLoad);
+            }
+          }
+          
+          if (loadedCount >= totalSheets) {
+            requestAnimationFrame(function() {
+              requestAnimationFrame(showContent);
+            });
+          }
+        }
+        
+        // Fallback: show after delay
+        setTimeout(showContent, 200);
+      })();
+    </script>
+</head>
+<body class="dark-mode">
+
+
+  <!--Navigation Web component start-->
+ <navigation-component 
+ home-link="../#projects" 
+ asset-path="../assets">
+</navigation-component>
+<!--Navigation Web component start-->
+  
+ 
+
+
+<!-- Modal moved outside main to avoid stacking context issues -->
+<div id="imageModal" class="modal">
+  <div class="modal-inner">
+    <span class="close">&times;</span>
+    <div class="swiper modal-swiper">
+      <div class="swiper-wrapper">
+        <div class="swiper-slide">
+          <img src="../assets/images/budgie-prod-one-dark.png" class="modal-content">
+        </div>
+        <div class="swiper-slide">
+          <img src="../assets/images/budgie-prod-two-dark.png" class="modal-content">
+        </div>
+        <div class="swiper-slide">
+          <img src="../assets/images/budgie-prod-three-dark.png" class="modal-content">
+        </div>
+      </div>
+      <!-- Navigation arrows -->
+      <div class="swiper-button-next nav-btn slider-nav right"></div>
+      <div class="swiper-button-prev nav-btn slider-nav left"></div>
+      <!-- Pagination dots -->
+      <div class="swiper-pagination"></div>
+    </div>
+  </div>
+</div>
+
+<section id="hero-section" class="hero ">
+  <canvas id="dotCanvas" width="1960" height="490"></canvas>
+  <div class="hero">
+ 
+     
+  </div>
+</section>
+<main id="budgie" class="project-main">
+  <div class="center-content">
+    <div class="main-content">
+      <span id="project-overview" class="anchor"></span>
+      <section class="project-overview parallax" data-speed="0.3">
+      
+      <div class="cont six-six gap-50">
+        <div class="col-1 center-vertical">
+          <div class="hero-left-content">
+            <div class="case-study-heading">
+            <img class="cynergy-logo-1" src="../assets/images/Cynergy-logo-light.png" alt="Cynergy"/>
+            <h2 class="subtitle-1 section-header">Rebuilding an intranet around how people actually think and work</h2>
+            </div>
+              <div class="explanation">
+              <img class="light-bulb-icon" src="../assets/images/light-bulb-icon-dark.svg" alt="Light Bulb Icon"/>
+              <p class="sub-sub-heading biriyani-bold">From org chart to task list: rebuilding the IA of a 8,500 person&nbsp;intranet</p>
+            </div>
+          </div>
+          </div>
+          <div class="col-2 ">
+          <div class="product-shot">
+            <img class="product-image-hero" src="../assets/images/cynergy-screenshots.png" alt="Budgie Hero Image">
+          </div>
+          </div>
+          </div>
+      
+      <!--SPACER-->
+      <div class="spacer-4rem"></div>
+      <!--SPACER-->
+      <div class="cont eight-four">
+         
+          <div class="col-1 project-links">
+             <h2 class="section-header">Project Overview<span class="rdot">:</span></h2>
+             <p class="project-p biriyani-light description margin-btm-25" >Cynergy is the global intranet for CoStar Group, a Nasdaq-listed company of 8,500+
+employees across the US, UK, Australia, the Philippines and Europe.<br><br>
+
+It serves seventeen brands: CoStar, LoopNet, Homes.com, Apartments.com, Matterport
+and the rest. These aren't just brands in a portfolio sense; they're the company's
+products, each with its own sales teams, marketing and commission structures. So most
+of what employees need is brand-specific rather than company-wide, and that shaped
+almost every decision in this project.
+<br><br>
+The intranet had grown the way intranets do: content added, nothing retired, dozens
+of content creators and no shared template to hold it together. By the time I picked
+it up there were three separate search bars, navigation nobody had designed, and
+content spread across dozens of site collections with no front doors.
+<br><br>
+The brief was to fix the information architecture, to make the site genuinely usable
+and grow engagement as the company expands. The homepage redesign came later, and
+only because the IA work made it necessary.
+
+                 </p>
+      </div>
+      
+       <div class="col-2">
+             <h2 class="section-header">Project type<span class="rdot">:</span></h2>
+             <p class="biriyani-light description margin-btm-25" >Enterprise UX, Information Architecture, Design</p>
+             <div class="spacer-1-3rem"></div>
+             <h2 class="section-header">Role<span class="rdot">:</span></h2>
+             
+             <p class="biriyani-light description margin-btm-25" >Mixed-methods research, information architecture, product design, design
+system, stakeholder management through to executive sign-off and developer handoff</p>
+             
+            
+             <div class="spacer-1-3rem"></div>
+             <div class="spacer-1-3rem"></div>
+             <h2 class="section-header">Tools<span class="rdot">:</span></h2>
+             <div class="tools-container">
+              <img src="../assets/images/figma.svg" class="tool-icon">
+              <img src="../assets/images/claude-logo.png" class="tool-icon"> 
+              
+              <img src="../assets/images/trello.svg" class="tool-icon"> 
+             </div>
+          </div>
+      </div>
+   
+      </section>
+      
+      <!--SPACER-->
+      <div class="spacer-3rem"></div>
+      <!--SPACER-->
+
+      <span id="discovery" class="anchor"></span>
+      <section class="discovery parallax" data-speed="0.3">
+      <div class="cont twelve">
+        <div class="col-1 process-heading section-header-row">
+      <h2 class="section-header-28">The Problem: <span class="lighter-heading">The menu was built around the org chart</span><span class="rdot">.</span></h2><span class="heading-arrow"><svg class="arrow-svg"  viewBox="0 0 13 13" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 12L1 1" stroke="#A6A6A6" stroke-width="1" stroke-linecap="round"></path><path d="M12 3V12H3" stroke="#A6A6A6" stroke-width="1" stroke-linecap="round"></path></svg></span>
+    </div>
+      </div>
+      
+       <div class="cont twelve">
+        <div class="col-1 process-heading">
+      
+      <h2 class="section-header-light" >Mixed methods, deliberately. The behavioural data told me <em>what</em> people were doing;
+the interviews told me <em>why</em>, and the stakeholder conversations told me what was
+actually buildable.</h2>
+    
+    </div>
+      </div>
+      <div class="cont one-eleven-mobile">
+        <div class="col-1">
+          
+          <h2 class="section-header red">1.</h2>
+          </div>
+          <div class="col-2">
+            <h2 class="section-header">Quantitative</h2>
+          <p class="biriyani-light description margin-btm-20" >Four months of Google Analytics engagement and bounce data, page
+traffic across every site collection, and SharePoint search query details covering
+5,088 individual searches.</p>
+          </div>
+          </div>
+          
+          <div class="cont one-eleven-mobile">
+        <div class="col-1">
+          
+          <h2 class="section-header red">2.</h2>
+          </div>
+          <div class="col-2">
+            <h2 class="section-header">Qualitative</h2>
+          <p class="biriyani-light description margin-btm-20" >[N] employee interviews across regions and roles, a company-wide
+survey with [N] responses, and [N] stakeholder interviews spanning department heads,
+brand teams and executives.</p>
+          </div>
+          </div>
+          
+          <div class="cont one-eleven-mobile">
+        <div class="col-1">
+          
+          <h2 class="section-header red">3.</h2>
+          </div>
+          <div class="col-2">
+            <h2 class="section-header">Technical</h2>
+          <p class="biriyani-light description " >Working sessions with the SharePoint and IT teams to establish what
+was feasible: personalisation via directory data, permission boundaries on restricted
+content, and integration with existing systems.</p>
+          </div>
+          </div>
+      <!--SPACER--><div class="spacer-2rem"></div><!--SPACER-->
+
+      <div class="cont twelve">
+        <div class="col-1 process-heading">
+          <p class="biriyani-light description margin-btm-25">The two halves kept correcting each other. The analytics showed pay information failing more than any other subject; the interviews explained why people had stopped trying. The interviews surfaced requests the analytics showed almost nobody acting&nbsp;on.</p>
+        </div>
+      </div>
+
+      <div class="cont twelve">
+        <div class="col-1 process-heading">
+          <h2 class="section-header-28-light">The failures are all in one category</h2>
+        </div>
+      </div>
+
+      <div class="cont twelve">
+        <div class="col-1 process-heading">
+          <p class="biriyani-light description margin-btm-25">High-frequency needs turned out to be role-specific &mdash; the Research site draws 2,031 people at 22 visits each, and those people already have bookmarks. The failures were concentrated in things almost everyone needs occasionally and nobody has saved: pay, offices, policies,&nbsp;benefits.</p>
+        </div>
+      </div>
+
+      <!--SPACER--><div class="spacer-2rem"></div><!--SPACER-->
+
+      <div class="cont four-four-four">
+        <div class="col-1 center-horizontal">
+          <img src="../assets/images/participants-icon-red.svg" class="big-icon" alt=""/>
+          <h2 class="section-header text-center">39,606<br>employees</h2>
+        </div>
+        <div class="col-2 center-horizontal">
+          <img src="../assets/images/age-icon-red.svg" class="big-icon" alt=""/>
+          <h2 class="section-header text-center">[N] interviews +<br>[N] survey responses</h2>
+        </div>
+        <div class="col-3 center-horizontal">
+          <img src="../assets/images/shoppers-icon-red.svg" class="big-icon" alt=""/>
+          <h2 class="section-header text-center">5,088<br>search queries</h2>
+        </div>
+      </div>
+
+      </section>
+      <!--SPACER--><div class="spacer-3rem"></div><!--SPACER-->
+
+
+      <!-- ============ SECTION 2 — The rule ============ -->
+      <span id="the-rule" class="anchor"></span>
+      <section class="the-rule parallax" data-speed="0.3">
+        <div class="cont twelve">
+          <div class="col-1 process-heading section-header-row">
+            <h2 class="section-header-28">The rule<span class="rdot">.</span></h2><span class="heading-arrow"><svg class="arrow-svg"  viewBox="0 0 13 13" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 12L1 1" stroke="#A6A6A6" stroke-width="1" stroke-linecap="round"></path><path d="M12 3V12H3" stroke="#A6A6A6" stroke-width="1" stroke-linecap="round"></path></svg></span>
+          </div>
+        </div>
+
+        <div class="cont twelve">
+          <div class="col-1 process-heading">
+            <p class="biriyani-light description margin-btm-25">The original premise was that quick links serve frequent tasks. The data inverted&nbsp;it.<br><br>Plotting every destination on <span class="biriyani-bold">reach against frequency</span> produced three distinct groups, each needing a different&nbsp;mechanism.</p>
+          </div>
+        </div>
+
+        <div class="cont twelve">
+          <div class="col-1">
+            <div class="img-ph img-ph--wide">
+              <span class="img-ph__label"><b>Placeholder &mdash; reach &times; frequency plot</b>Every intranet destination scattered on reach (x) against visits-per-user (y), with the three groups outlined.</span>
+            </div>
+          </div>
+        </div>
+
+        <!--SPACER--><div class="spacer-3rem"></div><!--SPACER-->
+
+        <div class="cont one-eleven-mobile">
+          <div class="col-1"><h2 class="section-header red">1.</h2></div>
+          <div class="col-2">
+            <h2 class="section-header">Broad reach, low frequency</h2>
+            <p class="biriyani-light description margin-btm-20">Pay, offices, policies, benefits. Everyone needs them occasionally and nobody has a shortcut. These need a signpost &mdash; curated and identical for&nbsp;everyone.</p>
+          </div>
+        </div>
+        <div class="cont one-eleven-mobile">
+          <div class="col-1"><h2 class="section-header red">2.</h2></div>
+          <div class="col-2">
+            <h2 class="section-header">Narrow reach, high frequency</h2>
+            <p class="biriyani-light description margin-btm-20">Research at 22 visits per user, Sales Hub at 14. Daily tools for specific roles. A global row can&rsquo;t serve these &mdash; there are 16 brands and dozens of roles. These need personalisation, derived from&nbsp;behaviour.</p>
+          </div>
+        </div>
+        <div class="cont one-eleven-mobile">
+          <div class="col-1"><h2 class="section-header red">3.</h2></div>
+          <div class="col-2">
+            <h2 class="section-header">Systems, not content</h2>
+            <p class="biriyani-light description margin-btm-20">Workday, MyApps, iOffice. Things you log into rather than read. These need a launcher, kept visually&nbsp;separate.</p>
+          </div>
+        </div>
+
+        <!--SPACER--><div class="spacer-2rem"></div><!--SPACER-->
+
+        <div class="cont twelve">
+          <div class="col-1 process-heading gap-20 align-items-center stacked-mobile">
+            <img class="light-bulb-icon smaller-bulb" src="../assets/images/light-bulb-icon-dark.svg" alt="Light Bulb Icon"/>
+            <p class="bold biriyani-bold">Three tiers, three owners, no overlap. The top row is editorial and the same for everyone. The sidebar is behavioural and different for everyone. Tools are fixed and never&nbsp;change.</p>
+          </div>
+        </div>
+
+        <!--SPACER--><div class="spacer-2rem"></div><!--SPACER-->
+
+        <div class="cont twelve">
+          <div class="col-1 process-heading">
+            <p class="biriyani-light description margin-btm-25">That rule is the most portable part of the project. It resolved four places where a single destination appeared in two tiers, justified removing Sales Hub from the global row on evidence rather than taste, merged two brand tiles into one, and dissolved a &ldquo;Helpful Resources&rdquo; catch-all once every item in it had a proper&nbsp;home.</p>
+          </div>
+        </div>
+      </section>
+      <!--SPACER--><div class="spacer-3rem"></div><!--SPACER-->
+
+
+      <!-- ============ SECTION 3 — Designing the homepage ============ -->
+      <span id="homepage" class="anchor"></span>
+      <section class="homepage parallax" data-speed="0.3">
+        <div class="cont twelve">
+          <div class="col-1 process-heading section-header-row">
+            <h2 class="section-header-28">Designing the homepage<span class="rdot">.</span></h2><span class="heading-arrow"><svg class="arrow-svg"  viewBox="0 0 13 13" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 12L1 1" stroke="#A6A6A6" stroke-width="1" stroke-linecap="round"></path><path d="M12 3V12H3" stroke="#A6A6A6" stroke-width="1" stroke-linecap="round"></path></svg></span>
+          </div>
+        </div>
+
+        <div class="cont twelve">
+          <div class="col-1">
+            <div class="img-ph img-ph--tall">
+              <span class="img-ph__label"><b>Placeholder &mdash; homepage redesign, full length</b>Annotated composition of the whole page: hero + single search, news, brand matrix, Kudos and birthdays, utility sidebar.</span>
+            </div>
+          </div>
+        </div>
+
+        <!--SPACER--><div class="spacer-3rem"></div><!--SPACER-->
+
+        <div class="cont seven-five flip-mobile">
+          <div class="col-1 center-vertical">
+            <p class="biriyani-light description margin-btm-25"><span class="biriyani-bold">News at the top.</span><br>Company-performance content draws the heaviest engagement on the site, so it holds the position directly under the&nbsp;hero.</p>
+          </div>
+          <div class="col-2 center-horizontal">
+            <div class="img-ph"><span class="img-ph__label"><b>Placeholder</b>Under-hero news module.</span></div>
+          </div>
+        </div>
+
+        <div class="cont three-nine">
+          <div class="col-1 center-horizontal">
+            <div class="img-ph"><span class="img-ph__label"><b>Placeholder</b>Single search field in the hero.</span></div>
+          </div>
+          <div class="col-2 center-vertical">
+            <p class="biriyani-light description margin-btm-25"><span class="biriyani-bold">One search, not three.</span><br>The previous intranet had three separate search bars. Consolidated into a single field in the hero, positioned as the page&rsquo;s primary action &mdash; with room to layer AI-assisted search on&nbsp;later.</p>
+          </div>
+        </div>
+
+        <div class="cont nine-three flip-mobile">
+          <div class="col-1 center-vertical">
+            <p class="biriyani-light description margin-btm-25"><span class="biriyani-bold">The brand matrix.</span><br>Sales and marketing assets are the single biggest reason people come to Cynergy, and almost all of that content is brand-scoped: pitch decks, brochures, rules of engagement and commission plans are maintained separately by Homes.com, LoopNet, CRE Sales and others. Rather than build global pages that would always be wrong for someone, the grid routes people to their brand. It also mirrors the public CoStar Group site, so the portfolio reads as one&nbsp;company.</p>
+          </div>
+          <div class="col-2 center-horizontal">
+            <div class="img-ph"><span class="img-ph__label"><b>Placeholder</b>Brand-tile grid routing to each hub.</span></div>
+          </div>
+        </div>
+
+        <div class="cont three-nine">
+          <div class="col-1 center-horizontal">
+            <div class="img-ph"><span class="img-ph__label"><b>Placeholder</b>Kudos flip cards + rebuilt birthdays / anniversaries section.</span></div>
+          </div>
+          <div class="col-2 center-vertical">
+            <p class="biriyani-light description margin-btm-25"><span class="biriyani-bold">Employee representation.</span><br>I kept the Kudos flip cards, which get strong engagement, and rebuilt the birthdays and anniversaries section beneath&nbsp;them.</p>
+            <p class="biriyani-light description margin-btm-25">That section had a scale problem hiding in it: with roughly 39,600 people there are about <span class="biriyani-bold">108 birthdays every day</span>, and the old design showed six in a four-column grid of tiny avatars with &ldquo;at CoStar Group&rdquo; repeated on every row. I widened it to the full wrapper, tripled the number of faces visible, replaced tabbed switching with two side-by-side groups so both are visible without a click, and added a section-level date control. Selection is randomised so the same people don&rsquo;t surface every&nbsp;year.</p>
+          </div>
+        </div>
+
+        <div class="cont nine-three flip-mobile">
+          <div class="col-1 center-vertical">
+            <p class="biriyani-light description margin-btm-25"><span class="biriyani-bold">The utility sidebar.</span><br>Frequently visited links and recent documents, generated from each person&rsquo;s own activity rather than curated, so they stay useful without anyone maintaining them. Beneath that, a fixed set of systems people log into. At the top, a compact company-performance block &mdash; which came from a stakeholder conversation worth describing&nbsp;separately.</p>
+          </div>
+          <div class="col-2 center-horizontal">
+            <div class="img-ph"><span class="img-ph__label"><b>Placeholder</b>Utility sidebar: performance block, activity links, systems launcher.</span></div>
+          </div>
+        </div>
+      </section>
+      <!--SPACER--><div class="spacer-3rem"></div><!--SPACER-->
+
+
+      <!-- ============ SECTION 4 — A disagreement, settled with evidence ============ -->
+      <span id="ticker" class="anchor"></span>
+      <section class="ticker parallax" data-speed="0.3">
+        <div class="cont twelve">
+          <div class="col-1 process-heading section-header-row">
+            <h2 class="section-header-28">A disagreement, settled with evidence<span class="rdot">.</span></h2><span class="heading-arrow"><svg class="arrow-svg"  viewBox="0 0 13 13" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 12L1 1" stroke="#A6A6A6" stroke-width="1" stroke-linecap="round"></path><path d="M12 3V12H3" stroke="#A6A6A6" stroke-width="1" stroke-linecap="round"></path></svg></span>
+          </div>
+        </div>
+
+        <div class="cont seven-five flip-mobile">
+          <div class="col-1 center-vertical">
+            <p class="biriyani-light description margin-btm-25">The design director asked why the share price ticker had been removed from the hero. One survey respondent had mentioned appreciating&nbsp;it.</p>
+            <p class="biriyani-light description margin-btm-25">The data agreed with her that it belonged on the page, and disagreed about where. Earnings recaps and CEO business updates drew around <span class="biriyani-bold">1,160 visits</span>. The investor relations portal drew <span class="biriyani-bold">41 users in four months</span>. Employees wanted the story, not the&nbsp;number.</p>
+            <p class="biriyani-light description margin-btm-25">Meanwhile the hero has 17 seconds and one job: search plus the global links. Search is the third most-used destination on the entire intranet, and a ticker in the hero competes with it&nbsp;directly.</p>
+          </div>
+          <div class="col-2 center-horizontal">
+            <div class="img-ph img-ph--tall"><span class="img-ph__label"><b>Placeholder</b>Before / after &mdash; ticker in the hero vs. the compact ticker block at the top of the sidebar.</span></div>
+          </div>
+        </div>
+
+        <div class="cont twelve">
+          <div class="col-1 process-heading">
+            <p class="biriyani-light description margin-btm-25">So the ticker moved to the top of the sidebar as a single compact block: price, timestamp, and a link through to company results &mdash; which also fixed a real gap, since news is ephemeral and there was no permanent route back to earnings content once a story rotated off the&nbsp;carousel.<br><br>I closed by proposing click tracking on it. If it earns attention it gets promoted on evidence; if it doesn&rsquo;t, we&rsquo;ve learned that cheaply. That turned a taste argument into a measurement plan, and nobody had to&nbsp;lose.</p>
+          </div>
+        </div>
+      </section>
+      <!--SPACER--><div class="spacer-3rem"></div><!--SPACER-->
+
+
+      <!-- ============ SECTION 5 — The navigation audit ============ -->
+      <span id="audit" class="anchor"></span>
+      <section class="audit parallax" data-speed="0.3">
+        <div class="cont twelve">
+          <div class="col-1 process-heading section-header-row">
+            <h2 class="section-header-28">The navigation audit<span class="rdot">.</span></h2><span class="heading-arrow"><svg class="arrow-svg"  viewBox="0 0 13 13" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 12L1 1" stroke="#A6A6A6" stroke-width="1" stroke-linecap="round"></path><path d="M12 3V12H3" stroke="#A6A6A6" stroke-width="1" stroke-linecap="round"></path></svg></span>
+          </div>
+        </div>
+
+        <div class="cont twelve">
+          <div class="col-1 process-heading">
+            <p class="biriyani-light description margin-btm-25">I mapped all <span class="biriyani-bold">74</span> proposed navigation links against destinations that actually existed. <span class="biriyani-bold">21 had none.</span><br><br>Rather than treating those as 21 pages to build, I ran each against two questions: <em>is anyone searching for this?</em> and <em>does something already exist that serves it?</em> That split them four&nbsp;ways.</p>
+          </div>
+        </div>
+
+        <div class="cont twelve">
+          <div class="col-1">
+            <div class="img-ph"><span class="img-ph__label"><b>Placeholder &mdash; the link-map spreadsheet</b>The full audit sheet: proposed link, does a destination exist, search volume, outcome, owner.</span></div>
+          </div>
+        </div>
+
+        <!--SPACER--><div class="spacer-2rem"></div><!--SPACER-->
+
+        <div class="cont twelve">
+          <div class="col-1 cs-table-wrap">
+            <table class="cs-table">
+              <thead>
+                <tr><th>Outcome</th><th>Count</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>Content exists but is brand, region or role scoped &rarr; route through the existing hub, delete the nav item</td><td>7</td></tr>
+                <tr><td>Duplicated inside the map itself</td><td>3</td></tr>
+                <tr><td>Duplicated a homepage module</td><td>1</td></tr>
+                <tr><td>Destination already existed, just unmapped</td><td>3</td></tr>
+                <tr><td>Real demand, nothing serving it &rarr; build</td><td>7 rows &rarr; 4 pages</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!--SPACER--><div class="spacer-2rem"></div><!--SPACER-->
+
+        <div class="cont twelve">
+          <div class="col-1 process-heading gap-20 align-items-center stacked-mobile">
+            <img class="light-bulb-icon smaller-bulb" src="../assets/images/light-bulb-icon-dark.svg" alt="Light Bulb Icon"/>
+            <p class="bold biriyani-bold">Twenty-one gaps became four pages. Three of those four are signposts to content that already exists rather than new material to&nbsp;write.</p>
+          </div>
+        </div>
+
+        <!--SPACER--><div class="spacer-2rem"></div><!--SPACER-->
+
+        <div class="cont twelve">
+          <div class="col-1 process-heading">
+            <p class="biriyani-light description margin-btm-25">The strongest case was pay. Around 250 searches &mdash; close to 5% of everything typed into the search box &mdash; and no page about pay anywhere on the intranet. The content existed across seven locations including a restricted downloads folder and a managers-only library. Everyone who searched &ldquo;pay&rdquo; or &ldquo;pay schedule&rdquo; clicked&nbsp;nothing.<br><br>The audit also surfaced two free fixes: the same pages existed at two URL capitalisations and were splitting their own traffic, and a development prefix was leaking into page titles and search&nbsp;results.</p>
+          </div>
+        </div>
+      </section>
+      <!--SPACER--><div class="spacer-3rem"></div><!--SPACER-->
+
+
+      <!-- ============ SECTION 6 — Design system ============ -->
+      <span id="design-system" class="anchor"></span>
+      <section class="design-system parallax" data-speed="0.3">
+        <div class="cont twelve">
+          <div class="col-1 process-heading section-header-row">
+            <h2 class="section-header-28">Design system<span class="rdot">.</span></h2><span class="heading-arrow"><svg class="arrow-svg"  viewBox="0 0 13 13" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 12L1 1" stroke="#A6A6A6" stroke-width="1" stroke-linecap="round"></path><path d="M12 3V12H3" stroke="#A6A6A6" stroke-width="1" stroke-linecap="round"></path></svg></span>
+          </div>
+        </div>
+
+        <div class="cont twelve">
+          <div class="col-1 process-heading">
+            <p class="biriyani-light description margin-btm-25">Typography, spacing, border radius and colour standardised into tokens, with the homepage rebuilt against&nbsp;them.</p>
+          </div>
+        </div>
+
+        <div class="cont twelve">
+          <div class="col-1">
+            <div class="img-ph"><span class="img-ph__label"><b>Placeholder</b>Token sheet &mdash; type scale, spacing scale, radius scale, colour roles.</span></div>
+          </div>
+        </div>
+
+        <!--SPACER--><div class="spacer-3rem"></div><!--SPACER-->
+
+        <div class="cont twelve">
+          <div class="col-1 process-heading">
+            <p class="biriyani-light description margin-btm-25">Three things the audit of my own system produced:</p>
+          </div>
+        </div>
+
+        <div class="cont twelve">
+          <div class="col-1 process-heading">
+            <ul class="bullets-col biriyani-light margin-btm-25">
+              <li><span class="biriyani-bold">The Link token had a fixed size &rarr; </span>an inline link would have been larger than the body text around it, so it was redefined as a style that inherits.</li>
+              <li><span class="biriyani-bold">Line-height and letter-spacing were mixed px and % &rarr; </span>standardised to unitless ratios and <span class="biriyani-bold">em</span>.</li>
+              <li><span class="biriyani-bold">All-caps section headings mapped to no token &rarr; </span>moved to sentence case and dropped straight onto an existing heading level.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="cont seven-five flip-mobile">
+          <div class="col-1 center-vertical">
+            <p class="biriyani-light description margin-btm-25">A radius scale of three values plus full, with one rule: <span class="biriyani-bold">one step per nesting level</span>, so a card inside a panel never shares its parent&rsquo;s&nbsp;corner.</p>
+          </div>
+          <div class="col-2 center-horizontal">
+            <div class="img-ph"><span class="img-ph__label"><b>Placeholder</b>Radius scale + the nesting rule shown on a card-in-panel.</span></div>
+          </div>
+        </div>
+      </section>
+      <!--SPACER--><div class="spacer-4rem"></div><!--SPACER-->
+
+
+      <!-- ============ IMPACT & LEARNINGS ============ -->
+      <span id="impact" class="anchor"></span>
+      <section class="impact parallax" data-speed="0.3">
+        <div class="cont twelve">
+          <div class="col-1 process-heading section-header-row">
+            <h2 class="section-header-28">Impact &amp; Learnings<span class="rdot">.</span></h2><span class="heading-arrow"><svg class="arrow-svg"  viewBox="0 0 13 13" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 12L1 1" stroke="#A6A6A6" stroke-width="1" stroke-linecap="round"></path><path d="M12 3V12H3" stroke="#A6A6A6" stroke-width="1" stroke-linecap="round"></path></svg></span>
+          </div>
+        </div>
+
+        <div class="cont twelve">
+          <div class="col-1 process-heading">
+            <h2 class="section-header-28-light">Delivered</h2>
+          </div>
+        </div>
+        <div class="cont twelve">
+          <div class="col-1 process-heading">
+            <p class="biriyani-light description margin-btm-25">Signed off by executive stakeholders and handed to&nbsp;development.<br><br>The handoff package: the homepage and navigation designs, the design system, the resolved link map with a named owner against every build, and the measurement plan for validating it in&nbsp;production.<br><br>Getting there meant running two conversations in parallel. <span class="biriyani-bold">Executive stakeholders</span> needed to see that the recommendations followed from evidence rather than preference, which is why every placement decision in this project has a number attached to it. <span class="biriyani-bold">Technical stakeholders</span> needed the design to survive contact with SharePoint &mdash; what could be personalised from directory data, where permission boundaries sat on restricted content, and how existing systems would be integrated rather than duplicated. Several decisions in the final design exist because of that second conversation, not the&nbsp;first.</p>
+          </div>
+        </div>
+
+        <!--SPACER--><div class="spacer-1-5rem"></div><!--SPACER-->
+
+        <div class="cont twelve">
+          <div class="col-1 process-heading">
+            <h2 class="section-header-28-light">What I&rsquo;d track</h2>
+          </div>
+        </div>
+        <div class="cont twelve">
+          <div class="col-1 process-heading">
+            <ul class="bullets-col biriyani-light margin-btm-25">
+              <li><span class="biriyani-bold">Search no-click rate &rarr; </span>currently 69%. The single clearest measure of whether navigation is compensating.</li>
+              <li><span class="biriyani-bold">Failure rate on the four new hubs&rsquo; terms &rarr; </span><span class="biriyani-bold">pay</span>, <span class="biriyani-bold">pay schedule</span>, <span class="biriyani-bold">commission</span> and leave queries, all currently at or near 100%.</li>
+              <li><span class="biriyani-bold">Outbound clicks on the company-performance block &rarr; </span>the promise I made to the design director.</li>
+              <li><span class="biriyani-bold">Quick-link tile engagement &rarr; </span>to test whether reach &times; frequency was the right model or just a plausible one.</li>
+            </ul>
+          </div>
+        </div>
+
+        <!--SPACER--><div class="spacer-1-5rem"></div><!--SPACER-->
+
+        <div class="cont twelve">
+          <div class="col-1 process-heading">
+            <h2 class="section-header-28-light">What worked</h2>
+          </div>
+        </div>
+        <div class="cont twelve">
+          <div class="col-1 process-heading">
+            <ul class="bullets-col biriyani-light margin-btm-25">
+              <li>Leading with behavioural data rather than opinion meant stakeholder disagreements were settled with evidence instead of seniority.</li>
+              <li>Running the qualitative and quantitative research together. Neither would have been enough alone &mdash; the analytics found the failures, the interviews explained them, and the technical sessions kept the response buildable.</li>
+              <li>Building a rule rather than a layout. The tier model resolved arguments I wasn&rsquo;t in the room for, and it&rsquo;ll settle the next ones too.</li>
+              <li>Reducing the ask. Twenty-one gaps to four pages made the request credible in a way that twenty-one never would have been.</li>
+            </ul>
+          </div>
+        </div>
+
+        <!--SPACER--><div class="spacer-1-5rem"></div><!--SPACER-->
+
+        <div class="cont twelve">
+          <div class="col-1 process-heading">
+            <h2 class="section-header-28-light">What I&rsquo;d do differently</h2>
+          </div>
+        </div>
+        <div class="cont twelve">
+          <div class="col-1 process-heading">
+            <ul class="bullets-col biriyani-light margin-btm-25">
+              <li>I argued twice from failure rates before checking the site-wide baseline, which was 69%. Several clusters I&rsquo;d called &ldquo;failing badly&rdquo; were performing better than average. The volume argument was always the stronger one.</li>
+              <li>I recommended aligning dropdown panels to their triggers before checking whether the widest panel could fit. It couldn&rsquo;t. I should have measured first.</li>
+              <li>I grouped the gifts register with employee perks. It turned out to be a compliance declaration ledger with General Counsel training attached &mdash; a different audience and a different section entirely.</li>
+            </ul>
+          </div>
+        </div>
+
+        <!--SPACER--><div class="spacer-1-5rem"></div><!--SPACER-->
+
+        <div class="cont twelve">
+          <div class="col-1 process-heading">
+            <h2 class="section-header-28-light">What&rsquo;s next</h2>
+          </div>
+        </div>
+        <div class="cont twelve">
+          <div class="col-1 process-heading">
+            <p class="biriyani-light description margin-btm-25">Each brand and product hub needs to be brought into line with the homepage, which is where the real gains in recognition and usability sit. That means governance: a way to hold design and implementation consistent across departments, brands and products without becoming a bottleneck. Standards, a component library, and a review path that&nbsp;scales.</p>
+          </div>
+        </div>
+      </section>
+      <!--SPACER-->
+      <div class="spacer-4rem"></div>
+      <!--SPACER-->
+<!--NEXT & PREVIOUS BUTTONS START-->
+<div id="next-prev-buttons" class="cont next-prev six-six six-six-mob parallax" data-speed="0.3">
+  <span id="contact" class="anchor"></span>
+  <div class="col-1 left mobile-6-col">
+    <div class="previous">
+      <a href="/" id="backButton">
+      <svg  width="18" height="17" viewBox="0 0 18 17" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M2.00029 8.5H17.5566" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        <path d="M8.36455 14.864L2.00059 8.5L8.36455 2.13604" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+Back    </a></div>
+  </div>
+  <div class="col-2 right mobile-6-col">
+    <div class="previous"><a href="funds-campaign.html">Next
+      <svg class="arrow-right" width="18" height="17" viewBox="0 0 18 17" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M16.5563 8.5L1 8.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        <path d="M10.1921 2.13604L16.556 8.5L10.1921 14.864" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+    </a></div>
+  </div>
+</div>
+<!--NEXT & PREVIOUS BUTTONS END-->
+<!--SPACER-->
+<div class="spacer-4rem"></div>
+<!--SPACER-->
+
+<contact-section></contact-section>
+
+    </div>
+  </div>
+</main>
+
+
+<div id="footer-bg"></div>
+
+<!--<img class="side-image" src="../assets/images/0-1.svg"/>-->
+
+
+
+<!-- Load scripts in correct order -->
+
+<script src="../assets/js/ScrollMagic.min.js" defer></script>
+<script src="../assets/js/animation.gsap.min.js" defer></script>
+    <!-- <script src="../assets/js/debug.addIndicators.min.js" defer></script> -->
+<script src="../assets/js/consolidated-parallax.js" defer></script>
+<script src="../assets/js/dots-background.js" defer></script>
+<script src="../assets/js/nav-appear.js" defer></script>
+<script src="../assets/js/theme-switch.js" defer></script>
+<script src="../assets/js/dark-mode-images.js" defer></script>
+<script src="../assets/js/logo-wave.js" defer></script>
+<script src="../assets/js/top-logo.js" defer></script>
+<!-- Swiper JS -->
+<script src="../assets/js/swiper-bundle.min.js" defer></script>
+<script src="../assets/js/swiper-script.js" defer></script>
+
+
+
+  <script>
+   document.addEventListener('DOMContentLoaded', function() {
+  const nav = document.getElementById('top-nav');
+  const topElement = document.querySelector('.top');
+  
+  // Show nav and top immediately on page load
+  nav.classList.add('nav-visible');
+  if (topElement) topElement.classList.add('top-visible');
+});
+  </script>
+<script src="../assets/js/top-nav.js" defer></script>
+<script src="../assets/js/generic-nav.js" defer></script>
+
+<!-- Mobile dropdown script -->
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  const overviewLink = document.querySelector('.overview-link');
+  const submenu = document.getElementById('mobile-submenu');
+  
+  // Function to close submenu
+  function closeSubmenu() {
+    overviewLink.classList.remove('active');
+    submenu.classList.remove('open');
+    submenu.style.maxHeight = '0';
+    submenu.style.opacity = '0';
+    submenu.style.overflow = 'hidden';
+    submenu.style.padding = '0';
+    submenu.style.marginBottom = '0';
+    
+    // Reset arrow rotation
+    const arrow = overviewLink.querySelector('.nav-arrow');
+    if (arrow) {
+      arrow.style.transform = 'rotate(0deg)';
+    }
+  }
+  
+  if (overviewLink && submenu) {
+    // Toggle submenu on overview link click
+    overviewLink.addEventListener('click', function(e) {
+      e.preventDefault();
+      e.stopPropagation();
+      
+      // Toggle active state for click
+      overviewLink.classList.toggle('active');
+      submenu.classList.toggle('open');
+      
+      // Directly control the submenu visibility with JavaScript
+      if (submenu.classList.contains('open')) {
+        submenu.style.maxHeight = '1000px';
+        submenu.style.opacity = '1';
+        submenu.style.overflow = 'visible';
+        submenu.style.padding = '10px 0';
+        submenu.style.marginBottom = '10px';
+      } else {
+        submenu.style.maxHeight = '0';
+        submenu.style.opacity = '0';
+        submenu.style.overflow = 'hidden';
+        submenu.style.padding = '0';
+        submenu.style.marginBottom = '0';
+      }
+      
+      // Directly control arrow rotation with JavaScript
+      const arrow = overviewLink.querySelector('.nav-arrow');
+      if (arrow) {
+        if (submenu.classList.contains('open')) {
+          arrow.style.transform = 'rotate(45deg)';
+        } else {
+          arrow.style.transform = 'rotate(0deg)';
+        }
+      }
+    });
+    
+    // Close submenu when clicking on submenu links
+    const submenuLinks = submenu.querySelectorAll('a');
+    submenuLinks.forEach(link => {
+      link.addEventListener('click', function(e) {
+        closeSubmenu();
+      });
+    });
+    
+    // Close submenu when clicking outside
+    document.addEventListener('click', function(e) {
+      if (!overviewLink.contains(e.target) && !submenu.contains(e.target)) {
+        if (submenu.classList.contains('open')) {
+          closeSubmenu();
+        }
+      }
+    });
+  }
+});
+</script>
+<script src="../assets/js/zoomable-image.js" defer></script>
+<script>
+   const hoverAudio = document.getElementById('hoverSound');
+  const scrollAudio = document.getElementById('scrollSound');
+
+  var hoverTarget = document.getElementById('hoverTarget');
+  if (hoverTarget && hoverAudio) {
+    hoverTarget.addEventListener('mouseenter', () => {
+      hoverAudio.currentTime = 0;
+      hoverAudio.play().catch(() => {});
+    });
+  }
+
+  function playScrollSound() {
+    if (scrollAudio) scrollAudio.play().catch(() => {});
+    window.removeEventListener('scroll', playScrollSound);
+  }
+
+  window.addEventListener('scroll', playScrollSound);
+</script>
+<!--READ MORE JS -->
+<script>
+ document.querySelectorAll('.read-more-wrapper').forEach(function(wrapper) {
+  const button = wrapper.querySelector('.read-more-btn');
+  const paragraph = wrapper.querySelector('.full-paragraph');
+
+  // Expand paragraph
+  button.addEventListener('click', function () {
+    paragraph.classList.add('expanded');
+    paragraph.style.height = paragraph.scrollHeight + 'px';
+    button.style.display = 'none';
+  });
+
+  // Collapse paragraph
+  paragraph.addEventListener('click', function () {
+    paragraph.style.height = '0px';
+    paragraph.classList.remove('expanded');
+    button.style.display = 'inline';
+  });
+
+  // Optional: clear inline style after transition ends (cleaner for re-opening)
+  paragraph.addEventListener('transitionend', function () {
+    if (!paragraph.classList.contains('expanded')) {
+      paragraph.style.height = '';
+    }
+  });
+});
+
+</script>
+<script>
+  function initMap() {
+    var mapDiv = document.getElementById("map");
+    if (!mapDiv) return;
+    const london = { lat: 51.46, lng: -0.04 };
+
+    const map = new google.maps.Map(mapDiv, {
+      zoom: 15,
+      center: london,
+      mapTypeControl: false,
+      streetViewControl: false,
+      fullscreenControl: false,
+      styles: [
+        { featureType: "all", elementType: "geometry", stylers: [{ color: "#ffffff" }] },
+        { featureType: "all", elementType: "labels.text.fill", stylers: [{ color: "#444444" }] },
+        { featureType: "all", elementType: "labels.text.stroke", stylers: [{ color: "#ffffff" }] },
+        { featureType: "landscape", elementType: "all", stylers: [{ color: "#f2f2f2" }] },
+        { featureType: "poi", elementType: "all", stylers: [{ visibility: "off" }] },
+        { featureType: "road", elementType: "all", stylers: [{ saturation: -100 }, { lightness: 45 }] },
+        { featureType: "transit", elementType: "all", stylers: [{ visibility: "off" }] },
+        { featureType: "water", elementType: "all", stylers: [{ color: "#d3d3d3" }, { visibility: "on" }] }
+      ]
+    });
+
+    new google.maps.Marker({
+      position: london,
+      map: map,
+      title: "London"
+    });
+  }
+</script>
+
+<script async
+  src="https://maps.googleapis.com/maps/api/js?key=AIzaSyAHH4qPPTzoAu1qKM2GRi-lSgl_CICuQh4&callback=initMap">
+</script>
+<script src="../assets/js/product-slider.js" defer></script>
+<!--Web components start-->
+<script src="../assets/js/contact.js" defer></script>
+<script src="../assets/js/navigation.js"></script>
+<!--Web components end-->
+
+</body>
+</html>

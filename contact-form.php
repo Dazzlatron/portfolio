@@ -23,6 +23,7 @@ try {
     $mail->setFrom('hello@darynhigginson.com', 'Website Contact Form');
     $mail->addReplyTo($_POST['email'], $_POST['name']); 
     $mail->addAddress('hello@darynhigginson.com');
+    $mail->addAddress('dazgraphic@gmail.com');
     
     $mail->Subject = 'New Contact Form Submission';
     $mail->Body = "Name: " . $_POST['name'] . "\n";

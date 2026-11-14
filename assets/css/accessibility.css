@@ -1,0 +1,36 @@
+/* ========================================
+   ACCESSIBILITY
+   Shared by every page. Keyboard focus styles and helpers only:
+   nothing here changes how the site looks to mouse or touch users.
+   ======================================== */
+
+/* Strip native button chrome where a <button> replaces a styled <div> */
+.btn-reset {
+  background: none;
+  border: 0;
+  padding: 0;
+  margin: 0;
+  font: inherit;
+  color: inherit;
+}
+
+/* One consistent, visible focus ring for keyboard users */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible,
+[role="button"]:focus-visible,
+[role="tab"]:focus-visible,
+[tabindex]:focus-visible,
+.zoomable:focus-visible {
+  outline: 2px solid var(--red-accent, #FF1515);
+  outline-offset: 3px;
+}
+
+/* The zoom overlay's close button removes the outline for mouse users;
+   keep it for keyboard users */
+.zoom-container .close:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: 2px;
+}

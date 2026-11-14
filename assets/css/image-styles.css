@@ -1,6 +1,9 @@
 /* ========================================
    IMAGE STYLES - COMPILED FROM ALL CSS FILES
    ======================================== */
+   .product-image-hero {
+  width: 100%;
+}
    .costar-showcase {
     background-image: url(../images/costar-showcase-2.png);
    }
@@ -10,7 +13,7 @@
     margin: auto;
   }
    .not-zoomable {
-    border-radius: 8px;
+    border-radius: var(--radius-md);
     width: 100%;
   }
   .image-border {
@@ -27,7 +30,7 @@
   .to-top-icon {
     filter: brightness(0) saturate(100%) invert(7%) sepia(0%) saturate(0%) hue-rotate(0deg) brightness(0%) contrast(100%); /* Makes the icon dark text color in light mode */
     transition: filter 0.3s ease;
-    cursor:none;
+    cursor: pointer;
     width:28px;
   }
   
@@ -62,7 +65,7 @@
 .zoomable {
   cursor: zoom-in;
   transition: transform 0.2s ease, box-shadow 0.2s ease;
-  border-radius: 6px;
+  border-radius: var(--radius-md);
   width: 100%;
 }
 
@@ -222,11 +225,6 @@ body.dark-mode .zoomable {
   display: block;
   width: 100%;
   height: auto;
-  transition: transform 0.5s ease;
-}
-
-.image-container:hover .static-image {
-  transform: scale(1.05);
 }
 
 /* ========================================
@@ -241,7 +239,7 @@ body.dark-mode .zoomable {
 }
 
 .number-col {
-  margin-right: 10px;
+  margin-right: var(--space-8);
 }
 
 /* ========================================
@@ -249,7 +247,7 @@ body.dark-mode .zoomable {
    ======================================== */
 .no-2 {
   margin-top: -15px;
-  margin-bottom: 10px;
+  margin-bottom: var(--space-8);
 }
 
 .no-3 {
@@ -322,10 +320,10 @@ body.dark-mode .zoomable {
 
 .profile-pic-wrap {
   width: 33%;
-  margin-bottom: 35px;
+  height: auto;
   float: left;
-  margin-right: 15px;
-  border-radius: 5px;
+  margin-right: var(--space-24);
+  border-radius: var(--radius-sm);
   border: 1px solid var(--lighter-dark-border);
 }
 
@@ -369,7 +367,7 @@ body.dark-mode .zoomable {
 .ico-location {
   width: 26px !important;
   float: left;
-  margin-right:10px;
+  margin-right:var(--space-8);
 }
 
 .ico-email {
@@ -391,21 +389,21 @@ body.dark-mode .zoomable {
   position: relative;
   display: inline-block;
   overflow: hidden;
-  border-radius: 6px;
+  border-radius: var(--radius-md);
   border: 1px solid var(--dark-border);
 }
 
 .p-wrap-left-2 .image-container {
-  margin-top: 20px;
+  margin-top: var(--space-24);
 }
 
 .proj-wrap.p-wrap-right-2 .image-container {
-  margin-top: 20px;
-  width:75%;
+  margin-top: var(--space-24);
+  width:100%;
 }
 
 .proj-wrap.p-wrap-right-3 .image-container {
-  margin-top: 20px;
+  margin-top: var(--space-24);
 }
 
 /* ========================================
@@ -426,7 +424,7 @@ body.dark-mode .zoomable {
     background-image: url(../images/loopnest-showcase-bg.png);
   }
   .project-showcase-2 {
-    border-radius:8px;
+    border-radius: var(--radius-md);
     aspect-ratio: 938 / 300; 
     width: 100%;
     height: auto;
@@ -436,7 +434,6 @@ body.dark-mode .zoomable {
     background-position: center;
     overflow: hidden;
     position: relative;
-    cursor: none;
   }
 
   body.dark-mode .project-showcase-2 {
@@ -486,7 +483,7 @@ body.dark-mode .zoomable {
     transform: scale(1.1);
   }
 .project-showcase {
-  border-radius:8px;
+  border-radius: var(--radius-md);
   width: 100%;
   height: auto;
   background-size: cover;
@@ -499,7 +496,7 @@ body.dark-mode .zoomable {
   .ln-devices {
     width: 100%;
     display: block;
-    margin: 30px auto 0;
+    margin: var(--space-32) auto 0;
   }
   .loopnet-solutions-project-showcase {
     background-image: url(../images/Loopnet-Mobile-showcase.png);
@@ -561,7 +558,7 @@ body.dark-mode .image-container {
   .problem-icon {
     height:30px;
     display: block;
-    margin: 0 auto 20px;
+    margin: 0 auto var(--space-24);
   }
   .zoomable {
     cursor: pointer;
@@ -590,9 +587,9 @@ body.dark-mode .image-container {
 
   .profile-pic-wrap {
     width: 40%;
-    margin-bottom: 10px;
+    margin-bottom: var(--space-8);
     float: left;
-    margin-right: 15px;
+    margin-right: var(--space-16);
   }
 
   .number {
@@ -600,11 +597,11 @@ body.dark-mode .image-container {
   }
 
   .p-wrap-left-2 .image-container {
-    margin-top: 10px;
+    margin-top: var(--space-8);
   }
 
   .proj-wrap.p-wrap-right-2 .image-container {
-    margin-top: 10px;
+    margin-top: var(--space-8);
   }
 }
 
@@ -618,10 +615,10 @@ body.dark-mode .image-container {
   }
 
   .profile-pic-wrap {
-    width: 23%;
-    margin-bottom: 10px;
+    width: 100%;
+    margin-bottom: var(--space-24);
     float: left;
-    margin-right: 15px;
+    margin-right:0;
   }
 
   .number {
@@ -629,7 +626,7 @@ body.dark-mode .image-container {
   }
 
   .image-container {
-    border-radius: 5px;
+    border-radius: var(--radius-sm);
   }
 
   .proj-wrap.p-wrap-right-3 .image-container {

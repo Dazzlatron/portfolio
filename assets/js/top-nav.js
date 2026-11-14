@@ -6,8 +6,8 @@ document.addEventListener("DOMContentLoaded", function () {
     const links = document.querySelectorAll(".nav-links li");
 
     // Check if we're on a project page (not index.html)
-    const isProjectPage = window.location.pathname !== '/' && 
-                         window.location.pathname !== '/index.html' && 
+    const isProjectPage = window.location.pathname !== '/' &&
+                         window.location.pathname !== '/index.html' &&
                          !window.location.pathname.endsWith('index.html');
 
     function updateHeaderVisibility() {
@@ -19,29 +19,38 @@ document.addEventListener("DOMContentLoaded", function () {
         window.heroObserver = null;
       }
 
-           if (width < 1180) {
-       // For mobile and tablet (below 1180px), always show header
-       header.classList.remove("hidden");
-     } else {
-       header.classList.add("hidden");
-     }
+      if (width < 1180) {
+        // For mobile and tablet (below 1180px), always show header
+        header.classList.remove("hidden");
+      } else {
+        header.classList.add("hidden");
+      }
     }
 
     window.addEventListener("resize", updateHeaderVisibility);
     updateHeaderVisibility();
 
+    // Helper: sync hamburger ARIA state with the actual open/closed state
+    function setMenuOpen(isOpen) {
+      if (!menuBtn) return;
+      menuBtn.setAttribute("aria-expanded", isOpen ? "true" : "false");
+      menuBtn.setAttribute("aria-label", isOpen ? "Close navigation menu" : "Open navigation menu");
+    }
+
     // Toggle Menu
     if (menuBtn) {
+      // Ensure correct initial state
+      setMenuOpen(false);
+
       menuBtn.addEventListener("click", () => {
-        navLinks.classList.toggle("open");
+        const isOpen = navLinks.classList.toggle("open");
         menuBtn.classList.toggle("open");
-        links.forEach(link => {
-          link.classList.toggle("fade");
-        });
+        links.forEach(link => link.classList.toggle("fade"));
+        setMenuOpen(isOpen);
       });
     }
 
-    // Add click event to each nav link
+    // Add click event to each nav link — close menu and reset ARIA
     links.forEach(link => {
       link.addEventListener('click', (e) => {
         // Don't close menu if clicking on overview link (dropdown)
@@ -50,6 +59,7 @@ document.addEventListener("DOMContentLoaded", function () {
         }
         menuBtn.classList.remove('open');
         navLinks.classList.remove('open');
+        setMenuOpen(false);
       });
     });
 
@@ -59,21 +69,22 @@ document.addEventListener("DOMContentLoaded", function () {
       overviewLink.addEventListener('click', (e) => {
         e.preventDefault();
         e.stopPropagation();
-        
+
         // Toggle the active class on the overview link
         overviewLink.classList.toggle('active');
-        
+
         // Find the associated submenu
         const submenu = overviewLink.closest('li').querySelector('.t-submenu');
         if (submenu) {
-          // Toggle the open class on the submenu
-          submenu.classList.toggle('open');
+          const submenuOpen = submenu.classList.toggle('open');
+          overviewLink.setAttribute('aria-expanded', submenuOpen ? 'true' : 'false');
         }
-        
+
         // Close other open submenus
         overviewLinks.forEach(otherLink => {
           if (otherLink !== overviewLink) {
             otherLink.classList.remove('active');
+            otherLink.setAttribute('aria-expanded', 'false');
             const otherSubmenu = otherLink.closest('li').querySelector('.t-submenu');
             if (otherSubmenu) {
               otherSubmenu.classList.remove('open');
@@ -83,24 +94,31 @@ document.addEventListener("DOMContentLoaded", function () {
       });
     });
 
-        // Mobile header behavior - same as tablet (768-1180)
-    // No complex scroll logic needed, just show/hide based on viewport
+    // Mobile header behavior
     const mobileHeader = document.getElementById('mobile-tablet-header');
     const mobileNavLinks = document.querySelector('.nav-links');
 
     if (mobileHeader) {
-      // Mobile header behaves exactly like tablet - always visible below 1180px
-      // The updateHeaderVisibility() function already handles this
-      
-      // Only handle mobile navigation menu closing on scroll
+      // Close mobile nav on scroll and reset ARIA
       window.addEventListener('scroll', () => {
-        // Close mobile navigation menu when scrolling
         if (mobileNavLinks && mobileNavLinks.classList.contains('open')) {
           mobileNavLinks.classList.remove('open');
         }
-        // Reset hamburger button state
         if (menuBtn && menuBtn.classList.contains('open')) {
           menuBtn.classList.remove('open');
+          setMenuOpen(false);
+        }
+      });
+    }
+
+    // Keyboard activation for the to-top role="button" element
+    const toTopBtn = document.querySelector('.top[role="button"]');
+    if (toTopBtn) {
+      toTopBtn.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          // The scroll handler lives on the icon inside the button
+          (toTopBtn.querySelector('.to-top-icon') || toTopBtn).click();
         }
       });
     }

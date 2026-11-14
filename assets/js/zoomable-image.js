@@ -22,8 +22,8 @@ document.addEventListener("DOMContentLoaded", function () {
             function updateMagnifyIcon() {
                 const isDarkMode = document.body.classList.contains('dark-mode');
                 magnifyIcon.style.backgroundImage = isDarkMode 
-                    ? 'url("../images/magnify-icon-dark.svg")' 
-                    : 'url("../images/magnify-icon.svg")';
+                    ? 'url("/assets/images/magnify-icon-dark.svg")' 
+                    : 'url("/assets/images/magnify-icon.svg")';
             }
             
             // Set initial icon
@@ -67,11 +67,14 @@ document.addEventListener("DOMContentLoaded", function () {
         zoomContainer.style.backgroundColor = 'rgba(0, 0, 0, 0.9)';
         zoomContainer.style.zIndex = '10000';
         zoomContainer.style.cursor = 'grab';
+        zoomContainer.setAttribute('role', 'dialog');
+        zoomContainer.setAttribute('aria-modal', 'true');
+        zoomContainer.setAttribute('aria-label', 'Enlarged image');
         
         
         // Create zoomed image
         const zoomedImage = document.createElement('img');
-        zoomedImage.src = image.src;
+        zoomedImage.alt = image.alt || '';
         zoomedImage.style.position = 'absolute';
         zoomedImage.style.maxWidth = '50vw';
         zoomedImage.style.maxHeight = 'none';
@@ -93,6 +96,17 @@ document.addEventListener("DOMContentLoaded", function () {
         zoomContainer.appendChild(closeButton);
         document.body.appendChild(zoomContainer);
         
+        // Keyboard users can open the zoom with Enter or Space
+        image.setAttribute('tabindex', '0');
+        image.setAttribute('role', 'button');
+        image.setAttribute('aria-label', 'Enlarge image' + (image.alt ? ': ' + image.alt : ''));
+        image.addEventListener('keydown', function(e) {
+            if ((e.key === 'Enter' || e.key === ' ') && !isZoomed) {
+                e.preventDefault();
+                openZoom();
+            }
+        });
+
         // Click to zoom
         image.addEventListener('click', function(e) {
             e.preventDefault();
@@ -115,6 +129,7 @@ document.addEventListener("DOMContentLoaded", function () {
             zoomedImage.style.left = '';
             zoomedImage.style.transform = 'translate(-50%, -50%) scale(2)';
             zoomedImage.style.cursor = 'grab';
+            image.focus({ preventScroll: true });
         }
         
         // Open zoom
@@ -125,6 +140,8 @@ document.addEventListener("DOMContentLoaded", function () {
             
             // Always try to load the dark mode variant for better visibility on dark background
             const originalSrc = image.src;
+            zoomedImage.src = originalSrc;
+            closeButton.focus({ preventScroll: true });
             const darkModeSrc = originalSrc.replace('.png', '_dark.png').replace('.jpg', '_dark.jpg').replace('.jpeg', '_dark.jpeg');
             
             // Try to load the dark mode variant if it exists
@@ -207,6 +224,10 @@ document.addEventListener("DOMContentLoaded", function () {
         document.addEventListener('keydown', function(e) {
             if (isZoomed && e.key === 'Escape') {
                 closeZoom();
+            }
+            if (isZoomed && e.key === 'Tab') {
+                e.preventDefault();
+                closeButton.focus();
             }
         });
         

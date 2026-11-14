@@ -29,13 +29,13 @@
     position: absolute;
 }
 .proj-wrap.p-wrap-right-2 .image-container {
-    margin-top: 20px;
+    margin-top: var(--space-24);
   }
   .proj-wrap.p-wrap-right-3 .image-container {
-    margin-top: 20px;
+    margin-top: var(--space-24);
   }
 .p-wrap-left-2 .image-container {
-    margin-top: 20px;
+    margin-top: var(--space-24);
   }
   
 .p-wrap-right-1 {
@@ -81,7 +81,7 @@
   margin-bottom: -50px;
   }
   #project3 {
-   margin-top:8rem;
+   margin-top:var(--space-128);
   }
 
   #project2 {
@@ -93,28 +93,29 @@
   
   }
   #project4 {
-    margin-top: 8rem;
+    margin-top: var(--space-128);
     margin-left: 0;
-    width:80%;
+    width:95%;
   }
   #project6 {
-    margin-top: 6rem;
+    margin-top: var(--space-96);
     margin-left: 0;
     width: 95%;
   }
   #project5 {
     display: flex;
-    margin-top: 8rem;
+    margin-top: var(--space-128);
   }
   .proj-wrap{
     z-index: 9999;
     flex-direction: column;
+    position: inherit;
   }
   .project-left{
-    padding: 30px 75px 30px 30px;
+    padding: var(--space-32) 75px var(--space-32) var(--space-32);
   }
   .project-right{
-    padding: 30px 30px 20px 75px;
+    padding: var(--space-32) var(--space-32) var(--space-24) 75px;
   }
 
 .project-right:hover, .project-left:hover{
@@ -133,7 +134,7 @@
     box-sizing: border-box;
     pointer-events: none;
     z-index: -9999;
-    border-radius: 10px;
+    border-radius: var(--radius-lg);
     /* Initial hidden state */
     opacity: 0;
 }
@@ -162,7 +163,7 @@
     box-sizing: border-box;
     pointer-events: none;
     z-index: 1;
-    border-radius: 10px;
+    border-radius: var(--radius-lg);
     /* Initial hidden state */
     opacity: 0;
 }
@@ -226,8 +227,8 @@
 .highlight-box {
     position: relative;
     border: 1px solid var(--light-border);
-    border-radius: 10px;
-    padding: 3rem;
+    border-radius: var(--radius-lg);
+    padding: var(--space-48);
     overflow: hidden;
 }
 
@@ -243,7 +244,7 @@
     box-sizing: border-box;
     pointer-events: none;
     z-index: 1;
-    border-radius: 10px;
+    border-radius: var(--radius-lg);
     /* Initial hidden state */
     opacity: 0;
 }
