@@ -1,6 +1,6 @@
 import { defineConfig } from 'vite';
 import { resolve, dirname, join } from 'path';
-import { readdirSync, readFileSync } from 'fs';
+import { readdirSync, readFileSync, cpSync, existsSync } from 'fs';
 import { fileURLToPath } from 'url';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
@@ -25,6 +25,32 @@ function staticJsPlugin() {
           }
         }
         next();
+      });
+    },
+  };
+}
+
+// Copy the static asset folders into the build output.
+// Vite only bundles files it can trace from HTML/CSS (stylesheets, <img> tags, fonts).
+// Classic <script src> files, images swapped in by JS, videos, Lottie data and the
+// standalone prototypes are loaded at runtime, so they need to be copied as-is.
+function copyStaticAssetsPlugin(dirs) {
+  let outDir;
+  return {
+    name: 'copy-static-assets',
+    apply: 'build',
+    configResolved(config) {
+      outDir = resolve(config.root, config.build.outDir);
+    },
+    closeBundle() {
+      dirs.forEach((dir) => {
+        const src = resolve(__dirname, dir);
+        if (!existsSync(src)) return;
+        cpSync(src, resolve(outDir, dir), {
+          recursive: true,
+          force: false,
+          filter: (file) => !file.endsWith('.DS_Store'),
+        });
       });
     },
   };
@@ -55,7 +81,7 @@ function getHtmlFiles() {
 
 export default defineConfig({
   root: '.',
-  plugins: [staticJsPlugin()],
+  plugins: [staticJsPlugin(), copyStaticAssetsPlugin(['assets'])],
   // Don't use publicDir - serve everything from root
   publicDir: false,
   build: {

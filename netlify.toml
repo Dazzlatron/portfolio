@@ -1,59 +1,7 @@
-# Static site: serve the repo as-is, no Vite build.
+# Vite multi-page build: index.html + pages/*.html are bundled into dist/,
+# and the assets/ folder is copied alongside (see vite.config.js).
+# Server-only files (PHP, config, PHPMailer, logs) are never part of dist/,
+# so they are not published.
 [build]
-  publish = "."
-  command = "echo 'Static site - no build step'"
-
-# Hide server-only and dev files from the public site.
-[[redirects]]
-  from = "/error_log"
-  to = "/404.html"
-  status = 404
-  force = true
-
-[[redirects]]
-  from = "/test.php"
-  to = "/404.html"
-  status = 404
-  force = true
-
-[[redirects]]
-  from = "/contact-form.php"
-  to = "/404.html"
-  status = 404
-  force = true
-
-[[redirects]]
-  from = "/cacert.pem"
-  to = "/404.html"
-  status = 404
-  force = true
-
-[[redirects]]
-  from = "/.ftpquota"
-  to = "/404.html"
-  status = 404
-  force = true
-
-[[redirects]]
-  from = "/config/*"
-  to = "/404.html"
-  status = 404
-  force = true
-
-[[redirects]]
-  from = "/PHPMailer/*"
-  to = "/404.html"
-  status = 404
-  force = true
-
-[[redirects]]
-  from = "/package.json"
-  to = "/404.html"
-  status = 404
-  force = true
-
-[[redirects]]
-  from = "/package-lock.json"
-  to = "/404.html"
-  status = 404
-  force = true
+  command = "npm run build"
+  publish = "dist"
