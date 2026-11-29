@@ -1,304 +1,227 @@
+/*
+ * Zoomable images
+ * Any <img class="zoomable"> opens in a lightbox modal showing the whole
+ * image fitted to 80% of the viewport width (see .zoom-container in
+ * image-styles.css). Long images scroll vertically. Clicking the image
+ * toggles full (natural) size. Close with the button, Escape, or a
+ * click on the backdrop.
+ */
 document.addEventListener("DOMContentLoaded", function () {
     const zoomableImages = document.querySelectorAll(".zoomable");
+    if (!zoomableImages.length) return;
 
-    zoomableImages.forEach(function(image) {
-        // Add magnify icon for mobile/tablet devices
-        if (window.innerWidth <= 1024) {
-            const magnifyIcon = document.createElement('div');
-            magnifyIcon.style.position = 'absolute';
-            magnifyIcon.style.bottom = '50%';
-            magnifyIcon.style.right = '50%';
-            magnifyIcon.style.transform = 'translate(50%, 50%)';
-            magnifyIcon.style.width = '60px';
-            magnifyIcon.style.height = '60px';
-            magnifyIcon.style.backgroundSize = 'contain';
-            magnifyIcon.style.backgroundRepeat = 'no-repeat';
-            magnifyIcon.style.backgroundPosition = 'center';
-            magnifyIcon.style.pointerEvents = 'none';
-            magnifyIcon.style.zIndex = '999';
-            magnifyIcon.style.filter = 'drop-shadow(0 2px 4px rgba(0, 0, 0, 0.07))';
-            
-            // Function to update icon based on dark mode
-            function updateMagnifyIcon() {
-                const isDarkMode = document.body.classList.contains('dark-mode');
-                magnifyIcon.style.backgroundImage = isDarkMode 
-                    ? 'url("/assets/images/magnify-icon-dark.svg")' 
-                    : 'url("/assets/images/magnify-icon.svg")';
-            }
-            
-            // Set initial icon
-            updateMagnifyIcon();
-            
-            // Insert the icon into the image's parent container
-            if (image.parentNode) {
-                image.parentNode.style.position = 'relative';
-                image.parentNode.appendChild(magnifyIcon);
-            }
-            
-            // Listen for dark mode changes
-            const darkModeObserver = new MutationObserver((mutations) => {
-                mutations.forEach((mutation) => {
-                    if (mutation.attributeName === 'class') {
-                        updateMagnifyIcon();
-                    }
-                });
-            });
-            
-            // Start observing the body element for class changes
-            darkModeObserver.observe(document.body, {
-                attributes: true,
-                attributeFilter: ['class']
-            });
-        }
-        let isZoomed = false;
-        let isDragging = false;
-        let startX, startY, translateX = 0, translateY = 0;
-        let lastTranslateX = 0, lastTranslateY = 0;
-        
-        // Create zoom container
-        const zoomContainer = document.createElement('div');
-        zoomContainer.className = 'zoom-container';
-        zoomContainer.style.display = 'none';
-        zoomContainer.style.position = 'fixed';
-        zoomContainer.style.top = '0';
-        zoomContainer.style.left = '0';
-        zoomContainer.style.width = '100%';
-        zoomContainer.style.height = '100%';
-        zoomContainer.style.backgroundColor = 'rgba(0, 0, 0, 0.9)';
-        zoomContainer.style.zIndex = '10000';
-        zoomContainer.style.cursor = 'grab';
-        zoomContainer.setAttribute('role', 'dialog');
-        zoomContainer.setAttribute('aria-modal', 'true');
-        zoomContainer.setAttribute('aria-label', 'Enlarged image');
-        
-        
-        // Create zoomed image
-        const zoomedImage = document.createElement('img');
-        zoomedImage.alt = image.alt || '';
-        zoomedImage.style.position = 'absolute';
-        zoomedImage.style.maxWidth = '50vw';
-        zoomedImage.style.maxHeight = 'none';
-        zoomedImage.style.transform = 'scale(1.5)';
-        zoomedImage.style.transformOrigin = 'center';
-        zoomedImage.style.transition = 'transform 0.3s ease';
-        zoomedImage.style.cursor = 'grab';
-        zoomedImage.style.top = '20px';
-        
-        
-        // Create close button
-        const closeButton = document.createElement('button');
-        closeButton.className = 'close';
-        closeButton.innerHTML = '×';
-        closeButton.setAttribute('aria-label', 'Close zoomed image');
-        
-        // Add elements to container
-        zoomContainer.appendChild(zoomedImage);
-        zoomContainer.appendChild(closeButton);
-        document.body.appendChild(zoomContainer);
-        
-        // Keyboard users can open the zoom with Enter or Space
-        image.setAttribute('tabindex', '0');
-        image.setAttribute('role', 'button');
-        image.setAttribute('aria-label', 'Enlarge image' + (image.alt ? ': ' + image.alt : ''));
-        image.addEventListener('keydown', function(e) {
-            if ((e.key === 'Enter' || e.key === ' ') && !isZoomed) {
-                e.preventDefault();
-                openZoom();
-            }
-        });
+    // ---- Build one shared modal ----
+    const modal = document.createElement("div");
+    modal.className = "zoom-container";
+    modal.hidden = true;
+    modal.setAttribute("role", "dialog");
+    modal.setAttribute("aria-modal", "true");
+    modal.setAttribute("aria-label", "Enlarged image");
 
-        // Click to zoom
-        image.addEventListener('click', function(e) {
-            e.preventDefault();
-            if (!isZoomed) {
-                openZoom();
-            }
-        });
-        
-        // Close zoom
-        function closeZoom() {
-            isZoomed = false;
-            isDragging = false;
-            zoomContainer.style.display = 'none';
-            document.body.style.overflow = '';
-            translateX = 0;
-            translateY = 0;
-            lastTranslateX = 0;
-            lastTranslateY = 0;
-            zoomedImage.style.top = '20px';
-            zoomedImage.style.left = '';
-            zoomedImage.style.transform = 'translate(-50%, -50%) scale(2)';
-            zoomedImage.style.cursor = 'grab';
-            image.focus({ preventScroll: true });
+    const figure = document.createElement("figure");
+    figure.className = "zoom-figure";
+
+    const modalImage = document.createElement("img");
+    modalImage.className = "zoom-image";
+    modalImage.alt = "";
+
+    const closeButton = document.createElement("button");
+    closeButton.type = "button";
+    closeButton.className = "close";
+    closeButton.innerHTML = "&times;";
+    closeButton.setAttribute("aria-label", "Close enlarged image");
+
+    // Hint bar telling people how to zoom; also read out by screen readers
+    const hint = document.createElement("p");
+    hint.className = "zoom-hint";
+    hint.id = "zoom-hint";
+    modal.setAttribute("aria-describedby", "zoom-hint");
+
+    figure.appendChild(modalImage);
+    modal.appendChild(figure);
+    modal.appendChild(closeButton);
+    modal.appendChild(hint);
+    document.body.appendChild(modal);
+
+    const isTouch = window.matchMedia("(pointer: coarse)").matches;
+    function updateHint() {
+        const full = modal.classList.contains("is-full");
+        const enlargeable = modalImage.classList.contains("can-enlarge");
+        if (isTouch) {
+            hint.textContent = full ? "Tap the image to fit."
+                : enlargeable ? "Tap the image for full size." : "Tap to close.";
+        } else if (full) {
+            hint.textContent = "Click the image or press − to fit. Esc to close.";
+        } else if (enlargeable) {
+            hint.textContent = "Click the image or press + for full size. Esc to close.";
+        } else {
+            hint.textContent = "Press Esc or click to close.";
         }
-        
-        // Open zoom
-        function openZoom() {
-            isZoomed = true;
-            zoomContainer.style.display = 'block';
-            document.body.style.overflow = 'hidden';
-            
-            // Always try to load the dark mode variant for better visibility on dark background
-            const originalSrc = image.src;
-            zoomedImage.src = originalSrc;
-            closeButton.focus({ preventScroll: true });
-            const darkModeSrc = originalSrc.replace('.png', '_dark.png').replace('.jpg', '_dark.jpg').replace('.jpeg', '_dark.jpeg');
-            
-            // Try to load the dark mode variant if it exists
-            const img = new Image();
-            img.onload = function() {
-                zoomedImage.src = darkModeSrc;
-            };
-            img.onerror = function() {
-                // Dark mode variant doesn't exist, keep original
-                zoomedImage.src = originalSrc;
-            };
-            img.src = darkModeSrc;
-            
-            // Center the image initially
-            const containerRect = zoomContainer.getBoundingClientRect();
-            const imageRect = zoomedImage.getBoundingClientRect();
-            
-            // Calculate center position
-            translateX = (containerRect.width - imageRect.width) / 2;
-            translateY = (containerRect.height - imageRect.height) / 2;
-            
-            lastTranslateX = translateX;
-            lastTranslateY = translateY;
-            
-            // Center the image both horizontally and vertically
-            zoomedImage.style.top = '50%';
-            zoomedImage.style.left = '50%';
-            zoomedImage.style.transform = 'translate(-50%, -50%) scale(2)';
+    }
+
+    let trigger = null;
+    let currentSrc = null;
+
+    // Prefer an "_dark" variant of the image if one exists (it reads better
+    // on the dark overlay). Results are cached so we only check once per image.
+    const darkVariantCache = {};
+    function showBestSource(src) {
+        currentSrc = src;
+        modalImage.src = src;
+        const darkSrc = src.replace(/\.(png|jpe?g)(\?.*)?$/i, "_dark.$1$2");
+        if (darkSrc === src) return;
+
+        if (darkVariantCache[src] !== undefined) {
+            if (darkVariantCache[src]) modalImage.src = darkSrc;
+            return;
         }
-        
-        // Mouse events for dragging
-        zoomedImage.addEventListener('mousedown', function(e) {
-            if (isZoomed) {
-                isDragging = true;
-                startX = e.clientX - translateX;
-                startY = e.clientY - translateY;
-                zoomedImage.style.cursor = 'grabbing';
-                e.preventDefault();
+        const probe = new Image();
+        probe.onload = function () {
+            darkVariantCache[src] = true;
+            // Only swap if the modal is still showing this image
+            if (!modal.hidden && currentSrc === src) {
+                modalImage.src = darkSrc;
             }
-        });
-        
-        document.addEventListener('mousemove', function(e) {
-            if (isZoomed && isDragging) {
-                translateX = e.clientX - startX;
-                translateY = e.clientY - startY;
-                
-                // Add boundaries to prevent dragging too far
-                const containerRect = zoomContainer.getBoundingClientRect();
-                const imageRect = zoomedImage.getBoundingClientRect();
-                const maxX = containerRect.width - imageRect.width / 2;
-                const maxY = containerRect.height - imageRect.height / 2;
-                const minX = -imageRect.width / 2;
-                const minY = -imageRect.height / 2;
-                
-                translateX = Math.max(minX, Math.min(maxX, translateX));
-                translateY = Math.max(minY, Math.min(maxY, translateY));
-                
-                zoomedImage.style.transform = `translate(calc(-50% + ${translateX}px), calc(-50% + ${translateY}px)) scale(2)`;
-                lastTranslateX = translateX;
-                lastTranslateY = translateY;
-            }
-        });
-        
-        document.addEventListener('mouseup', function() {
-            if (isZoomed) {
-                isDragging = false;
-                zoomedImage.style.cursor = 'grab';
-            }
-        });
-        
-        // Close events
-        closeButton.addEventListener('click', closeZoom);
-        zoomContainer.addEventListener('click', function(e) {
-            if (e.target === zoomContainer) {
-                closeZoom();
-            }
-        });
-        
-        // Keyboard events
-        document.addEventListener('keydown', function(e) {
-            if (isZoomed && e.key === 'Escape') {
-                closeZoom();
-            }
-            if (isZoomed && e.key === 'Tab') {
-                e.preventDefault();
-                closeButton.focus();
-            }
-        });
-        
-        // Touch events for mobile
-        zoomedImage.addEventListener('touchstart', function(e) {
-            if (isZoomed) {
-                isDragging = true;
-                const touch = e.touches[0];
-                startX = touch.clientX - translateX;
-                startY = touch.clientY - translateY;
-                zoomedImage.style.cursor = 'grabbing';
-                e.preventDefault();
-            }
-        });
-        
-        document.addEventListener('touchmove', function(e) {
-            if (isZoomed && isDragging) {
-                const touch = e.touches[0];
-                translateX = touch.clientX - startX;
-                translateY = touch.clientY - startY;
-                
-                // Add boundaries
-                const containerRect = zoomContainer.getBoundingClientRect();
-                const imageRect = zoomedImage.getBoundingClientRect();
-                const maxX = containerRect.width - imageRect.width / 2;
-                const maxY = containerRect.height - imageRect.height / 2;
-                const minX = -imageRect.width / 2;
-                const minY = -imageRect.height / 2;
-                
-                translateX = Math.max(minX, Math.min(maxX, translateX));
-                translateY = Math.max(minY, Math.min(maxY, translateY));
-                
-                zoomedImage.style.transform = `translate(calc(-50% + ${translateX}px), calc(-50% + ${translateY}px)) scale(2)`;
-                lastTranslateX = translateX;
-                lastTranslateY = translateY;
-                e.preventDefault();
-            }
-        });
-        
-        document.addEventListener('touchend', function() {
-            if (isZoomed) {
-                isDragging = false;
-                zoomedImage.style.cursor = 'grab';
-            }
-        });
-        
-        // Always use dark mode variant when zoomed for better visibility on dark background
-        const darkModeObserver = new MutationObserver((mutations) => {
-            mutations.forEach((mutation) => {
-                if (mutation.attributeName === 'class' && isZoomed) {
-                    const originalSrc = image.src;
-                    const darkModeSrc = originalSrc.replace('.png', '_dark.png').replace('.jpg', '_dark.jpg').replace('.jpeg', '_dark.jpeg');
-                    
-                    // Always try to load dark mode variant for better visibility
-                    const img = new Image();
-                    img.onload = function() {
-                        zoomedImage.src = darkModeSrc;
-                    };
-                    img.onerror = function() {
-                        // Dark mode variant doesn't exist, keep original
-                        zoomedImage.src = originalSrc;
-                    };
-                    img.src = darkModeSrc;
-                }
-            });
-        });
-        
-        // Start observing the body element for class changes
-        darkModeObserver.observe(document.body, {
-            attributes: true,
-            attributeFilter: ['class']
-        });
+        };
+        probe.onerror = function () { darkVariantCache[src] = false; };
+        probe.src = darkSrc;
+    }
+
+    function openModal(image) {
+        trigger = image;
+        showBestSource(image.currentSrc || image.src);
+        modalImage.alt = image.alt || "";
+        updateHint();
+        modal.hidden = false;
+        // Force a reflow so the fade-in transition runs
+        void modal.offsetWidth;
+        modal.classList.add("is-open");
+        document.body.style.overflow = "hidden";
+        closeButton.focus({ preventScroll: true });
+    }
+
+    function closeModal() {
+        if (modal.hidden) return;
+        modal.classList.remove("is-open", "is-full");
+        modalImage.classList.remove("can-enlarge");
+        modal.hidden = true;
+        modal.scrollTop = 0;
+        modal.scrollLeft = 0;
+        modalImage.removeAttribute("src");
+        currentSrc = null;
+        document.body.style.overflow = "";
+        if (trigger) trigger.focus({ preventScroll: true });
+        trigger = null;
+    }
+
+    // Can the image be shown bigger than it currently is?
+    function updateEnlargeable() {
+        const enlargeable = modalImage.naturalWidth > modalImage.clientWidth + 1;
+        modalImage.classList.toggle("can-enlarge", enlargeable);
+        updateHint();
+        return enlargeable;
+    }
+    modalImage.addEventListener("load", function () {
+        if (!modal.classList.contains("is-full")) updateEnlargeable();
     });
+
+    // Switch between fit-to-width and full size. The point (x, y) in the
+    // viewport stays over the same part of the image. Returns false if
+    // the image can't be shown any bigger.
+    function setFullSize(goingFull, x, y) {
+        if (goingFull === modal.classList.contains("is-full")) return true;
+        if (goingFull && !updateEnlargeable()) return false;
+
+        const before = modalImage.getBoundingClientRect();
+        const rx = Math.min(Math.max((x - before.left) / before.width, 0), 1);
+        const ry = Math.min(Math.max((y - before.top) / before.height, 0), 1);
+
+        modal.classList.toggle("is-full", goingFull);
+
+        const after = modalImage.getBoundingClientRect();
+        modal.scrollLeft += after.left + rx * after.width - x;
+        modal.scrollTop += after.top + ry * after.height - y;
+
+        if (!goingFull) updateEnlargeable();
+        updateHint();
+        return true;
+    }
+
+    // Click the image to toggle full size; click the backdrop or button to close
+    modal.addEventListener("click", function (e) {
+        if (e.target === modalImage) {
+            const goingFull = !modal.classList.contains("is-full");
+            if (!setFullSize(goingFull, e.clientX, e.clientY)) closeModal();
+        } else if (e.target !== hint) {
+            closeModal();
+        }
+    });
+
+    document.addEventListener("keydown", function (e) {
+        if (modal.hidden) return;
+        const centreX = window.innerWidth / 2;
+        const centreY = window.innerHeight / 2;
+        if (e.key === "Escape") {
+            e.preventDefault();
+            closeModal();
+        } else if (e.key === "+" || e.key === "=") {
+            // Full size, zooming in on the middle of the screen
+            e.preventDefault();
+            setFullSize(true, centreX, centreY);
+        } else if (e.key === "-" || e.key === "_" || e.key === "0") {
+            e.preventDefault();
+            setFullSize(false, centreX, centreY);
+        } else if (e.key === "Tab") {
+            // The close button is the only focusable element: keep focus there
+            e.preventDefault();
+            closeButton.focus();
+        }
+    });
+
+    // ---- Wire up each zoomable image ----
+    const showMagnifyIcon = window.innerWidth <= 1024;
+    const magnifyIcons = [];
+
+    zoomableImages.forEach(function (image) {
+        image.setAttribute("tabindex", "0");
+        image.setAttribute("role", "button");
+        image.setAttribute("aria-label", "Enlarge image" + (image.alt ? ": " + image.alt : ""));
+
+        image.addEventListener("click", function (e) {
+            e.preventDefault();
+            openModal(image);
+        });
+
+        image.addEventListener("keydown", function (e) {
+            if (e.key === "Enter" || e.key === " ") {
+                e.preventDefault();
+                openModal(image);
+            }
+        });
+
+        // Touch devices have no hover cue, so show a magnify icon
+        if (showMagnifyIcon && image.parentNode) {
+            const icon = document.createElement("div");
+            icon.className = "zoom-magnify-icon";
+            icon.setAttribute("aria-hidden", "true");
+            image.parentNode.style.position = "relative";
+            image.parentNode.appendChild(icon);
+            magnifyIcons.push(icon);
+        }
+    });
+
+    if (magnifyIcons.length) {
+        const updateIcons = function () {
+            const isDark = document.body.classList.contains("dark-mode");
+            const url = isDark
+                ? 'url("/assets/images/magnify-icon-dark.svg")'
+                : 'url("/assets/images/magnify-icon.svg")';
+            magnifyIcons.forEach(function (icon) { icon.style.backgroundImage = url; });
+        };
+        updateIcons();
+        new MutationObserver(updateIcons).observe(document.body, {
+            attributes: true,
+            attributeFilter: ["class"]
+        });
+    }
 });

@@ -112,7 +112,13 @@ class ContactSection extends HTMLElement {
         method: 'POST',
         body: formData
       })
-      .then(response => response.text())
+      .then(async response => {
+        const data = await response.json().catch(() => ({}));
+        if (!response.ok || !data.ok) {
+          throw new Error(data.message || `Server responded ${response.status}`);
+        }
+        return data;
+      })
       .then(data => {
         messageDiv.style.backgroundColor = '#d4edda';
         messageDiv.style.color = '#155724';
@@ -123,6 +129,7 @@ class ContactSection extends HTMLElement {
         }, 8000);
       })
       .catch(error => {
+        console.error('Contact form error:', error);
         messageDiv.style.backgroundColor = '#f8d7da';
         messageDiv.style.color = '#721c24';
         messageDiv.innerHTML = 'Oops! Something went wrong. Please try again or email me directly.';

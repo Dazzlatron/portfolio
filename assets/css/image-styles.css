@@ -85,15 +85,119 @@ body.dark-mode .zoomable {
 /* ========================================
    ZOOM CONTAINER & MODAL STYLES
    ======================================== */
+/* The overlay itself scrolls, so tall images (or full-size mode) can be
+   scrolled through. The figure's auto margins centre short images without
+   clipping the top of long ones. */
 .zoom-container {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  display: flex;
+  overflow: auto;
+  overscroll-behavior: contain;
+  background-color: rgba(0, 0, 0, 0.85);
   backdrop-filter: blur(5px);
   -webkit-backdrop-filter: blur(5px);
+  cursor: zoom-out;
+  opacity: 0;
+  transition: opacity 0.2s ease;
 }
 
-.zoom-container img {
+.zoom-container[hidden] {
+  display: none;
+}
+
+.zoom-container.is-open {
+  opacity: 1;
+}
+
+.zoom-figure {
+  margin: auto;
+  padding: 5vh 0;
+  flex-shrink: 0;
+}
+
+/* Fit mode: fit the width (max 80vw); long images scroll vertically */
+.zoom-container .zoom-image {
+  display: block;
+  max-width: 80vw;
+  width: auto;
+  height: auto;
+  border-radius: var(--radius-md);
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
   user-select: none;
   -webkit-user-select: none;
-  -moz-user-select: none;
+  transform: scale(0.96);
+  transition: transform 0.2s ease;
+}
+
+.zoom-container.is-open .zoom-image {
+  transform: scale(1);
+}
+
+/* Image is larger than it's shown: a click shows it at full size */
+.zoom-container .zoom-image.can-enlarge {
+  cursor: zoom-in;
+}
+
+/* Full-size mode: natural pixel size, scroll both ways */
+.zoom-container.is-full .zoom-figure {
+  padding: 5vh 5vw;
+}
+
+.zoom-container.is-full .zoom-image {
+  max-width: none;
+  cursor: zoom-out;
+}
+
+/* Keep the close button in place while the overlay scrolls */
+.zoom-container .close {
+  position: fixed;
+}
+
+/* Instructions pinned to the bottom of the screen */
+.zoom-hint {
+  position: fixed;
+  bottom: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  margin: 0;
+  padding: 6px 14px;
+  max-width: calc(100vw - 32px);
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.7);
+  color: #fff;
+  font-size: 14px;
+  line-height: 1.4;
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  pointer-events: none;
+  z-index: 10001;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .zoom-container,
+  .zoom-container .zoom-image {
+    transition: none;
+  }
+}
+
+/* Magnify hint shown on touch-sized screens */
+.zoom-magnify-icon {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 60px;
+  height: 60px;
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: center;
+  pointer-events: none;
+  z-index: 999;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.07));
 }
 
 /* Close button for zoomable images */
@@ -577,6 +681,11 @@ body.dark-mode .image-container {
     transform: scale(1);
   }
   
+  /* 80vw is too cramped on a phone, so use nearly the full width */
+  .zoom-container .zoom-image {
+    max-width: 94vw;
+  }
+
   .zoom-container .close {
     top: 10px;
     right: 10px;
@@ -604,8 +713,23 @@ body.dark-mode .image-container {
     margin-top: var(--space-8);
   }
 }
-
+@media (min-width: 480px) {
+  .mental-mode-mobile {
+  display: none;
+}
+.mental-mode-desk {
+  display: block;
+  width: 100%;
+}
+}
 @media (max-width: 480px) {
+.mental-mode-mobile {
+  display: block;
+  width: 100%;
+}
+.mental-mode-desk {
+  display: none;
+}
   .zoom-container .close {
     width: 40px;
     height: 40px;

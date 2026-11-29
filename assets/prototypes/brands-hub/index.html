@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Brands hub prototype</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="page">
+    <h2 class="section-title" id="brandsTitle">Brand &amp; product resources <img src="assets/color-bar.svg" alt=""></h2>
+    <p class="section-sub">Pitch decks, brochures, logos, backgrounds and more</p>
+            <div class="hub" id="hub">
+              <div class="hub__row hub__row--top" role="tablist" aria-label="Brands">
+                <button class="brand" role="tab" type="button" id="tab-costar-group" aria-controls="hubPanel" aria-selected="false" data-brand="costar-group"><img src="assets/brand-costargroup.svg" alt="CoStar Group"></button>
+                <button class="brand" role="tab" type="button" id="tab-costar" aria-controls="hubPanel" aria-selected="false" data-brand="costar"><img src="assets/brand-costar.png" alt="CoStar"></button>
+                <button class="brand" role="tab" type="button" id="tab-loopnet" aria-controls="hubPanel" aria-selected="false" data-brand="loopnet"><span class="crop" style="aspect-ratio:105/26"><img src="assets/brand-loopnet.png" alt="LoopNet" style="height:230.77%;left:-16.55%;top:-65.38%;width:128.34%"></span></button>
+                <button class="brand" role="tab" type="button" id="tab-homes" aria-controls="hubPanel" aria-selected="false" data-brand="homes"><span class="crop" style="aspect-ratio:136/27"><img src="assets/brand-homes.png" alt="Homes.com" style="height:262.96%;left:-13.33%;top:-81.48%;width:126.66%"></span></button>
+              </div>
+
+              <div class="hub__panel" id="hubPanel" role="tabpanel" hidden>
+                <div class="hub__cats" id="hubCats"></div>
+                <div class="hub__files" id="hubFiles" hidden>
+                  <div class="hub__bar">
+                    <nav class="crumbs" id="hubCrumbs" aria-label="Breadcrumb"></nav>
+                    <div class="sort" role="group" aria-label="Sort files">
+                      <span class="sort__label">Sort</span>
+                      <div class="seg">
+                        <button type="button" class="seg__btn is-active" data-sort="name" aria-pressed="true">Name</button>
+                        <button type="button" class="seg__btn" data-sort="newest" aria-pressed="false">Newest</button>
+                        <button type="button" class="seg__btn" data-sort="type" aria-pressed="false">Type</button>
+                      </div>
+                    </div>
+                  </div>
+                  <ul class="files" id="hubList" aria-live="polite"></ul>
+                </div>
+              </div>
+
+              <div class="hub__grid">
+                <a class="brand" href="#"><span class="crop" style="aspect-ratio:172/27"><img src="assets/brand-apartments.png" alt="Apartments.com" style="height:204.28%;left:-7.56%;top:-52.14%;width:115.12%"></span></a>
+                <a class="brand" href="#"><img src="assets/brand-matterport.png" alt="Matterport"></a>
+                <a class="brand" href="#"><img src="assets/brand-domain.png" alt="Domain"></a>
+                <a class="brand" href="#"><img src="assets/brand-tenx.png" alt="Ten-X"></a>
+                <a class="brand" href="#"><img src="assets/brand-str.png" alt="STR"></a>
+                <a class="brand" href="#"><img src="assets/brand-svg-2.svg" alt="BizBuySell"></a>
+                <a class="brand" href="#"><img src="assets/brand-svg-4.svg" alt="Land.com"></a>
+                <a class="brand" href="#"><img src="assets/brand-svg-6.svg" alt="CoStar Real Estate Manager"></a>
+                <a class="brand" href="#"><span class="crop" style="aspect-ratio:76/29"><img src="assets/brand-thomasdaily.png" alt="Thomas Daily" style="height:141.38%;left:-3.95%;top:-15.52%;width:107.89%"></span></a>
+                <a class="brand" href="#"><img src="assets/brand-bureaux.png" alt="BureauxLocaux"></a>
+                <a class="brand" href="#"><span class="crop" style="aspect-ratio:100/31"><img src="assets/brand-businessimmo.png" alt="BusinessImmo" style="height:161.29%;left:0%;top:-33.87%;width:100%"></span></a>
+                <a class="brand" href="#"><img src="assets/brand-onthemarket.png" alt="OnTheMarket"></a>
+                <a class="brand brand--col2" href="#"><img src="assets/brand-svg-3.svg" alt="Visual Lease"></a>
+                <a class="brand" href="#"><img src="assets/brand-svg-5.svg" alt="Zonda"></a>
+              </div>
+            </div>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>

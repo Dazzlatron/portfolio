@@ -207,6 +207,20 @@ a:focus-visible {
   padding-inline: var(--space-8);
 }
 
+.menu__trigger img {
+  transition: transform 0.2s ease;
+}
+
+.menu__trigger[aria-expanded="true"] img {
+  transform: rotate(180deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .menu__trigger img {
+    transition: none;
+  }
+}
+
 .menu__trigger:hover .menu__label,
 .menu__trigger:focus-visible .menu__label {
   text-decoration: underline;

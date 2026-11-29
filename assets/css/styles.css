@@ -13,6 +13,9 @@
   --red-accent: #FF1515;
   --light-darker-border: #121212;
 }
+.toggle-switch {
+ margin-left:auto;
+}
 .discovery .cs-card {
   padding: 0;
 }
@@ -1197,7 +1200,10 @@ display: none;
   /* Mobile tablet header styles moved to device-styles.css to avoid conflicts */
 }
 @media (max-width: 540px) {
-  
+  .donut-label{
+    font-size:14px;
+    letter-spacing:-0.5px;
+  }
   .hamburger {
   display: flex;
 }

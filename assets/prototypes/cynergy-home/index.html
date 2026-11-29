@@ -1,0 +1,410 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cynergy Home</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- Top bars -->
+  <header class="sp-bar">
+    <div class="sp-bar__inner">
+      <span class="waffle" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+      <span class="sp-bar__title">SharePoint</span>
+    </div>
+  </header>
+
+  <nav class="main-nav" aria-label="Main">
+    <div class="main-nav__left">
+      <a class="main-nav__logo" href="#"><img src="assets/nav-raw-1.png" alt="Cynergy"></a>
+      <ul class="menu">
+        <li><a href="#" class="menu__link">Home</a></li>
+        <li><button class="menu__link" type="button" id="menu-company" aria-expanded="false" aria-controls="panel-company" data-panel>Our company <span class="chev" aria-hidden="true"></span></button><div class="mpanel mpanel--company" id="panel-company" role="region" aria-label="Our company menu" hidden><div class="mhalf"><p class="mpanel__title">Departments &amp; Teams</p><div class="mpanel__body"><div class="mcol" style="width:226px"><section class="msec"><h3 class="msec__label">Growth &amp; Strategy</h3><ul class="mlinks"><li><a href="#">Marketing &amp; Comms</a></li><li><a href="https://costarsoftware.sharepoint.com/sites/productdesign" target="_blank" rel="noopener">Product &amp; Design</a></li></ul></section><section class="msec"><h3 class="msec__label">Operations &amp; Technology</h3><ul class="mlinks"><li><a href="https://costarsoftware.sharepoint.com/sites/technology" target="_blank" rel="noopener">Technology</a></li><li><a href="https://costarsoftware.sharepoint.com/sites/security">Cybersecurity</a></li><li><a href="https://costarsoftware.sharepoint.com/sites/CSSODept/SitePages/CSSO%20International.aspx">Corporate Security &amp; Safety</a></li><li><a href="#">Facilities</a></li></ul></section></div><div class="mcol" style="width:210px"><section class="msec"><h3 class="msec__label">Corporate Functions</h3><ul class="mlinks"><li><a href="#">Finance</a></li><li><a href="#">Legal &amp; Compliance</a></li><li><a href="#">Human Resources</a></li></ul></section><section class="msec"><h3 class="msec__label">Data &amp; Insights</h3><ul class="mlinks"><li><a href="#">Research</a></li><li><a href="#">News</a></li></ul></section></div></div></div><div class="mhalf mhalf--right"><p class="mpanel__title">CoStar Group Products</p><div class="mpanel__body"><div class="msec msec--brands"><h3 class="msec__label">Our brands and products</h3><div class="mbrands"><ul class="mlinks"><li><a href="#">Apartments.com</a></li><li><a href="#">BizBuySell</a></li><li><a href="#">Bureaux Locaux</a></li><li><a href="#">Business Immo</a></li><li><a href="#">CoStar</a></li><li><a href="#">CoStar Real Estate Manager</a></li><li><a href="#">Domain</a></li><li><a href="#">Homes.com</a></li><li><a href="#">Land.com</a></li></ul><ul class="mlinks"><li><a href="#">LoopNet</a></li><li><a href="#">Matterport</a></li><li><a href="#">OnTheMarket</a></li><li><a href="#">STR</a></li><li><a href="#">Ten-X</a></li><li><a href="#">THOMAS DAILY</a></li><li><a href="#">Visual Lease</a></li><li><a href="#">Zonda</a></li></ul></div></div></div></div></div></li>
+        <li><button class="menu__link" type="button" id="menu-work" aria-expanded="false" aria-controls="panel-work" data-panel>Work <span class="chev" aria-hidden="true"></span></button><div class="mpanel mpanel--work" id="panel-work" role="region" aria-label="Work menu" hidden><p class="mpanel__title">Tools and resources to help you do your job</p><div class="mpanel__body"><div class="mcol" style="width:263px"><section class="msec"><h3 class="msec__label">Training &amp; Development</h3><ul class="mlinks"><li><a href="#">Learning &amp; Development</a></li><li><a href="#">New Hire Portal</a></li><li><a href="#">AI center for Excellence</a></li><li><a href="#">Tuition Assistance</a></li></ul></section><section class="msec"><h3 class="msec__label">Brand &amp; Marketing</h3><ul class="mlinks"><li><a href="#" target="_blank" rel="noopener">Brand Guidelines &amp; Logos <img class="mext" src="assets/icon-ext-small.svg" alt="(opens in a new tab)"></a></li><li><a href="#">Templates &amp; Backgrounds</a></li><li><a href="#">Events &amp; Sponsorships</a></li><li><a href="#">Employee Advocacy</a></li></ul></section></div><div class="mcol" style="width:197px"><section class="msec"><h3 class="msec__label">Sales &amp; Enablement</h3><ul class="mlinks"><li><a href="#">Sales Hub</a></li><li><a href="#">Sales Training</a></li></ul></section></div></div></div></li>
+        <li><button class="menu__link" type="button" id="menu-people" aria-expanded="false" aria-controls="panel-people" data-panel>People &amp; Culture <span class="chev" aria-hidden="true"></span></button><div class="mpanel mpanel--people" id="panel-people" role="region" aria-label="People and culture menu" hidden><p class="mpanel__title">Your role, rewards and workplace</p><div class="mpanel__body"><div class="mcol" style="width:197px"><section class="msec"><h3 class="msec__label">Employee Essentials</h3><ul class="mlinks"><li><a href="#">Pay &amp; Payroll</a></li><li><a href="#">Benefits &amp; Wellbeing</a></li><li><a href="#">PTO &amp; Leave</a></li><li><a href="#">Policies &amp; Handbook</a></li><li><a href="#">Gifts &amp; Hospitality</a></li><li><a href="#">Employee Referrals</a></li><li><a href="#">Employee Discounts</a></li></ul></section></div><div class="mcol" style="width:233px"><section class="msec"><h3 class="msec__label">People</h3><ul class="mlinks"><li><a href="#">Employee Search</a></li><li><a href="#">Leadership</a></li><li><a href="#">Careers &amp; Internal Jobs</a></li></ul></section><section class="msec"><h3 class="msec__label">Community</h3><ul class="mlinks"><li><a href="#">Employee Resource Groups</a></li><li><a href="#">CoStar Group Builds</a></li><li><a href="#">Culture</a></li><li><a href="#kudos">Kudos</a></li></ul></section></div><div class="mcol" style="width:172px"><section class="msec"><h3 class="msec__label">Updates &amp; Events</h3><ul class="mlinks"><li><a href="#">Company News</a></li><li><a href="#">Events</a></li></ul></section></div></div></div></li>
+        <li><button class="menu__link" type="button" id="menu-tools" aria-expanded="false" aria-controls="panel-tools" data-panel>Tools &amp; Support <span class="chev" aria-hidden="true"></span></button><div class="mpanel mpanel--tools" id="panel-tools" role="region" aria-label="Tools and support menu" hidden><p class="mpanel__title">Help, guidance and answers when you’re stuck</p><div class="mpanel__body"><div class="mcol" style="width:226px"><section class="msec"><h3 class="msec__label">Get help</h3><ul class="mlinks"><li><a href="#" target="_blank" rel="noopener">Service Desk <img class="mext" src="assets/icon-ext-small.svg" alt="(opens in a new tab)"></a></li><li><a href="#" target="_blank" rel="noopener">iOffice <img class="mext" src="assets/icon-ext-small.svg" alt="(opens in a new tab)"></a></li><li><a href="#" target="_blank" rel="noopener">AskHR <img class="mext" src="assets/icon-ext-small.svg" alt="(opens in a new tab)"></a></li><li><a href="#">Report Data Incident</a></li><li><a href="#">Report Safety Incident</a></li><li><a href="#">Report Ethics Concern</a></li></ul></section><section class="msec"><h3 class="msec__label">Workplace &amp; Facilities</h3><ul class="mlinks"><li><a href="#">Office Locations</a></li><li><a href="#">Facilities Services</a></li></ul></section></div><div class="mcol" style="width:174px"><section class="msec"><h3 class="msec__label">Access &amp; tools</h3><ul class="mlinks"><li><a href="#" target="_blank" rel="noopener">MyApps <img class="mext" src="assets/icon-ext-small.svg" alt="(opens in a new tab)"></a></li><li><a href="#" target="_blank" rel="noopener">Workday <img class="mext" src="assets/icon-ext-small.svg" alt="(opens in a new tab)"></a></li><li><a href="#" target="_blank" rel="noopener">Navex <img class="mext" src="assets/icon-ext-small.svg" alt="(opens in a new tab)"></a></li><li><a href="#" target="_blank" rel="noopener">Navan <img class="mext" src="assets/icon-ext-small.svg" alt="(opens in a new tab)"></a></li><li><a href="#" target="_blank" rel="noopener">Concur <img class="mext" src="assets/icon-ext-small.svg" alt="(opens in a new tab)"></a></li><li><a href="#" target="_blank" rel="noopener">Shareworks <img class="mext" src="assets/icon-ext-small.svg" alt="(opens in a new tab)"></a></li><li><a href="#" target="_blank" rel="noopener">Power BI <img class="mext" src="assets/icon-ext-small.svg" alt="(opens in a new tab)"></a></li></ul></section></div></div></div></li>
+      </ul>
+    </div>
+    <div class="main-nav__right">
+      <label class="nav-search">
+        <img src="assets/nav-svg-2.svg" alt="">
+        <input type="search" placeholder="Search for..." aria-label="Search the site">
+      </label>
+      <button class="stock" type="button" id="menu-stock" aria-expanded="false" aria-controls="panel-stock" data-panel data-align="center"><b>CSGP:</b> $31.23 <img src="assets/nav-svg-5.svg" alt=""></button>
+      <div class="mpanel mpanel--stock" id="panel-stock" role="region" aria-label="CSGP share price" hidden><div class="stockcard"><p class="stockcard__ticker">NASDAQ: CSGP</p><p class="stockcard__price">$31.23</p><p class="stockcard__move">-$0.29 (-0.92%)</p><p class="stockcard__date">15. Sept 2026</p></div><div class="stocklinks"><a class="stocklinks__a" href="https://investors.costargroup.com/stock-info" target="_blank" rel="noopener">CSG Stock Info <img src="assets/icon-ext-small.svg" alt="(opens in a new tab)"></a><a class="stocklinks__b" href="https://costarsoftware.sharepoint.com/sites/StockMatters" target="_blank" rel="noopener">Stock Matters</a></div></div>
+      <button class="icon-btn" type="button" aria-label="Feedback"><img src="assets/nav-svg-6.svg" alt=""></button>
+      <button class="icon-btn" type="button" id="navCollapse" aria-label="Collapse banner"><img src="assets/nav-svg-9.svg" alt=""></button>
+    </div>
+  </nav>
+  <div class="nav-scrim" id="navScrim" aria-hidden="true"></div>
+
+  <!-- Announcement banner -->
+  <aside class="banner" id="banner" aria-label="Announcement">
+    <img class="banner__img" src="assets/banner.png" alt="Copilot training material has landed. Self-paced, 6 short modules. Explore the training.">
+    <a class="banner__link" href="#" aria-label="Explore the training"></a>
+    <button class="banner__close" type="button" id="bannerClose" aria-label="Dismiss banner">
+      <img src="assets/banner-chevron.svg" alt="">
+    </button>
+  </aside>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero">
+      <div class="hero__inner">
+        <h1 class="hero__title"><span>Welcome</span> <strong>John Smith!</strong></h1>
+        <form class="search" role="search" id="heroSearch">
+          <input type="search" placeholder="Search for  people, documents or content..." aria-label="Search for people, documents or content">
+          <button type="submit" aria-label="Search"><img src="assets/icon-search.svg" alt=""></button>
+        </form>
+
+        <ul class="shortcuts">
+          <li><a href="#"><img src="assets/sc-directory.svg" alt=""><span>Employee Directory</span></a></li>
+          <li><a href="#"><img src="assets/sc-pay.svg" alt=""><span>Pay &amp; Commision</span></a></li>
+          <li><a href="#"><img src="assets/sc-offices.svg" alt=""><span>Offices &amp; Facilities</span></a></li>
+          <li><a href="#"><img src="assets/sc-policies.svg" alt=""><span>Policies &amp; Handbook</span></a></li>
+          <li><a href="#"><img src="assets/sc-templates.svg" alt=""><span>Templates &amp; Brand Assets</span></a></li>
+          <li><a href="#"><img src="assets/sc-onboarding.svg" alt=""><span>Onboarding &amp; Development</span></a></li>
+          <li><a href="#"><img src="assets/sc-benefits.svg" alt=""><span>Benefits &amp; Wellbeing</span></a></li>
+        </ul>
+      </div>
+    </section>
+
+    <div class="page">
+
+      <!-- News -->
+      <section class="card news" aria-labelledby="newsTitle">
+        <h2 class="section-title" id="newsTitle">Latest news and updates <img src="assets/color-bar.svg" alt=""></h2>
+        <div class="news__body">
+          <article class="news__feature">
+            <img src="assets/news-feature.png" alt="">
+            <div class="news__feature-text">
+              <h3>Enrollment is Open: Enroll in the ESPP by September 30</h3>
+              <a class="btn btn--light" href="#">Learn more</a>
+            </div>
+          </article>
+
+          <div class="news__divider" aria-hidden="true"></div>
+
+          <div class="news__side">
+            <ul class="news__list" tabindex="0" aria-label="More news">
+              <li>
+                <a href="#">
+                  <span class="thumb"><img src="assets/news-1.png" alt=""></span>
+                  <span class="news__headline">CoStar Group Completes Acquisition of Zonda, Expanding into New Home Data, Analytics and Online Marketplaces</span>
+                </a>
+              </li>
+              <li>
+                <a href="#">
+                  <span class="thumb"><img src="assets/news-2.png" alt=""></span>
+                  <span class="news__headline">CoStar Group Names Steve Price President of Ten-X</span>
+                </a>
+              </li>
+              <li>
+                <a href="https://costarsoftware.sharepoint.com/sites/Domainproduct/SitePages/Domain-Brings-Immersive-Matterport-Experiences-to-One-of-Australia%E2%80%99s-Biggest-TV-Shows.aspx?web=1" target="_blank" rel="noopener">
+                  <span class="thumb"><img src="assets/news-3b.png" alt=""></span>
+                  <span class="news__headline">Domain Brings Immersive Matterport Experience to One of Australia’s Biggest TV Shows</span>
+                </a>
+              </li>
+              <li>
+                <a href="#">
+                  <span class="thumb"><img src="assets/news-4.png" alt=""></span>
+                  <span class="news__headline">CoStar Group Q2 Earnings Recap: Results Mark a Profitability Inflection with Revenue Up 18%</span>
+                </a>
+              </li>
+            </ul>
+            <a class="btn" href="#">View all news</a>
+          </div>
+        </div>
+      </section>
+
+      <div class="grid">
+        <div class="grid__main">
+
+          <!-- Brand and product resources -->
+          <section class="block" aria-labelledby="brandsTitle">
+            <h2 class="section-title" id="brandsTitle">Brand &amp; product resources <img src="assets/color-bar.svg" alt=""></h2>
+            <p class="section-sub">Pitch decks, brochures, logos, backgrounds and more</p>
+
+            <div class="hub" id="hub">
+              <div class="hub__row hub__row--top" role="tablist" aria-label="Brands">
+                <button class="brand" role="tab" type="button" id="tab-costar-group" aria-controls="hubPanel" aria-selected="false" data-brand="costar-group"><img src="assets/brand-costargroup.svg" alt="CoStar Group"></button>
+                <button class="brand" role="tab" type="button" id="tab-costar" aria-controls="hubPanel" aria-selected="false" data-brand="costar"><img src="assets/brand-costar.png" alt="CoStar"></button>
+                <button class="brand" role="tab" type="button" id="tab-loopnet" aria-controls="hubPanel" aria-selected="false" data-brand="loopnet"><span class="crop" style="aspect-ratio:105/26"><img src="assets/brand-loopnet.png" alt="LoopNet" style="height:230.77%;left:-16.55%;top:-65.38%;width:128.34%"></span></button>
+                <button class="brand" role="tab" type="button" id="tab-homes" aria-controls="hubPanel" aria-selected="false" data-brand="homes"><span class="crop" style="aspect-ratio:136/27"><img src="assets/brand-homes.png" alt="Homes.com" style="height:262.96%;left:-13.33%;top:-81.48%;width:126.66%"></span></button>
+              </div>
+
+              <div class="hub__panel" id="hubPanel" role="tabpanel" hidden>
+                <div class="hub__cats" id="hubCats"></div>
+                <div class="hub__files" id="hubFiles" hidden>
+                  <div class="hub__bar">
+                    <nav class="crumbs" id="hubCrumbs" aria-label="Breadcrumb"></nav>
+                    <div class="sort" role="group" aria-label="Sort files">
+                      <span class="sort__label">Sort</span>
+                      <div class="seg">
+                        <button type="button" class="seg__btn is-active" data-sort="name" aria-pressed="true">Name</button>
+                        <button type="button" class="seg__btn" data-sort="newest" aria-pressed="false">Newest</button>
+                        <button type="button" class="seg__btn" data-sort="type" aria-pressed="false">Type</button>
+                      </div>
+                    </div>
+                  </div>
+                  <ul class="files" id="hubList" aria-live="polite"></ul>
+                </div>
+              </div>
+
+              <div class="hub__grid">
+                <a class="brand" href="#"><span class="crop" style="aspect-ratio:172/27"><img src="assets/brand-apartments.png" alt="Apartments.com" style="height:204.28%;left:-7.56%;top:-52.14%;width:115.12%"></span></a>
+                <a class="brand" href="#"><img src="assets/brand-matterport.png" alt="Matterport"></a>
+                <a class="brand" href="#"><img src="assets/brand-domain.png" alt="Domain"></a>
+                <a class="brand" href="#"><img src="assets/brand-tenx.png" alt="Ten-X"></a>
+                <a class="brand" href="#"><img src="assets/brand-str.png" alt="STR"></a>
+                <a class="brand" href="#"><img src="assets/brand-svg-2.svg" alt="BizBuySell"></a>
+                <a class="brand" href="#"><img src="assets/brand-svg-4.svg" alt="Land.com"></a>
+                <a class="brand" href="#"><img src="assets/brand-svg-6.svg" alt="CoStar Real Estate Manager"></a>
+                <a class="brand" href="#"><span class="crop" style="aspect-ratio:76/29"><img src="assets/brand-thomasdaily.png" alt="Thomas Daily" style="height:141.38%;left:-3.95%;top:-15.52%;width:107.89%"></span></a>
+                <a class="brand" href="#"><img src="assets/brand-bureaux.png" alt="BureauxLocaux"></a>
+                <a class="brand" href="#"><span class="crop" style="aspect-ratio:100/31"><img src="assets/brand-businessimmo.png" alt="BusinessImmo" style="height:161.29%;left:0%;top:-33.87%;width:100%"></span></a>
+                <a class="brand" href="#"><img src="assets/brand-onthemarket.png" alt="OnTheMarket"></a>
+                <a class="brand brand--col2" href="#"><img src="assets/brand-svg-3.svg" alt="Visual Lease"></a>
+                <a class="brand" href="#"><img src="assets/brand-svg-5.svg" alt="Zonda"></a>
+              </div>
+            </div>
+          </section>
+
+          <!-- Values -->
+          <section class="block" aria-labelledby="valuesTitle">
+            <h2 class="section-title" id="valuesTitle">CoStar Group values <img src="assets/color-bar.svg" alt=""></h2>
+            <p class="section-sub">Select a value to learn more.</p>
+
+            <div class="values">
+              <div class="values__grid" role="listbox" aria-label="Values">
+                <button type="button" class="value" role="option" data-value="0"><img src="assets/value-1.png" alt="Integrity"></button>
+                <button type="button" class="value" role="option" data-value="1"><img src="assets/value-2.png" alt="Respect for the individual"></button>
+                <button type="button" class="value" role="option" data-value="2"><img src="assets/value-3.png" alt="Work-life balance"></button>
+                <button type="button" class="value is-active" role="option" aria-selected="true" data-value="3"><img src="assets/value-4.png" alt="Build awesome things"></button>
+                <button type="button" class="value" role="option" data-value="4"><img src="assets/value-5.png" alt="Keep the customer at the center of all we do"></button>
+                <button type="button" class="value" role="option" data-value="5"><img src="assets/value-6.png" alt="Cohesive innovation"></button>
+                <button type="button" class="value" role="option" data-value="6"><img src="assets/value-7.png" alt="The best team anywhere"></button>
+                <button type="button" class="value" role="option" data-value="7"><img src="assets/value-8.png" alt="Continuous learning"></button>
+                <button type="button" class="value" role="option" data-value="8"><img src="assets/value-9.png" alt="Embrace and drive change"></button>
+                <button type="button" class="value" role="option" data-value="9"><img src="assets/value-10.png" alt="Be collaborative"></button>
+              </div>
+              <div class="values__detail" aria-live="polite">
+                <h3 id="valueTitle">Build awesome things</h3>
+                <p id="valueText">We work passionately with great care to design and build awe-inspiring,  beautiful products that delight and improve the lives of billions of people. Design matters.</p>
+              </div>
+            </div>
+          </section>
+
+          <!-- Kudos -->
+          <section class="block" id="kudos" aria-labelledby="kudosTitle">
+            <h2 class="section-title" id="kudosTitle">Kudos <img src="assets/color-bar.svg" alt=""></h2>
+            <p class="section-sub">Recognising colleagues across CoStar Group for great work</p>
+
+            <div class="kudos-wrap">
+            <div class="kudos">
+              <button class="kudo" type="button" data-kudo="shane-foley" aria-expanded="false" aria-controls="kudoPanel">
+                <img class="kudo__photo" src="assets/kudos-1.png" alt="">
+                <span class="kudo__meta">
+                  <img class="kudo__badge" src="assets/kudos-badge-1.png" alt="">
+                  <span class="kudo__who"><b>Shane<br>Foley</b><img class="kudo__logo" src="assets/kudos-logo-costar.png" alt="CoStar"></span>
+                </span>
+              </button>
+              <button class="kudo" type="button" data-kudo="joanna-korpiela" aria-expanded="false" aria-controls="kudoPanel">
+                <img class="kudo__photo" src="assets/kudos-2.png" alt="">
+                <span class="kudo__meta">
+                  <img class="kudo__badge" src="assets/kudos-badge-1.png" alt="">
+                  <span class="kudo__who"><b>Joanna<br>Korpiela</b><img class="kudo__logo" src="assets/kudos-logo-str.png" alt="STR"></span>
+                </span>
+              </button>
+              <button class="kudo" type="button" data-kudo="annie-buck" aria-expanded="false" aria-controls="kudoPanel">
+                <img class="kudo__photo" src="assets/kudos-3.png" alt="">
+                <span class="kudo__meta">
+                  <img class="kudo__badge" src="assets/kudos-badge-2.png" alt="">
+                  <span class="kudo__who"><b>Annie<br>Buck</b><img class="kudo__logo" src="assets/kudos-logo-group.svg" alt="CoStar Group"></span>
+                </span>
+              </button>
+              <button class="kudo" type="button" data-kudo="justin-lundie" aria-expanded="false" aria-controls="kudoPanel">
+                <img class="kudo__photo" src="assets/kudos-4.png" alt="">
+                <span class="kudo__meta">
+                  <img class="kudo__badge" src="assets/kudos-badge-2.png" alt="">
+                  <span class="kudo__who"><b>Justin<br>Lundie</b><img class="kudo__logo" src="assets/kudos-logo-group-2.svg" alt="CoStar Group"></span>
+                </span>
+              </button>
+              <button class="kudo" type="button" data-kudo="mary-oberdorf" aria-expanded="false" aria-controls="kudoPanel">
+                <img class="kudo__photo" src="assets/kudos-5.png" alt="">
+                <span class="kudo__meta">
+                  <img class="kudo__badge" src="assets/kudos-badge-3.png" alt="">
+                  <span class="kudo__who"><b>Mary<br>Oberdorf</b><img class="kudo__logo" src="assets/kudos-logo-group-2.svg" alt="CoStar Group"></span>
+                </span>
+              </button>
+            </div>
+            <div class="kudo-panel" id="kudoPanel" role="region" aria-label="Kudos details" hidden>
+              <div class="kudo-panel__head">
+                <div class="kudo-panel__who">
+                  <img class="kudo-panel__photo" id="kpPhoto" src="" alt="">
+                  <div class="kudo-panel__id"><p class="kudo-panel__name" id="kpName"></p><p class="kudo-panel__role" id="kpRole"></p></div>
+                </div>
+                <div class="kudo-panel__value"><img id="kpBadge" src="" alt=""><p id="kpValue"></p></div>
+              </div>
+              <p class="kudo-panel__text" id="kpText"></p>
+              <div class="kudo-panel__foot">
+                <button class="kudo-panel__copy" type="button" id="kpCopy">Copy link</button>
+                <img class="kudo-panel__logo" id="kpLogo" src="" alt="">
+              </div>
+            </div>
+            </div>
+            <a class="btn" href="#">See all kudos</a>
+          </section>
+        </div>
+
+        <!-- Side panel -->
+        <aside class="side" aria-label="Shortcuts, tools and events">
+          <div class="side__box">
+
+            <section class="side__section">
+              <h2 class="side__title">Your shortcuts</h2>
+              <ul class="shortcut-list">
+                <li><a href="#"><img class="mark" src="assets/sp-cynergy-mark.png" alt="">Research - Home</a></li>
+                <li><a href="#"><img class="mark" src="assets/sp-cynergy-mark.png" alt="">Apartments.com</a></li>
+                <li><a href="#"><img class="mark" src="assets/sp-cynergy-mark.png" alt="">Homes.com</a></li>
+                <li><a href="#"><img src="assets/sp-loopnet-pptx.svg" alt="">LoopNet-latest-pitch-deck</a></li>
+                <li><a href="#"><img src="assets/sp-word.svg" alt="">CoStar-Talk-track</a></li>
+              </ul>
+            </section>
+
+            <section class="side__section">
+              <h2 class="side__title">Tools &amp; support</h2>
+              <ul class="tool-list">
+                <li><a href="https://www.myworkday.com/costar/d/home.htmld" target="_blank" rel="noopener"><img class="tool__icon" src="assets/sp-workday.svg" alt=""><span><b>Workday</b><small>Pay, benefits, time off</small></span><img class="tool__ext" src="assets/sp-ext-1.svg" alt=""></a></li>
+                <li><a href="#"><img class="tool__icon" src="assets/sp-myapps.svg" alt=""><span><b>MyApps</b><small>All your apps, one sign-in</small></span><img class="tool__ext" src="assets/sp-ext-2.svg" alt=""></a></li>
+                <li><a href="#"><img class="tool__icon" src="assets/sp-servicedesk.svg" alt=""><span><b>Service Desk</b><small>IT help, equipment, access</small></span><img class="tool__ext" src="assets/sp-ext-3.svg" alt=""></a></li>
+                <li><a href="#"><img class="tool__icon" src="assets/sp-ioffice.png" alt=""><span><b>iOffice</b><small>Desks, rooms, visitors, repairs</small></span><img class="tool__ext" src="assets/sp-ext-3.svg" alt=""></a></li>
+                <li><a href="#"><span class="navex"><img src="assets/sp-navex-n.svg" alt=""><img class="navex__n" src="assets/sp-navex-group.svg" alt=""></span><span><b>Navex</b><small>Ethics, compliance, concerns</small></span><img class="tool__ext" src="assets/sp-ext-4.svg" alt=""></a></li>
+              </ul>
+            </section>
+
+            <section class="side__section">
+              <div class="side__head">
+                <h2 class="side__title">Upcoming events</h2>
+                <button class="location" type="button" id="locationBtn" aria-haspopup="listbox">London <img src="assets/polygon.svg" alt=""></button>
+              </div>
+              <ul class="events">
+                <li class="event event--blue"><a href="#"><span class="event__date"><small>SEP</small><b>30</b><small>WED</small></span><span class="event__info"><b>Cancer Research Talks</b><span>9:30 - 10:30 BST · Blue Fin</span><span>CoStar</span></span></a></li>
+                <li class="event event--orange"><a href="#"><span class="event__date"><small>OCT</small><b>08</b><small>THU</small></span><span class="event__info"><b>Lunch &amp; Learn</b><span>12:30 - 13:30 BST · Online</span><span>Homes.com</span></span></a></li>
+                <li class="event event--black"><a href="#"><span class="event__date"><small>OCT</small><b>08</b><small>THU</small></span><span class="event__info"><b>Flu Jab Clinic</b><span>18:30 - 23:30 · Blue Fin</span><span>CoStar Group</span></span></a></li>
+                <li class="event event--teal"><a href="#"><span class="event__date"><small>OCT</small><b>12</b><small>MON</small></span><span class="event__info"><b>Company Update</b><span>10:30 - 11:30 · Online</span><span>STR</span></span></a></li>
+              </ul>
+              <a class="btn" href="#">View all events</a>
+            </section>
+
+          </div>
+        </aside>
+      </div>
+
+      <!-- Milestones -->
+      <section class="milestones" aria-labelledby="msTitle">
+        <h2 class="ms-title" id="msTitle">Milestones <span>&amp; celebrations</span> <i>·</i>
+          <button class="date-pick" type="button">27 August <img src="assets/ms-polygon.svg" alt=""></button>
+        </h2>
+
+        <div class="ms-cols">
+          <div class="ms-col">
+            <h3 class="ms-head"><img src="assets/ms-award.svg" alt="">Work Anniversaries · <span>28</span></h3>
+            <ul class="people">
+              <li><img src="assets/p-abdullah.png" alt=""><div><b>Abdullah Shethwala</b><span>7 years</span></div></li>
+              <li><img src="assets/p-katherine.png" alt=""><div><b>Katherine Bowels</b><span>4 years</span></div></li>
+              <li><img src="assets/p-jessica.png" alt=""><div><b>Jessica Jacobs</b><span>1 years</span></div></li>
+              <li><img src="assets/p-melissa.png" alt=""><div><b>Melissa Rosenberger</b><span>2 years</span></div></li>
+              <li><img src="assets/p-ani.png" alt=""><div><b>Ani Patel</b><span>1 years</span></div></li>
+              <li><img src="assets/p-grace.png" alt=""><div><b>Grace Kim</b><span>8 years</span></div></li>
+              <li><img src="assets/p-zhen.png" alt=""><div><b>Zhen Tang</b><span>3 years</span></div></li>
+              <li><img src="assets/p-rolando.png" alt=""><div><b>Rolando Toledo</b><span>5 years</span></div></li>
+              <li><img src="assets/p-shawn.png" alt=""><div><b>Shawn Miller</b><span>7 years</span></div></li>
+            </ul>
+            <a class="btn" href="#">See all anniversaries</a>
+          </div>
+
+          <div class="ms-col">
+            <h3 class="ms-head"><img src="assets/ms-birthday.svg" alt="">Birthdays · <span>108</span></h3>
+            <ul class="people">
+              <li><img src="assets/p-lindsay.png" alt=""><div><b>Lindsay Moore</b><span>Homes.com</span></div></li>
+              <li><img src="assets/p-keith.png" alt=""><div><b>Keith Vallot</b><span>CoStar</span></div></li>
+              <li><img src="assets/p-matt.png" alt=""><div><b>Matt Montgomery</b><span>CoStar</span></div></li>
+              <li><img src="assets/p-tracy.png" alt=""><div><b>Tracy Kunka</b><span>CoStar Group</span></div></li>
+              <li><img src="assets/p-cheska.png" alt=""><div><b>Cheska Soriano</b><span>Domain</span></div></li>
+              <li><img src="assets/p-kepner.png" alt=""><div><b>Kepner Ceballos</b><span>Homes.com</span></div></li>
+              <li><img src="assets/p-ryan.png" alt=""><div><b>Ryan Rapoport</b><span>LoopNet</span></div></li>
+              <li><img src="assets/p-david.png" alt=""><div><b>David Orick</b><span>CoStar Group</span></div></li>
+              <li><img src="assets/p-austin.png" alt=""><div><b>Austin Caufeild</b><span>Apartments.com</span></div></li>
+            </ul>
+            <a class="btn" href="#">See all birthdays</a>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer__inner">
+      <div class="footer__intro">
+        <img class="footer__logo" src="assets/brand-costargroup.svg" alt="CoStar Group">
+        <p>Have Cynergy questions or support requests?<br><a href="#">Get Cynergy help here</a></p>
+        <p><a href="#">Click here</a> to learn more about how<br>Internal Communications can assist you.</p>
+      </div>
+      <nav class="footer__col" aria-label="Additional resources">
+        <h2>Additional Resources</h2>
+        <ul>
+          <li><a href="#">MyApps</a></li>
+          <li><a href="#">WorkDay</a></li>
+          <li><a href="#">Service Desk</a></li>
+          <li><a href="#">Careers</a></li>
+          <li><a href="#">Press Room</a></li>
+          <li><a href="#">New Hire Portal</a></li>
+        </ul>
+      </nav>
+      <nav class="footer__col" aria-label="Departments">
+        <h2>Departments</h2>
+        <ul>
+          <li><a href="#">Advisory Services</a></li>
+          <li><a href="#">Corporate Security</a></li>
+          <li><a href="#">Custom Service</a></li>
+          <li><a href="#">Cybersecurity</a></li>
+          <li><a href="#">Culture</a></li>
+          <li><a href="#">Facilities</a></li>
+          <li><a href="#">Finance</a></li>
+          <li><a href="#">Human Resources</a></li>
+          <li><a href="#">Legal &amp; Compliance</a></li>
+          <li><a href="#">Marketing &amp; Communications</a></li>
+          <li><a href="#">Technology</a></li>
+        </ul>
+      </nav>
+      <nav class="footer__col" aria-label="Products">
+        <h2>Products</h2>
+        <ul>
+          <li><a href="#">Apartments.com</a></li>
+          <li><a href="#">Belbox</a></li>
+          <li><a href="#">BizBuySell</a></li>
+          <li><a href="#">BureauxLocaux</a></li>
+          <li><a href="#">BusinessImmo</a></li>
+          <li><a href="#">CoStar</a></li>
+          <li><a href="#">Domain</a></li>
+          <li><a href="#">Homes.com</a></li>
+          <li><a href="#">Lands</a></li>
+          <li><a href="#">LoopNet</a></li>
+          <li><a href="#">Matterport</a></li>
+          <li><a href="#">OnTheMarket</a></li>
+          <li><a href="#">Real Estate Manager</a></li>
+          <li><a href="#">STR</a></li>
+          <li><a href="#">Ten-X</a></li>
+          <li><a href="#">Thomas Daily</a></li>
+        </ul>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
