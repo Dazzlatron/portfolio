@@ -719,5 +719,12 @@ Outside of that, I'm happiest making things and following curiosity wherever it 
 <script src="assets/js/links.js" defer></script>
 <script src="assets/js/projects-section.js" defer></script>
 <script src="assets/js/contact.js" defer></script>
+<!-- Hidden copy of the contact form so Netlify Forms can detect it at deploy time (the real form is rendered by contact.js) -->
+<form name="contact" netlify netlify-honeypot="bot-field" hidden>
+  <input type="text" name="name">
+  <input type="email" name="email">
+  <textarea name="message"></textarea>
+  <input type="text" name="bot-field">
+</form>
 </body>
 </html>

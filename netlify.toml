@@ -1,0 +1,59 @@
+# Static site: serve the repo as-is, no Vite build.
+[build]
+  publish = "."
+  command = "echo 'Static site - no build step'"
+
+# Hide server-only and dev files from the public site.
+[[redirects]]
+  from = "/error_log"
+  to = "/404.html"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/test.php"
+  to = "/404.html"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/contact-form.php"
+  to = "/404.html"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/cacert.pem"
+  to = "/404.html"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/.ftpquota"
+  to = "/404.html"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/config/*"
+  to = "/404.html"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/PHPMailer/*"
+  to = "/404.html"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/package.json"
+  to = "/404.html"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/package-lock.json"
+  to = "/404.html"
+  status = 404
+  force = true

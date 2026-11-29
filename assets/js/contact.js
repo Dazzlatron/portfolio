@@ -25,7 +25,9 @@ class ContactSection extends HTMLElement {
     <div class="cont contact-gap six-six">
       <div class="col-1">
         <div class="form-container">
-          <form id="contact-form" action="/contact-form.php" method="POST">
+          <form id="contact-form" name="contact" action="/" method="POST">
+            <input type="hidden" name="form-name" value="contact">
+            <p class="hidden" style="display:none;"><label>Leave this empty: <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
             <div class="form-row">
               <div>
               <label for="first-name" class="sr-only hidden">First name</label>
@@ -108,16 +110,17 @@ class ContactSection extends HTMLElement {
       messageDiv.style.color = '#1976d2';
       messageDiv.innerHTML = 'Sending your message...';
       
-      fetch('/contact-form.php', {
+      // Netlify Forms: URL-encoded POST to the site root
+      fetch('/', {
         method: 'POST',
-        body: formData
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+        body: new URLSearchParams(formData).toString()
       })
-      .then(async response => {
-        const data = await response.json().catch(() => ({}));
-        if (!response.ok || !data.ok) {
-          throw new Error(data.message || `Server responded ${response.status}`);
+      .then(response => {
+        if (!response.ok) {
+          throw new Error(`Server responded ${response.status}`);
         }
-        return data;
+        return response;
       })
       .then(data => {
         messageDiv.style.backgroundColor = '#d4edda';
