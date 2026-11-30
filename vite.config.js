@@ -1,6 +1,6 @@
 import { defineConfig } from 'vite';
 import { resolve, dirname, join } from 'path';
-import { readdirSync, readFileSync } from 'fs';
+import { readdirSync, readFileSync, cpSync, existsSync } from 'fs';
 import { fileURLToPath } from 'url';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
@@ -30,6 +30,34 @@ function staticJsPlugin() {
   };
 }
 
+// The pages load most of their JavaScript with classic <script src> tags, and
+// some scripts swap images, sounds and animations in at runtime. Vite only
+// bundles what it can see in the HTML/CSS, so copy these folders into the
+// build output as-is. Files Vite emitted itself are never overwritten.
+const STATIC_DIRS = ['assets', 'budgie-mvp'];
+
+function copyStaticPlugin() {
+  let outDir;
+  return {
+    name: 'copy-static',
+    apply: 'build',
+    configResolved(config) {
+      outDir = resolve(config.root, config.build.outDir);
+    },
+    closeBundle() {
+      for (const dir of STATIC_DIRS) {
+        const src = resolve(__dirname, dir);
+        if (!existsSync(src)) continue;
+        cpSync(src, join(outDir, dir), {
+          recursive: true,
+          force: false,
+          filter: (file) => !file.endsWith('.DS_Store'),
+        });
+      }
+    },
+  };
+}
+
 // Get all HTML files as entry points
 function getHtmlFiles() {
   const files = {};
@@ -55,7 +83,7 @@ function getHtmlFiles() {
 
 export default defineConfig({
   root: '.',
-  plugins: [staticJsPlugin()],
+  plugins: [staticJsPlugin(), copyStaticPlugin()],
   // Don't use publicDir - serve everything from root
   publicDir: false,
   build: {
@@ -68,7 +96,7 @@ export default defineConfig({
           if (assetInfo.name.endsWith('.css')) {
             return 'assets/css/[name]-[hash].css';
           }
-          return 'assets/js/[name]-[hash][extname]';
+          return 'assets/bundled/[name]-[hash][extname]';
         },
       },
     },
