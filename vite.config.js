@@ -30,6 +30,31 @@ function staticJsPlugin() {
   };
 }
 
+// Dev server: serve the Brand Hub widget from its build output (dist/), because its
+// source folder is a separate React app the site's dev server can't run.
+// Rebuild it with `npm run build:widget` after changing the widget.
+function brandHubWidgetDevPlugin() {
+  const prefix = '/assets/prototypes/brand-hub-widget/';
+  const distDir = resolve(__dirname, 'assets/prototypes/brand-hub-widget/dist');
+  const types = { '.html': 'text/html', '.js': 'application/javascript', '.css': 'text/css',
+    '.svg': 'image/svg+xml', '.png': 'image/png', '.woff2': 'font/woff2' };
+  return {
+    name: 'brand-hub-widget-dev',
+    apply: 'serve',
+    configureServer(server) {
+      server.middlewares.use((req, res, next) => {
+        if (!req.url || !req.url.startsWith(prefix)) return next();
+        const rel = decodeURIComponent(req.url.slice(prefix.length).split('?')[0]) || 'index.html';
+        const file = resolve(distDir, rel);
+        if (!file.startsWith(distDir) || !existsSync(file)) return next();
+        const ext = file.slice(file.lastIndexOf('.'));
+        res.setHeader('Content-Type', types[ext] || 'application/octet-stream');
+        res.end(readFileSync(file));
+      });
+    },
+  };
+}
+
 // Copy the static asset folders into the build output.
 // Vite only bundles files it can trace from HTML/CSS (stylesheets, <img> tags, fonts).
 // Classic <script src> files, images swapped in by JS, videos, Lottie data and the
@@ -91,7 +116,7 @@ function getHtmlFiles() {
 
 export default defineConfig({
   root: '.',
-  plugins: [staticJsPlugin(), copyStaticAssetsPlugin(['assets'])],
+  plugins: [staticJsPlugin(), brandHubWidgetDevPlugin(), copyStaticAssetsPlugin(['assets'])],
   // Don't use publicDir - serve everything from root
   publicDir: false,
   build: {

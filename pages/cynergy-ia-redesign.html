@@ -535,6 +535,28 @@
   .annotated-label.left { left: 0; width: calc((100% - 420px) / 2 + 32px); }
   .annotated-label.right { right: 0; width: calc((100% - 420px) / 2 + 32px); flex-direction: row-reverse; }
 
+  /* Live Brand Hub component (iframe). The card stays white in dark mode too,
+     because the widget is designed for a light SharePoint page. */
+  .live-embed { margin: 0; }
+  .live-embed-label {
+    display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-4) 8px;
+    font-family: 'biryanibold', sans-serif; font-size: 14px; letter-spacing: 0.06em;
+    text-transform: uppercase; color: #121212; margin: 0 0 var(--space-24);
+  }
+  .live-embed-stack {
+    font-family: 'biryanilight', sans-serif; letter-spacing: 0; text-transform: none; color: #4c4c4c;
+  }
+  .live-dot {
+    width: 8px; height: 8px; border-radius: 50%; background: #1f9d55;
+    box-shadow: 0 0 0 3px rgba(31, 157, 85, 0.2);
+  }
+  .live-embed-frame {
+    display: block; width: 100%; height: 420px; /* replaced by the widget's real height once it loads */
+    border: 0; background: transparent; overflow: hidden;
+  }
+  .live-embed-hint { margin: var(--space-12) 0 0; }
+  .live-embed-actions { display: flex; flex-wrap: wrap; gap: 0 var(--space-16); }
+
   /* Prototype flow card */
   .flow-card { display: grid; grid-template-columns: 566fr 1px 343fr; gap: var(--space-32); background: #f5f5f5; }
   .flow-card .divider { background: #b5b5b5; }
@@ -1244,17 +1266,30 @@ Years of content added and never retired, dozens of authors, no shared template,
       </div>
       <div class="cont twelve">
         <div class="col-1">
-          <div class="cs-card no-bg">
-            <img src="../assets/images/cynergy-brand-hub.png" alt="Brand hub prototype: pick a brand, a category, then a file" class="zoomable">
-          </div>
+          <!-- Live Brand Hub component: the finished React widget, running in an iframe.
+               Its height follows the widget (see the brand-hub:height script at the end of the page). -->
+          <figure class="cs-card live-embed">
+            <figcaption class="live-embed-label">
+              <span class="live-dot" aria-hidden="true"></span>Live component
+              <span class="live-embed-stack">React · TypeScript · built for SharePoint (SPFx)</span>
+            </figcaption>
+            <iframe
+              id="brand-hub-embed"
+              class="live-embed-frame"
+              src="../assets/prototypes/brand-hub-widget/index.html?embed"
+              title="Brand Hub: live, interactive component"
+              loading="lazy"></iframe>
+          </figure>
+          <p class="cs-caption live-embed-hint">Try it: pick a brand, open a category, sort the files. It works with the keyboard too: arrow keys, Home, End and&nbsp;Escape.</p>
         </div>
       </div>
        <!--SPACER-->
       <div class="spacer-0-5rem"></div>
       <!--SPACER-->
       <div class="cont twelve">
-        <div class="col-1">
-          <a href="../assets/prototypes/brands-hub/index.html" target="_blank" class="gradient-button">View brand hub prototype</a>
+        <div class="col-1 live-embed-actions">
+          <a href="../assets/prototypes/brand-hub-widget/index.html" target="_blank" rel="noopener" class="gradient-button">Open component full screen</a>
+          <a href="../assets/prototypes/brands-hub/index.html" target="_blank" rel="noopener" class="gradient-button">View design prototype</a>
         </div>
       </div>
       <!--SPACER-->
@@ -1604,6 +1639,21 @@ document.addEventListener('DOMContentLoaded', function() {
   src="https://maps.googleapis.com/maps/api/js?key=AIzaSyAHH4qPPTzoAu1qKM2GRi-lSgl_CICuQh4&callback=initMap">
 </script>
 <script src="../assets/js/product-slider.js" defer></script>
+<script>
+  // Live Brand Hub embed: the widget page reports its height as the tray opens
+  // and closes, and the iframe resizes to match, so there's no inner scrollbar.
+  (function () {
+    var frame = document.getElementById('brand-hub-embed');
+    if (!frame) return;
+    window.addEventListener('message', function (event) {
+      if (event.origin !== window.location.origin) return;
+      if (event.source !== frame.contentWindow) return;
+      var data = event.data;
+      if (!data || data.type !== 'brand-hub:height' || typeof data.height !== 'number') return;
+      frame.style.height = Math.max(100, Math.ceil(data.height)) + 'px';
+    });
+  })();
+</script>
 <!--Web components start-->
 <script src="../assets/js/contact.js" defer></script>
 <script src="../assets/js/navigation.js"></script>
