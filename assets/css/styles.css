@@ -993,8 +993,20 @@ main, .main-inner {
     transform: translate(2px, -2px);
     cursor: pointer !important;
   }
-  a, button {
-    cursor: auto !important;
+/* Everything clickable shows the hand pointer. */
+a[href],
+button:not(:disabled),
+[role="button"],
+[role="link"],
+summary,
+label[for],
+select,
+input[type="submit"]:not(:disabled),
+input[type="button"]:not(:disabled),
+input[type="reset"]:not(:disabled),
+input[type="checkbox"]:not(:disabled),
+input[type="radio"]:not(:disabled) {
+  cursor: pointer;
 }
 .border-radius-6 {
   border-radius: var(--radius-md);
