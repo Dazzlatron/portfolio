@@ -36,6 +36,7 @@ function staticJsPlugin() {
 // standalone prototypes are loaded at runtime, so they need to be copied as-is.
 function copyStaticAssetsPlugin(dirs) {
   let outDir;
+  const widgetSrc = resolve(__dirname, 'assets/prototypes/brand-hub-widget');
   return {
     name: 'copy-static-assets',
     apply: 'build',
@@ -49,9 +50,18 @@ function copyStaticAssetsPlugin(dirs) {
         cpSync(src, resolve(outDir, dir), {
           recursive: true,
           force: false,
-          filter: (file) => !file.endsWith('.DS_Store'),
+          filter: (file) =>
+            !file.endsWith('.DS_Store') &&
+            !file.includes('node_modules') &&
+            // React/Vite prototypes ship their built output, not their source
+            !file.startsWith(widgetSrc),
         });
       });
+      // Publish the built React widget in place of its source folder
+      const widgetDist = resolve(widgetSrc, 'dist');
+      if (existsSync(widgetDist)) {
+        cpSync(widgetDist, resolve(outDir, 'assets/prototypes/brand-hub-widget'), { recursive: true });
+      }
     },
   };
 }

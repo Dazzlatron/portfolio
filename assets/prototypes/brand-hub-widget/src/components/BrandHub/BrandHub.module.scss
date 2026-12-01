@@ -1,0 +1,526 @@
+// ---------------------------------------------------------------
+// Design tokens, copied from the Figma variables
+// ---------------------------------------------------------------
+$grey-15: #d9d9d9;
+$grey-20: #cccccc;
+$grey-60: #666666;
+$grey-70: #4c4c4c;
+$grey-80: #333333;
+$surface-tint: #fbfbfb; // category card background
+$divider: #b7b7b7; // lines between the Sort buttons
+$hover-border: #7f7f7f; // border colour when hovering a tile, card or file
+
+$font-brand: 'CoStar Brown', 'Segoe UI', Arial, sans-serif;
+$font-ui: 'Inter', 'Segoe UI', Arial, sans-serif;
+
+// ---------------------------------------------------------------
+// Layout numbers
+// ---------------------------------------------------------------
+// How many tiles per row is decided in BrandHub.tsx, which passes it in
+// as the CSS variable --columns (4 wide, 3 medium, 2 compact).
+$gap: 8px;
+$radius: 4px;
+$tile-height: 52px;
+// The selected tile is taller so it covers the panel's top edge:
+// tile (52) + gap (8) + 1px border = 61
+$tile-selected-height: 61px;
+$file-height: 42px;
+$fade-height: 20px; // fade at the bottom of the file list when there is more to scroll
+@mixin focus-ring {
+  &:focus-visible {
+    outline: 2px solid $grey-80;
+    outline-offset: 2px;
+  }
+}
+
+// ---------------------------------------------------------------
+// Widget and brand grid
+// ---------------------------------------------------------------
+.brandHub {
+  width: 100%;
+  max-width: 948px;
+}
+
+// Wraps, and centres any short last row if brands are added or removed
+.brandGrid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: flex-start;
+  gap: $gap;
+}
+
+.brandTile {
+  box-sizing: border-box;
+  flex: 0 0 calc((100% - (var(--columns) - 1) * #{$gap}) / var(--columns));
+  min-width: 0; // without this, a long name stops the tile shrinking and breaks the row
+  height: $tile-height;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 12px 12px 0;
+  background: #fff;
+  border: 1px solid $grey-15;
+  border-radius: $radius;
+  cursor: pointer;
+
+  &:hover {
+    border-color: $hover-border;
+  }
+
+  @include focus-ring;
+
+  // The open brand. It loses its bottom edge so it reads as joined to the panel.
+  &[aria-expanded='true'] {
+    position: relative;
+    z-index: 1; // paint over the panel's top border
+    height: $tile-selected-height;
+    --join-border: #{$grey-20}; // shared with the curved flare below
+    border-color: var(--join-border);
+    border-bottom: 0;
+    border-radius: $radius $radius 0 0;
+
+    &:hover {
+      --join-border: #{$hover-border};
+    }
+  }
+}
+
+// Curved flare where the open tile meets the tray's top line, like a folder tab.
+// Two small squares sit outside the tile's lower corners. Each draws a quarter circle
+// that joins the tile's side to the tray's top line, and fills the corner with white
+// so the straight line underneath is hidden. BrandHub.tsx adds these classes only
+// where there is a corner to curve (not where the tile touches the widget's edge).
+$flare: $radius;
+
+.flareLeft::before,
+.flareRight::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  width: $flare;
+  height: $flare;
+  pointer-events: none;
+}
+
+.flareLeft::before {
+  left: -$flare;
+  background: radial-gradient(
+    circle at top left,
+    transparent calc(#{$flare} - 1.5px),
+    var(--join-border) calc(#{$flare} - 1px),
+    var(--join-border) calc(#{$flare} - 0.5px),
+    #fff $flare
+  );
+}
+
+.flareRight::after {
+  right: -$flare;
+  background: radial-gradient(
+    circle at top right,
+    transparent calc(#{$flare} - 1.5px),
+    var(--join-border) calc(#{$flare} - 1px),
+    var(--join-border) calc(#{$flare} - 0.5px),
+    #fff $flare
+  );
+}
+
+// The logo fills a 25px-high slot and keeps its own proportions,
+// shrinking to fit when the tile is narrow
+.brandLogo {
+  display: block;
+  width: 100%;
+  height: 25px;
+  object-fit: contain;
+}
+
+// Tweaks for one logo. BrandHub.tsx puts each brand's id on its tile as data-brand,
+// so a single logo can be targeted by id. Attribute selectors are not renamed by CSS
+// Modules, so the id is written as plain text. Example (remove the // to use it):
+//
+// .brandTile[data-brand='thomas-daily'] .brandLogo {
+//   height: 20px; // smaller logo
+//   margin-top: 2.5px; // centres it: half of the 5px lost from the 25px slot
+// }
+
+.brandTile[data-brand='bureaux-locaux'] .brandLogo {
+  max-width: 81%;
+}
+
+// Shown when a brand has no logo image
+.brandName {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis; // a long name like "CoStar Real Estate Manager" stays on one line
+  white-space: nowrap;
+  font: 700 14px/25px $font-brand;
+  color: #000;
+}
+
+// ---------------------------------------------------------------
+// The panel that opens under the selected tile's row
+// ---------------------------------------------------------------
+.panel {
+  box-sizing: border-box;
+  flex: 0 0 100%; // forces the panel onto its own row
+  margin-top: -($gap + 1px); // pull up under the tile: cancel the row gap, plus 1px so the borders overlap
+  padding: 13px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  background: #fff;
+  border: 1px solid $grey-15;
+  border-radius: $radius;
+}
+
+// When the open tile touches the widget's left or right edge, the tray's top corner on
+// that side must be square, or a small notch shows under the tile
+.panelSquareLeft {
+  border-top-left-radius: 0;
+}
+
+.panelSquareRight {
+  border-top-right-radius: 0;
+}
+
+.emptyMessage {
+  margin: 0;
+  font: 400 14px/1.4 $font-brand;
+  color: $grey-60;
+}
+
+// Category cards share the width evenly, whether there are 1, 2 or 3
+.categories {
+  display: flex;
+  gap: 12px;
+}
+
+.categoryCard {
+  box-sizing: border-box;
+  flex: 1 1 0%;
+  min-width: 0;
+  min-height: 86px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 12px;
+  background: $surface-tint;
+  border: 1px solid $grey-15;
+  border-radius: $radius;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+  appearance: none;
+
+  &:hover {
+    border-color: $hover-border;
+    text-decoration: none;
+  }
+
+  @include focus-ring;
+
+  // Selected uses the same border colour as hover
+  &[aria-pressed='true'] {
+    border-color: $hover-border;
+  }
+}
+
+.categoryText {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+.categoryTitle {
+  font: 700 16px/1 $font-brand;
+  color: #000;
+}
+
+.categoryDescription {
+  font: 400 14px/1.4 $font-brand;
+  color: $grey-60;
+}
+
+.externalIcon {
+  flex: none;
+  width: 35px;
+  height: 35px;
+  // $grey-60, not the lighter $grey-20: an icon that carries meaning needs at least
+  // 3:1 contrast with its background (WCAG 1.4.11). $grey-20 was about 1.5:1, this is 5.5:1.
+  color: $grey-60;
+}
+
+// ---------------------------------------------------------------
+// Breadcrumb, sort control and file list
+// ---------------------------------------------------------------
+.documents {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 29px;
+}
+
+.breadcrumb {
+  margin: 0;
+  font: 400 12px/normal $font-brand;
+  color: $grey-60;
+}
+
+// A real heading (h3/h4...) for screen readers, styled to sit inline in the trail.
+// Headings come with browser margins and a big bold font, so reset those.
+.breadcrumbCurrent {
+  display: inline;
+  margin: 0;
+  font: inherit;
+  font-weight: 700;
+  color: #000;
+}
+
+.sort {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font: 400 12px/normal $font-ui;
+  color: #000;
+}
+
+.sortGroup {
+  display: inline-flex;
+  overflow: hidden;
+  border: 1px solid $grey-15;
+  border-radius: $radius;
+}
+
+.sortButton {
+  height: 24px; // 24px is the WCAG 2.2 minimum target size
+  padding: 0 8px;
+  background: transparent;
+  border: 0;
+  border-right: 1px solid $divider;
+  font: 700 12px/normal $font-ui;
+  color: $grey-80;
+  cursor: pointer;
+
+  &:last-child {
+    border-right: 0;
+  }
+
+  @include focus-ring;
+
+  &[aria-pressed='true'] {
+    background: #000;
+    color: #fff;
+  }
+}
+
+// Two columns. Shows four files, then scrolls if there are more.
+.fileList {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  // At least 42px, but a row grows when a name wraps onto two lines, or when
+  // the user has enlarged text or line spacing (WCAG 1.4.4 and 1.4.12)
+  grid-auto-rows: minmax($file-height, auto);
+  gap: $gap;
+  max-height: $file-height * 2 + $gap;
+  overflow-y: auto;
+  // When focus moves to a file by keyboard, the list scrolls it into view. This keeps
+  // it clear of the fade at the bottom edge.
+  scroll-padding-block-end: $fade-height;
+}
+
+// Added by BrandHub.tsx while there are more files below the visible ones.
+// The bottom edge of the list fades out, hinting that it scrolls. (Mac browsers hide
+// scrollbars until you scroll, so without this, files 5 and up are easy to miss.)
+// The fade is a mask on the list's own box, so it stays put while the files scroll.
+.fileListMore {
+  -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - #{$fade-height}), transparent);
+  mask-image: linear-gradient(to bottom, #000 calc(100% - #{$fade-height}), transparent);
+}
+
+.file {
+  box-sizing: border-box;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px;
+  background: #fff;
+  border: 1px solid $grey-15;
+  border-radius: $radius;
+  color: inherit;
+  text-decoration: none;
+
+  &:hover {
+    border-color: $hover-border;
+    text-decoration: none;
+  }
+
+  &:focus-visible {
+    outline: 2px solid $grey-80;
+    outline-offset: -2px; // inside, so the scrolling list does not clip it
+  }
+}
+
+// SharePoint file type icon (images are 2x, shown at 25x26)
+.fileIcon {
+  display: block;
+  flex: none;
+  width: 25px;
+  height: 26px;
+  object-fit: contain;
+}
+
+.fileName {
+  flex: 1 1 auto;
+  min-width: 0;
+  // Up to two lines, then "…". The row grows to fit the second line.
+  // (line-clamp needs the -webkit-box display; every current browser supports it.)
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  overflow: hidden;
+  overflow-wrap: anywhere; // break a long name with no spaces, e.g. "Q3_brand_deck_final_v2"
+  font: 700 14px/1.4 $font-brand;
+  color: $grey-80;
+}
+
+.fileSize {
+  flex: none;
+  font: 400 14px/1.4 $font-ui;
+  color: $grey-70;
+}
+
+// Text for screen readers only
+.visuallyHidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+// ---------------------------------------------------------------
+// High contrast mode (Windows "Contrast themes")
+//
+// In this mode Windows replaces the page's colours with the user's own small palette.
+// Selected states that rely on our colours (a darker border, a black background)
+// disappear, so here they use system colours instead, which Windows keeps:
+//   Highlight      the user's "selected" colour
+//   HighlightText  text that sits on Highlight
+// ---------------------------------------------------------------
+@media (forced-colors: active) {
+  .categoryCard[aria-pressed='true'] {
+    border-color: Highlight;
+  }
+
+  .sortButton[aria-pressed='true'] {
+    // Without this, Windows would also replace the system colours below
+    forced-color-adjust: none;
+    background: Highlight;
+    color: HighlightText;
+  }
+
+  // The open tile's shape still shows it is open, but its outline colour
+  // matches every other tile. Give it the selected colour too.
+  .brandTile[aria-expanded='true'] {
+    border-color: Highlight;
+  }
+
+  // Logos are artwork made for a light background, mostly dark on transparent.
+  // On a dark contrast theme the tile turns black and dark logos vanish, so each
+  // logo sits on a small white plate. forced-color-adjust: none stops Windows
+  // replacing the white. On light themes the plate is white on white, so it is
+  // simply invisible, which keeps this one rule for every theme.
+  .brandLogo {
+    forced-color-adjust: none;
+    box-sizing: border-box;
+    height: 25px + 4px; // the same 25px logo, plus 2px of plate above and below
+    margin-top: -2px; // so the logo itself stays exactly where it was
+    padding: 2px 4px;
+    background: #fff;
+    border-radius: 2px;
+  }
+
+  // The curved corners are drawn with white gradients, which would show as white
+  // squares on a dark contrast theme. Without them the join is simply square.
+  .flareLeft::before,
+  .flareRight::after {
+    display: none;
+  }
+}
+
+// ---------------------------------------------------------------
+// Responsive styles
+//
+// BrandHub.tsx measures the widget's own width (not the screen) and adds one class
+// to the root element. Put layout-specific styles inside these blocks:
+//
+//   .compact  mobile, under 480px     2 brands per row
+//   .medium   tablet, 480px to 719px  3 brands per row
+//   .wide     desktop, 720px and up   4 brands per row
+//
+// Why not @media queries? A media query looks at the screen. A SharePoint web part can
+// sit in a narrow column on a wide screen, so the screen width would pick the wrong
+// layout. To change the breakpoints, edit MEDIUM_MIN_WIDTH and WIDE_MIN_WIDTH in
+// BrandHub.tsx. The number of brands per row is also set there.
+// ---------------------------------------------------------------
+
+// Desktop (anything above tablet)
+// Styles that should apply only at this size go here. A block with no rules in it is
+// left out of the compiled CSS, so the .wide class only appears once you add one.
+.wide {
+  // add desktop-only styles here
+}
+
+// Tablet
+.medium {
+  // Three cards across a narrower tray, so tighten the gap between them
+  .categories {
+    gap: 8px;
+  }
+}
+
+// Mobile
+.compact {
+  // Category cards stack on top of each other
+  .categories {
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .categoryCard {
+    min-height: 0;
+  }
+
+  // Breadcrumb above, sort control below
+  .toolbar {
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: 8px;
+  }
+
+  // One file per row, showing about four before it scrolls
+  .fileList {
+    grid-template-columns: minmax(0, 1fr);
+    max-height: $file-height * 4 + $gap * 3;
+  }
+}

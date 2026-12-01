@@ -6,7 +6,8 @@
   "scripts": {
     "dev": "vite",
     "start": "vite",
-    "build": "vite build",
+    "build": "npm run build:widget && vite build",
+    "build:widget": "npm ci --prefix assets/prototypes/brand-hub-widget && npm run build --prefix assets/prototypes/brand-hub-widget",
     "preview": "vite preview",
     "test": "echo \"Error: no test specified\" && exit 1"
   },
